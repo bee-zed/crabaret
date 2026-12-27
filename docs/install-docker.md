@@ -2,7 +2,7 @@
 
 [All pages](index.md)
 
-There is no ready image yet. Build it yourself, as described below.
+The image is at `ghcr.io/bee-zed/crabaret:0.4.2`. It is for 64-bit computers, Intel and AMD (amd64) and ARM (arm64). The name ending in `:latest` gives the newest version.
 
 ## What a container can and cannot do
 
@@ -17,28 +17,13 @@ There is no ready image yet. Build it yourself, as described below.
 
 If a player cannot play a film, it says which kind of video or sound is the problem.
 
-## Build the image
-
-You need the source code of the server, and a finished build of the web app (see [Building from source](building.md)).
-
-```
-cd crabaret-server
-scripts/build-image.sh ../crabaret-web/dist
-```
-
-This makes `crabaret-server:local`. It uses Podman if you have it, otherwise Docker. For Docker, put `ENGINE=docker` in front. For 64-bit ARM, such as a Raspberry Pi 4 or 5 with a 64-bit system (tried on an ARM computer of GitHub, not yet on a Raspberry Pi):
-
-```
-scripts/build-image.sh ../crabaret-web/dist linux/arm64 crabaret-server:arm64
-```
-
 ## Create the first user
 
 Do this once, before the first start. Type a password and press Enter. It is not hidden while you type.
 
 ```
 docker volume create crabaret-data
-docker run --rm -i -v crabaret-data:/data crabaret-server:local --add-user anna
+docker run --rm -i -v crabaret-data:/data ghcr.io/bee-zed/crabaret:0.4.2 --add-user anna
 ```
 
 With Podman, write `podman` in place of `docker` in every command on this page.
@@ -51,14 +36,14 @@ docker run -d --name crabaret \
   -v crabaret-data:/data \
   -v /path/to/your/films:/media:ro \
   --restart unless-stopped \
-  crabaret-server:local
+  ghcr.io/bee-zed/crabaret:0.4.2
 ```
 
 Open `http://localhost:16192`, sign in, and add your folders in Settings, under Libraries. You find them inside `/media`.
 
 ### With compose
 
-Save as `compose.yaml`, change the path of your films, and run `docker compose up -d`.
+Save as `compose.yaml`. Change the line `image:` to `image: ghcr.io/bee-zed/crabaret:0.4.2`, change the path of your films, and run `docker compose up -d`.
 
 ```
 # The Crabaret server. Create the first user once, before the first start:
@@ -85,6 +70,23 @@ volumes:
   crabaret-data:
     name: crabaret-data
 ```
+
+## Build the image yourself
+
+This is not needed, since there is a ready image. If you want to build it, you need the source code of the server, and a finished build of the web app (see [Building from source](building.md)).
+
+```
+cd crabaret-server
+scripts/build-image.sh ../crabaret-web/dist
+```
+
+This makes `crabaret-server:local`. It uses Podman if you have it, otherwise Docker. For Docker, put `ENGINE=docker` in front. For 64-bit ARM, such as a Raspberry Pi 4 or 5 with a 64-bit system (tried on an ARM computer of GitHub, not yet on a Raspberry Pi):
+
+```
+scripts/build-image.sh ../crabaret-web/dist linux/arm64 crabaret-server:arm64
+```
+
+Write the name of your own image, such as `crabaret-server:local`, in place of `ghcr.io/bee-zed/crabaret:0.4.2` in the commands of this page.
 
 ## Folders in the container
 
@@ -123,7 +125,7 @@ The image asks the server every 30 seconds whether it still answers. `docker ps`
 
 ## Update
 
-Build the new image as above. Then remove the container, and start it again with the command from [Start it](#start-it), or `docker compose up -d`. Users and settings stay in the volume. Make a backup first.
+Get the newer image by its version number, for example with `docker pull ghcr.io/bee-zed/crabaret:<version>`. Then remove the container, and start it again with the command from [Start it](#start-it) and the new number, or change the number in `compose.yaml` and run `docker compose up -d`. If you built the image yourself, build it again instead. Users and settings stay in the volume. Make a backup first.
 
 ```
 docker rm -f crabaret
@@ -136,7 +138,7 @@ This saves everything except your films in one file, `crabaret-data.tar.gz`, in 
 ```
 docker stop crabaret
 docker run --rm -v crabaret-data:/data:ro -v "$PWD":/backup --user 0 \
-  --entrypoint tar crabaret-server:local -czf /backup/crabaret-data.tar.gz -C /data .
+  --entrypoint tar ghcr.io/bee-zed/crabaret:0.4.2 -czf /backup/crabaret-data.tar.gz -C /data .
 docker start crabaret
 ```
 

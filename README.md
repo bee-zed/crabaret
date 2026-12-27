@@ -33,20 +33,15 @@ If the phone should run other services too: [run Crabaret inside HomeDroid](docs
 
 **With Docker or Podman.**
 
-There is no ready image to download yet; you make it from the source code. This needs Git, Node.js and Docker (or Podman):
+There is a ready image for 64-bit Intel, AMD and ARM, `ghcr.io/bee-zed/crabaret:0.4.2`:
 
 ```
-git clone https://github.com/bee-zed/crabaret-server
-git clone --depth 1 https://github.com/bee-zed/crabaret-web
-(cd crabaret-web && npm ci && npm run build:production)
-cd crabaret-server
-ENGINE=docker scripts/build-image.sh ../crabaret-web/dist
 docker volume create crabaret-data
-docker run --rm -i -v crabaret-data:/data crabaret-server:local --add-user anna
-docker run -d --name crabaret --network host -v crabaret-data:/data -v /path/to/your/films:/media:ro --restart unless-stopped crabaret-server:local
+docker run --rm -i -v crabaret-data:/data ghcr.io/bee-zed/crabaret:0.4.2 --add-user anna
+docker run -d --name crabaret --network host -v crabaret-data:/data -v /path/to/your/films:/media:ro --restart unless-stopped ghcr.io/bee-zed/crabaret:0.4.2
 ```
 
-The last but one line makes your user: type a password and press Enter. It is not hidden while you type.
+The second line makes your user: type a password and press Enter. It is not hidden while you type.
 
 [Full guide for containers](docs/install-docker.md)
 
