@@ -8,6 +8,7 @@ Crabaret has a **server**, which holds your films and series, and **apps**, whic
 | --- | --- | --- |
 | An Android phone you no longer use | [The phone app](install-phone.md) | Yes, with the phone's video chip |
 | A Windows or Linux computer that is often on | [The program for computers](install-computer.md) | No |
+| An Android phone that should run other services too | [HomeDroid](install-homedroid.md) | No |
 | A computer or home server with Docker or Podman | [The container](install-docker.md) | No |
 
 Converting matters when a player cannot play a film as it is. [Formats and conversion](formats.md) says which films that concerns.
@@ -21,7 +22,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 
 ## The first ten minutes
 
-1. Install the server in one of the three ways above.
+1. Install the server in one of the ways above.
 2. Create your user. The first user is the administrator.
 3. [Put your films in folders](folders.md) and add the folders in Settings, under Libraries.
 4. Open the server's address in a browser on another device, for example `http://server-address:16192`.
@@ -35,6 +36,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 - [Install on a phone](install-phone.md): Turn an Android phone into the server with the Crabaret Server app.
 - [Install on Windows or Linux](install-computer.md): Packages that you double-click, how to stop the server, and the warnings Windows shows.
 - [Install with Docker or Podman](install-docker.md): A small image with the server and the web app, for one command or a compose file.
+- [Run Crabaret inside HomeDroid](install-homedroid.md): For a phone that should run other services too. HomeDroid runs Crabaret as a custom container, beside them.
 - [Folders and file names](folders.md): How to name films, series, pictures and subtitles so that they are recognised.
 - [Linux by hand](install-linux.md): Run the server program by hand, or as a service that starts with the computer.
 - [Users and passwords](users.md): Add people, choose what they see, and change passwords.

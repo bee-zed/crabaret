@@ -2,7 +2,7 @@
 
 [All pages](index.md)
 
-The app is called **Crabaret Server**. It holds the whole server and the web app, and takes about 12 MB. Nothing else has to be installed on the phone.
+The app is called **Crabaret Server**. It holds the whole server and the web app, and takes about 12 MB. Nothing else has to be installed on the phone. If the phone should run other services too, you can [run Crabaret inside HomeDroid](install-homedroid.md) instead.
 
 [Download Crabaret Server](https://github.com/bee-zed/crabaret/releases/latest)
 

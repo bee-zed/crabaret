@@ -21,6 +21,8 @@ All files are on the [releases page](https://github.com/bee-zed/crabaret/release
 
 [Full guide for phones](docs/install-phone.md)
 
+If the phone should run other services too: [run Crabaret inside HomeDroid](docs/install-homedroid.md).
+
 **On Windows 10 or 11.** Open the file that ends in `windows-x64-setup.exe`, or unpack the `windows-x64.zip` and start **Crabaret Server**. Your browser opens; create your user there. Windows warns about an unknown publisher, because the files are not signed: choose "More info", then "Run anyway".
 
 [Full guide for computers](docs/install-computer.md)

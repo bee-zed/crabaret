@@ -1,0 +1,84 @@
+# Run Crabaret inside HomeDroid
+
+[All pages](index.md)
+
+[HomeDroid](https://github.com/sudiptacmd/homedroid) is an app that turns an Android phone into a small home server, with several services side by side. It is made by someone else, not by the Crabaret project. From version 2 it can run other programs as custom containers, and Crabaret can be one of them.
+
+## Which should you use?
+
+| You want | Use |
+| --- | --- |
+| Only your films and series | [The Crabaret Server app](install-phone.md). It is simpler |
+| Films converted when a player cannot play them | [The Crabaret Server app](install-phone.md). In HomeDroid, Crabaret cannot convert films |
+| Other services on the same phone as well | HomeDroid, as described here |
+
+## What you need
+
+- A 64-bit ARM phone, as most newer phones are, with HomeDroid 2 or newer. See HomeDroid's own page for how to install it.
+- A computer or another device on the same home network, with a web browser.
+
+We tried this on one phone, a Galaxy A20 with Android 11, with HomeDroid 2.1.0 and Crabaret 0.4.2. The names of buttons and fields are from that version of HomeDroid and may differ a little in yours.
+
+## Before you begin
+
+- Crabaret in HomeDroid is a new, separate server. Users and progress from the Crabaret Server app do not come with it. Your films can stay where they are.
+- If the Crabaret Server app is on the same phone, stop it. Both use port 16192.
+- The phone needs internet for the install. It downloads about 34 MB.
+
+## Add Crabaret
+
+1. On the phone, open HomeDroid and start the server. The app shows the address of its dashboard, which ends in `:8800`, and the dashboard password.
+2. Open that address in a browser and sign in with the password.
+3. Open **Modules** and choose to add a custom container.
+4. Open **Import from docker run or docker-compose.yml** and paste this one line:
+
+```
+docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.4.2 --allow-set-up
+```
+
+5. The line fills in the form **Add custom container**. In the field **Library folder (optional)**, type `/media`.
+6. Press **Save & install**, and wait until Crabaret shows as running.
+
+## Let Crabaret see your films
+
+This is done on the phone itself.
+
+1. In the HomeDroid app, open **Apps** and find the card of Crabaret.
+2. Beside the library, which is inside the app to begin with, press **Change**. Choose the storage that holds your films: the internal shared storage, or a memory card if one is listed.
+3. HomeDroid asks for **Access to files**. Allow it. Without it, Crabaret cannot see your films.
+
+## Create your user
+
+Do this right after installing. Until there is a user, anyone on your network could create it.
+
+1. In a browser, open `http://phone-address:16192`. Use the same address as for the dashboard, with 16192 in place of 8800.
+2. Fill in a username and a password, and press **Set up this server**. This user is the administrator.
+
+The `--allow-set-up` at the end of the line allows this only while there is no administrator. You can leave it there.
+
+## Add your films
+
+Open **Settings**, **Libraries** in Crabaret, and add a folder in one of these two ways.
+
+**Leave the films where they are.** Give the library the real folder on the phone. In the internal storage, the path starts with `/storage/emulated/0/`, for example `/storage/emulated/0/Movies`. On a memory card it starts with `/storage/` and the name of the card.
+
+**Or use HomeDroid's folder.** Move your films into `Homedroid/custom-crabaret` on the storage you chose. Crabaret sees this folder as `/media`, so add `/media` as the library.
+
+[Folders and names](folders.md) says how to name films and series.
+
+## What works, and what does not
+
+- A film was found and played from the internal shared storage, both as `/media` and by its real path inside the `Homedroid` folder. Other folders, such as `Movies`, were not tried.
+- If Crabaret crashed, HomeDroid started it again after about 2 seconds.
+- After switching the service off and on, or HomeDroid itself, users, films and progress were still there.
+- It ran beside Jellyfin on the same phone.
+- **No converting.** Films a player cannot play will not play. Converting needs the [Crabaret Server app](install-phone.md).
+- **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low. That is part of the Crabaret Server app.
+- **Apps may not find the server by themselves.** Apps look for servers on port 7359. If another server on the phone already uses it, such as Jellyfin, type the address into the app: `http://phone-address:16192`.
+
+## Not tested yet
+
+- A memory card
+- Whether Crabaret starts when the phone starts
+- Running for days
+- Updating to a newer version of Crabaret
