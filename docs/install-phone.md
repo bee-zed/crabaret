@@ -20,7 +20,7 @@ The app is called **Crabaret Server**. It holds the whole server and the web app
 Or from a computer, with [Android's adb tool](https://developer.android.com/tools/adb) and USB debugging turned on:
 
 ```
-adb install -r crabaret-server-0.4.2-arm64.apk
+adb install -r crabaret-server-0.4.3-arm64.apk
 ```
 
 The `-r` keeps your settings when you update.
@@ -48,7 +48,8 @@ These are in the phone app only, because they belong to the phone.
 | Start when the phone starts | Starts what was running before |
 | Run only while charging | Stops when unplugged, and starts again on the charger |
 | Stay reachable with the screen off | Keeps answering while the phone sleeps. Uses more battery |
-| Protect the battery | Pauses at 8% battery or 45 °C, and goes on when it is safe |
+| Protect the battery | Pauses at 8% battery, and goes on above 15% or on the charger |
+| Heat limit | Pauses when the phone reaches the limit, and goes on 4 °C below it. 45 °C as installed. You can choose 40, 50, 55 or 60 °C, or switch it off |
 | Port | Change it if another app uses 16192 |
 | Forgotten password | Gives a user a new password |
 | Updates | Looks for a newer version, downloads it and installs it when you press the button |
@@ -72,4 +73,4 @@ It shows data sent, processor and memory use, battery level and heat over the la
 
 ## A phone that is always plugged in
 
-The app pauses at 45 °C, which helps, but a phone that stays on its charger for months has not been tested. Keep it in the open, not under a cushion or in the sun. If the back of the phone bulges, unplug it and stop using it.
+The app pauses at 45 °C unless you change the heat limit, which helps, but a phone that stays on its charger for months has not been tested. Keep it in the open, not under a cushion or in the sun. If the back of the phone bulges, unplug it and stop using it.

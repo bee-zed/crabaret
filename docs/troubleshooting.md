@@ -44,7 +44,7 @@ Wait as long as the message says. See [Users and passwords](users.md#too-many-wr
 
 - Allow Crabaret Server to run in the background, under Phone options, Permissions.
 - Many makers have a battery saver of their own. Look in Android's Settings for it.
-- "Paused: the phone is too hot" means over 45 °C. It goes on once the phone has cooled.
+- "Paused: the phone is too hot" means that the phone has reached the heat limit, 45 °C as installed. The message shows the reading and the limit. It goes on 4 °C below the limit. If your phone reads its heat wrongly, choose a higher limit or switch it off under Phone options, Heat limit.
 - With Run only while charging on, it stops when unplugged. That is meant so.
 
 ## No posters

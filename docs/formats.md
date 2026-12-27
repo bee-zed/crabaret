@@ -33,7 +33,7 @@ Measured on a Galaxy A20: a film starts after 5 to 7 seconds, and is converted 2
 
 ## Prepare films while charging
 
-The phone makes a 720p version of films that some players or a slow Wi-Fi cannot manage. It works only while charging and below 40 °C, on one film at a time, and within the space you allow. Your own files stay as they are.
+The phone makes a 720p version of films that some players or a slow Wi-Fi cannot manage. It works only while charging and 5 °C below the heat limit (40 °C as installed), on one film at a time, and within the space you allow. Your own files stay as they are.
 
 ## On a computer or in a container
 
