@@ -61,7 +61,7 @@ Open **Settings**, **Libraries** in Crabaret, and add a folder. Crabaret shows t
 - **Films that stay where they are.** The internal storage is `/storage/emulated/0`. A folder such as `Movies` is inside it.
 - **Films in HomeDroid's folder.** HomeDroid made the folder `Homedroid/custom-crabaret` on the storage you chose. You can move films there, and choose that folder.
 
-We tested this by giving Crabaret the full path of a folder, with a script. We have not yet tested choosing the folder by clicking through the list.
+We tested the list of folders with a script: it showed `emulated`, then `0`, then the folders of the internal storage, and a folder chosen by its full path was scanned and played. We have not yet clicked through the list in the browser.
 
 **If you cannot reach your films this way,** remove Crabaret in HomeDroid and add it again, this time without `-e MODULE_ROOTS=/storage` in the line. Then Crabaret offers only one folder, `/media`. That is HomeDroid's folder `Homedroid/custom-crabaret`, so move your films there.
 
@@ -80,7 +80,7 @@ We tested this by giving Crabaret the full path of a folder, with a script. We h
 ## Not tested yet
 
 - A memory card
-- Films in your own folders, such as `Movies`, and choosing a folder by clicking
+- Films in your own folders, such as `Movies`, and choosing a folder by clicking in the browser
 - Whether Crabaret starts when the phone starts
 - Running for days
 - Updating to a newer version of Crabaret
