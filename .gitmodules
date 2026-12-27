@@ -1,0 +1,13 @@
+[submodule "server"]
+	path = server
+	url = https://github.com/bee-zed/crabaret-server.git
+[submodule "android"]
+	path = android
+	url = https://github.com/bee-zed/crabaret-android.git
+[submodule "web"]
+	path = web
+	url = https://github.com/bee-zed/crabaret-web.git
+	shallow = true
+[submodule "website"]
+	path = website
+	url = https://github.com/bee-zed/crabaret-website.git

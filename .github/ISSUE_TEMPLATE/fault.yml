@@ -1,0 +1,14 @@
+name: Something does not work
+description: A fault in the server, the apps, the packages or the documentation
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What did you do, what did you expect, and what happened instead? Please leave out passwords and keys." }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Where does the server run, options: [Android phone, Windows, Linux, Docker or Podman, I do not know] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, description: "In the app or in Settings, About", placeholder: 0.3.0 }
+  - type: input
+    attributes: { label: What do you watch with, placeholder: "Crabaret for Android, Firefox on Windows ..." }

@@ -1,0 +1,27 @@
+# Sends the container images of a finished run of release.yml to ghcr.io/bee-zed/crabaret. Only runs when somebody starts it.
+name: Push the container image
+run-name: Push the container image ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Version, such as 0.3.0", required: true, type: string }
+      run: { description: "Number of the run of \"Release files\" that built it", required: true, type: string }
+      latest: { description: "Also call it latest", required: true, type: boolean, default: false }
+permissions: {}
+concurrency: { group: image, cancel-in-progress: false }
+jobs:
+  push:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { actions: read, packages: write }
+    env: { V: "${{ inputs.version }}", RUN: "${{ inputs.run }}", LATEST: "${{ inputs.latest }}", GH_TOKEN: "${{ github.token }}", I: ghcr.io/bee-zed/crabaret }
+    steps:
+      - run: |
+          [[ $V =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $RUN =~ ^[0-9]+$ ]]
+          [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '.path+" "+.conclusion')" = ".github/workflows/release.yml success" ] || { echo "Run $RUN is not a finished release build"; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { run-id: "${{ inputs.run }}", github-token: "${{ github.token }}", pattern: image-*, merge-multiple: true, path: in }
+      - run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin; trap 'docker logout ghcr.io' EXIT
+          for p in "x86_64 amd64" "aarch64 arm64"; do read -r a d <<<"$p"; docker load -q -i "in/image-$a.tar.gz"; [ "$(docker image inspect "crabaret-server:$V" --format '{{.Architecture}}')" = $d ]; docker tag "crabaret-server:$V" "$I:$V-$d"; docker push -q "$I:$V-$d"; done
+          T=(-t "$I:$V"); [ "$LATEST" != true ] || T+=(-t "$I:latest"); docker buildx imagetools create "${T[@]}" "$I:$V-amd64" "$I:$V-arm64"; docker buildx imagetools inspect "$I:$V"

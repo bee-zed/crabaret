@@ -1,0 +1,62 @@
+# Troubleshooting
+
+[All pages](index.md)
+
+## The page does not open
+
+- Is the server running? The phone app says so at the top. In a container, look at `docker ps`.
+- Are both devices on the same network? A guest Wi-Fi often keeps devices apart.
+- Does the address begin with `http://`, not `https://`? There is no HTTPS yet.
+- Did the address change? Compare it with the one in the phone app.
+
+## The port is already used
+
+Another program has the server's port. New servers use 16192. Servers set up before 0.4.2 use 8096, the same as Jellyfin. Stop the other program, or change the port: on a phone under Phone options, on a computer with `--port`, in a container with `-p 9000:16192`.
+
+## The library is empty
+
+- The folder must be of the right kind, films or series.
+- The server must be allowed to read it. On a phone, look at Phone options, Permissions. In a container, see the notes on user 1000 and on SELinux in [Docker](install-docker.md).
+- Series need a folder for each series inside the folder you chose.
+- Look for new files in Settings, under Libraries.
+
+## A film does not play
+
+The message names the part your player cannot play, such as the picture or the sound, and says why the server could not convert it.
+
+- "it only converts when it runs on a phone": the server is on a computer or in a container.
+- "the phone that runs the server has no decoder for EAC3 sound": that phone cannot read this sound. Another app may play the film as it is, for example Crabaret for Android.
+- "does not find the … sound in this file" or "does not start on the phone that runs the server": the server's messages say what the phone saw. Please report it.
+- "10-bit and HDR films cannot be converted yet": try another player that knows the format.
+- Another person is watching a converted film. Only one at a time is possible. The place becomes free about a minute after they leave.
+- A film in pieces: see [DASH and HLS](dash-hls.md).
+
+- "the server cannot read this kind of file": see [Other files](formats.md#other-files).
+- "This device can only play the first sound of a film": choose the first sound, or watch in the Crabaret app.
+
+Try another browser or app too. What can be played depends on the player.
+
+## "Too many attempts to sign in"
+
+Wait as long as the message says. See [Users and passwords](users.md#too-many-wrong-passwords).
+
+## The phone stops the server
+
+- Allow Crabaret Server to run in the background, under Phone options, Permissions.
+- Many makers have a battery saver of their own. Look in Android's Settings for it.
+- "Paused: the phone is too hot" means over 45 °C. It goes on once the phone has cooled.
+- With Run only while charging on, it stops when unplugged. That is meant so.
+
+## No posters
+
+Without a key, only pictures beside your films are shown. See [Settings](settings.md). A title without a year may be mistaken for another, so add the year to the name.
+
+## See what the server says
+
+| Where | How |
+| --- | --- |
+| Phone | Phone options, then Messages |
+| Container | `docker logs crabaret` |
+| systemd | `journalctl --user -u crabaret` |
+
+Before you send messages to anybody, remove names and addresses.
