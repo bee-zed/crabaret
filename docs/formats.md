@@ -43,7 +43,7 @@ Nothing is converted there. It says so in the message when a film cannot be play
 
 | Kind | Works |
 | --- | --- |
-| `.srt` and `.vtt` files beside the film | Yes, in UTF-8, UTF-16 or Western European (Windows-1252). Others, such as older Russian and Arabic files, show wrong letters: save them as UTF-8 |
+| `.srt` and `.vtt` files beside the film | Yes, in UTF-8 or UTF-16. Older files in a Windows character set are read by the language in the file's name: `Film.ru.srt` as Cyrillic, `Film.ar.srt` as Arabic, and so for Greek, Hebrew, Turkish and Central European languages. Without a language in the name, Crabaret guesses between Western European, Cyrillic and Arabic. If the letters come out wrong, save the file as UTF-8 |
 | SRT, WebVTT and MP4 text inside MKV and MP4 | Yes. They are taken out the first time somebody chooses one, and kept |
 | ASS and SSA inside the film | As plain text, without their look |
 | PGS (Blu-ray) and VobSub (DVD), which are pictures | No, except in players that read them from the film itself |

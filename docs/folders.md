@@ -8,6 +8,8 @@ Give films and series a folder each, and add both in Settings, under Libraries. 
 
 A library may have several folders, for example films on the phone and more on a memory card. Under Libraries, press **Add a folder** on the library. What is in its folders shows as one library. A series that is in two folders of one library, under the same folder name, becomes one series. The same film in two folders shows twice.
 
+While a memory card or drive is out, its films are not listed. Settings then says that the folder is empty or cannot be read. Put the card back and scan again: the films return, with your watch marks.
+
 ## Films
 
 ```
@@ -58,7 +60,7 @@ The end is `.jpg`, `.jpeg`, `.png` or `.webp`. When several films share a folder
 
 ## Descriptions
 
-`.nfo` files as Kodi writes them are read: title, year, plot, genres, people, rating and more. For a film, use the film's file name or `movie.nfo`. For a series, `tvshow.nfo`.
+`.nfo` files as Kodi writes them are read: title, year, plot, genres, people, rating and more. For a film, use the film's file name or `movie.nfo`. For a series, `tvshow.nfo`. For a season, `season.nfo` in the season's folder.
 
 Names, pictures and `.nfo` files beside your films always win over what is found online.
 

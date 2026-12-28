@@ -14,7 +14,7 @@
 
 ## What you need
 
-We tried this on one phone, a Galaxy A20 with Android 11, with HomeDroid 2.1.0 and Crabaret 0.4.2. The names of buttons and fields are from that version of HomeDroid and may differ a little in yours.
+We tried this on a Galaxy A20 with Android 11, with HomeDroid 2.1.0 and Crabaret 0.4.2 to 0.4.4. A second phone, a Huawei Mate 9, was set up by hand with this guide, with films on its internal storage, and works. The names of buttons and fields are from that version of HomeDroid and may differ a little in yours.
 
 - A 64-bit ARM phone, as most newer phones are, with HomeDroid 2 or newer. See HomeDroid's own page for how to install it.
 - A computer or another device on the same home network, with a web browser.
@@ -33,7 +33,7 @@ We tried this on one phone, a Galaxy A20 with Android 11, with HomeDroid 2.1.0 a
 4. Open **Import from docker run or docker-compose.yml** and paste this one line:
 
 ```
-docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.4.4 --allow-set-up
+docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.4.5 --allow-set-up
 ```
 
 5. The line fills in the form **Add custom container**. In the field **Library folder (optional)**, type `/media`. Check that **Persistent folders** says `data:/data` and **Environment variables** says `MODULE_ROOTS=/storage`.
@@ -73,6 +73,8 @@ We tested the list of folders with a script: it showed `emulated`, then `0`, the
 - If Crabaret crashed, HomeDroid started it again after about 2 seconds.
 - After switching the service off and on, or HomeDroid itself, users, films and progress were still there.
 - It ran beside Jellyfin on the same phone.
+- Updating kept everything. We changed the version twice (0.4.2 to 0.4.3, then to 0.4.4) with a script, through HomeDroid's API. Users, films, watch marks and the place in a film were still there. The server was away for about 20 seconds.
+- A library with two folders worked, added in the browser.
 - **No converting.** Films a player cannot play will not play. Converting needs the [Crabaret Server app](install-phone.md).
 - **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low. That is part of the Crabaret Server app.
 - **Apps may not find the server by themselves.** Apps look for servers on port 7359. If another server on the phone already uses it, such as Jellyfin, type the address into the app: `http://phone-address:16192`.
@@ -83,4 +85,4 @@ We tested the list of folders with a script: it showed `emulated`, then `0`, the
 - Films in your own folders, such as `Movies`, and choosing a folder by clicking in the browser
 - Whether Crabaret starts when the phone starts
 - Running for days
-- Updating to a newer version of Crabaret
+- Updating to a newer version of Crabaret in HomeDroid's own form. See below for what we did try.

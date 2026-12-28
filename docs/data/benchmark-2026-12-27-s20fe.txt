@@ -1,0 +1,486 @@
+# Part A
+
+Versions: {"com.crabaret.hub.bench": "0.4.2", "dev.homedroid": "1.2.0"}. Counted runs: 11. Spoiled and done again: 8.
+
+Middle (lowest to highest). "No clear difference": the two ranges overlap. A better or less is only said with 6 counted runs of each server.
+
+
+## Without screen recording
+
+| | Crabaret, 3 runs | Jellyfin in HomeDroid, 3 runs | |
+| --- | ---: | ---: | --- |
+| wifi_mb_s | 8.5 (6.59 to 9.92) | 9.25 (8.07 to 9.57) | too few runs (3 of 6) |
+| start / ready_s | 0.75 (0.67 to 0.82) | 80.2 (56.6 to 92.39) | too few runs (3 of 6) |
+| start / first_answer_s | 0.75 (0.67 to 0.82) | 2.06 (1.67 to 2.16) | too few runs (3 of 6) |
+| memory_app_open / programs / com.crabaret.hub.bench | 106.1 (96.8 to 107) | – | only one of them |
+| memory_app_open / programs / com.google.android.webview | 59.4 (51.5 to 65.6) | – | only one of them |
+| memory_app_open / programs / libmedia_server.so | 5.7 (4.9 to 5.8) | – | only one of them |
+| memory_app_open / total_mb | 171.3 (154 to 177.5) | 382.3 (377.6 to 384.6) | too few runs (3 of 6) |
+| memory_app_open / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (3 of 6) |
+| memory_at_rest / programs / com.crabaret.hub.bench | 56.6 (54.6 to 65.1) | – | only one of them |
+| memory_at_rest / programs / com.google.android.webview | 55.9 (50.3 to 63) | – | only one of them |
+| memory_at_rest / programs / libmedia_server.so | 5.6 (3.9 to 5.8) | – | only one of them |
+| memory_at_rest / total_mb | 116.1 (110.8 to 133.9) | 339.6 (316.5 to 344.4) | too few runs (3 of 6) |
+| memory_at_rest / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (3 of 6) |
+| pages_network / server information / middle_ms | 2.79 (2.41 to 2.99) | 18.62 (15.17 to 18.65) | too few runs (3 of 6) |
+| pages_network / server information / p95_ms | 3.77 (3.77 to 4.42) | 24.15 (22.33 to 26.01) | too few runs (3 of 6) |
+| pages_network / server information / most_ms | 4.51 (3.99 to 4.64) | 34.79 (27.68 to 36.68) | too few runs (3 of 6) |
+| pages_network / server information / bytes | 217 (217 to 217) | 219 (219 to 219) | too few runs (3 of 6) |
+| pages_network / home: libraries / middle_ms | 2.98 (2.56 to 3.41) | 80.94 (67.91 to 87.24) | too few runs (3 of 6) |
+| pages_network / home: libraries / p95_ms | 4.87 (2.94 to 5.41) | 91.64 (84.62 to 136.81) | too few runs (3 of 6) |
+| pages_network / home: libraries / most_ms | 5.25 (4.56 to 6.36) | 124.43 (92.64 to 140.2) | too few runs (3 of 6) |
+| pages_network / home: libraries / bytes | 1160 (1160 to 1160) | 1146 (1146 to 1146) | too few runs (3 of 6) |
+| pages_network / home: continue watching / middle_ms | 3.39 (2.61 to 3.94) | 84.02 (65.36 to 89.93) | too few runs (3 of 6) |
+| pages_network / home: continue watching / p95_ms | 4.85 (3.3 to 5.01) | 87.11 (71.44 to 95.94) | too few runs (3 of 6) |
+| pages_network / home: continue watching / most_ms | 6.46 (5.97 to 17.68) | 87.8 (74.88 to 99.2) | too few runs (3 of 6) |
+| pages_network / home: continue watching / bytes | 676 (676 to 676) | 742 (742 to 743) | too few runs (3 of 6) |
+| pages_network / home: newest / middle_ms | 3.29 (2.42 to 3.46) | 50.09 (37.88 to 50.86) | too few runs (3 of 6) |
+| pages_network / home: newest / p95_ms | 4.96 (3.21 to 5.07) | 56.21 (41.76 to 60.32) | too few runs (3 of 6) |
+| pages_network / home: newest / most_ms | 6.56 (5.82 to 15.77) | 64.22 (44.3 to 66.56) | too few runs (3 of 6) |
+| pages_network / home: newest / bytes | 1173 (1173 to 1173) | 1335 (1335 to 1336) | too few runs (3 of 6) |
+| pages_network / list of films / middle_ms | 2.93 (2.62 to 3.18) | 87.56 (68.82 to 89.76) | too few runs (3 of 6) |
+| pages_network / list of films / p95_ms | 5.77 (5.07 to 6.19) | 94.21 (75.66 to 96.76) | too few runs (3 of 6) |
+| pages_network / list of films / most_ms | 8.41 (5.31 to 14.69) | 97.86 (77.86 to 98.78) | too few runs (3 of 6) |
+| pages_network / list of films / bytes | 1219 (1219 to 1219) | 1351 (1351 to 1352) | too few runs (3 of 6) |
+| pages_network / search / middle_ms | 3.17 (2.93 to 3.74) | 88.88 (69.07 to 90.66) | too few runs (3 of 6) |
+| pages_network / search / p95_ms | 5.58 (4.33 to 6.98) | 93.34 (77.89 to 95.69) | too few runs (3 of 6) |
+| pages_network / search / most_ms | 6.39 (4.69 to 10) | 96.87 (78.31 to 101.21) | too few runs (3 of 6) |
+| pages_network / search / bytes | 590 (590 to 590) | 656 (656 to 656) | too few runs (3 of 6) |
+| pages_network / one film / middle_ms | 4.53 (3.73 to 4.72) | 60.51 (50.02 to 64.54) | too few runs (3 of 6) |
+| pages_network / one film / p95_ms | 6.02 (5.57 to 6.61) | 65.39 (63.74 to 79.24) | too few runs (3 of 6) |
+| pages_network / one film / most_ms | 6.78 (6.32 to 11.59) | 68.06 (67.33 to 89.52) | too few runs (3 of 6) |
+| pages_network / one film / bytes | 4859 (4859 to 4859) | 6019 (6019 to 6020) | too few runs (3 of 6) |
+| pages_network / ready to play / middle_ms | 3.51 (3.29 to 3.9) | 56.06 (43.21 to 57) | too few runs (3 of 6) |
+| pages_network / ready to play / p95_ms | 5.08 (4.29 to 5.18) | 62.67 (53.4 to 146.26) | too few runs (3 of 6) |
+| pages_network / ready to play / most_ms | 5.35 (5.03 to 5.69) | 65.77 (62.92 to 170.46) | too few runs (3 of 6) |
+| pages_network / ready to play / bytes | 2287 (2287 to 2287) | 2788 (2788 to 2788) | too few runs (3 of 6) |
+| cpu_ms_per_question_network | 0.637 (0.566 to 0.637) | 90.849 (77.524 to 94.033) | too few runs (3 of 6) |
+| pages_device / server information / middle_ms | 0.18 (0.16 to 0.42) | 18.87 (13.42 to 20.07) | too few runs (3 of 6) |
+| pages_device / server information / p95_ms | 0.4 (0.18 to 1.1) | 23.73 (18.89 to 25.01) | too few runs (3 of 6) |
+| pages_device / server information / most_ms | 0.43 (0.22 to 2.15) | 30.15 (23.13 to 32.13) | too few runs (3 of 6) |
+| pages_device / server information / bytes | 212 (212 to 212) | 214 (214 to 214) | too few runs (3 of 6) |
+| pages_device / home: libraries / middle_ms | 0.23 (0.2 to 0.47) | 83.62 (63.96 to 84.3) | too few runs (3 of 6) |
+| pages_device / home: libraries / p95_ms | 0.26 (0.23 to 0.98) | 90.17 (71.98 to 91.01) | too few runs (3 of 6) |
+| pages_device / home: libraries / most_ms | 0.36 (0.28 to 3.1) | 92.53 (73.7 to 94.8) | too few runs (3 of 6) |
+| pages_device / home: libraries / bytes | 1160 (1160 to 1160) | 1146 (1146 to 1146) | too few runs (3 of 6) |
+| pages_device / home: continue watching / middle_ms | 0.18 (0.18 to 0.4) | 85.91 (66.61 to 88.02) | too few runs (3 of 6) |
+| pages_device / home: continue watching / p95_ms | 0.22 (0.2 to 1.09) | 91.54 (71.29 to 92.87) | too few runs (3 of 6) |
+| pages_device / home: continue watching / most_ms | 1.1 (0.33 to 5.54) | 93.46 (73.02 to 98) | too few runs (3 of 6) |
+| pages_device / home: continue watching / bytes | 676 (676 to 676) | 742 (742 to 743) | too few runs (3 of 6) |
+| pages_device / home: newest / middle_ms | 0.18 (0.18 to 0.41) | 47.84 (37.37 to 49.47) | too few runs (3 of 6) |
+| pages_device / home: newest / p95_ms | 0.63 (0.52 to 0.72) | 54.89 (45.53 to 59.2) | too few runs (3 of 6) |
+| pages_device / home: newest / most_ms | 1.42 (0.8 to 5) | 57.13 (49.57 to 60.24) | too few runs (3 of 6) |
+| pages_device / home: newest / bytes | 1173 (1173 to 1173) | 1335 (1335 to 1336) | too few runs (3 of 6) |
+| pages_device / list of films / middle_ms | 0.2 (0.2 to 0.3) | 86.48 (66.65 to 87.76) | too few runs (3 of 6) |
+| pages_device / list of films / p95_ms | 0.65 (0.64 to 0.98) | 93.44 (72.9 to 93.48) | too few runs (3 of 6) |
+| pages_device / list of films / most_ms | 1.47 (0.73 to 1.5) | 94.1 (74.35 to 95.42) | too few runs (3 of 6) |
+| pages_device / list of films / bytes | 1219 (1219 to 1219) | 1351 (1351 to 1352) | too few runs (3 of 6) |
+| pages_device / search / middle_ms | 0.18 (0.17 to 0.39) | 86.03 (66.8 to 87.88) | too few runs (3 of 6) |
+| pages_device / search / p95_ms | 0.61 (0.56 to 0.71) | 93.14 (73.46 to 93.84) | too few runs (3 of 6) |
+| pages_device / search / most_ms | 0.68 (0.63 to 1.77) | 94.27 (74.71 to 96.01) | too few runs (3 of 6) |
+| pages_device / search / bytes | 590 (590 to 590) | 656 (656 to 656) | too few runs (3 of 6) |
+| pages_device / one film / middle_ms | 0.27 (0.27 to 0.43) | 55.56 (47.36 to 59.06) | too few runs (3 of 6) |
+| pages_device / one film / p95_ms | 0.84 (0.33 to 1.51) | 62.18 (56.24 to 71.72) | too few runs (3 of 6) |
+| pages_device / one film / most_ms | 1.08 (0.71 to 2.07) | 64.17 (56.64 to 72.23) | too few runs (3 of 6) |
+| pages_device / one film / bytes | 4859 (4859 to 4859) | 6019 (6019 to 6020) | too few runs (3 of 6) |
+| pages_device / ready to play / middle_ms | 0.53 (0.46 to 0.85) | 49.67 (41.35 to 53.2) | too few runs (3 of 6) |
+| pages_device / ready to play / p95_ms | 0.93 (0.8 to 2.19) | 58.78 (49.21 to 63.25) | too few runs (3 of 6) |
+| pages_device / ready to play / most_ms | 1.4 (0.97 to 4.34) | 59.17 (51.84 to 66.42) | too few runs (3 of 6) |
+| pages_device / ready to play / bytes | 2287 (2287 to 2287) | 2788 (2788 to 2788) | too few runs (3 of 6) |
+| cpu_ms_per_question | 0.212 (0.212 to 0.33) | 74.646 (57.028 to 75.259) | too few runs (3 of 6) |
+| viewers / steps / 1 / waits | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 1 / stalled_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 1 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 1 / least_ahead_s | 12.5 (12.4 to 13) | 12.7 (12.5 to 13) | too few runs (3 of 6) |
+| viewers / steps / 1 / dropped | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 1 / shown | 751 (751 to 754) | 751 (751 to 752) | too few runs (3 of 6) |
+| viewers / steps / 1 / laptop_cpu_percent | 31.9 (21.2 to 40.6) | 15.5 (11.3 to 17.5) | too few runs (3 of 6) |
+| viewers / steps / 2 / starts_ms | 1491 (1287 to 2242) | 1892 (1607 to 1999) | too few runs (3 of 6) |
+| viewers / steps / 2 / waits | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 2 / stalled_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 2 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 2 / least_ahead_s | 9.4 (9.2 to 10) | 9.3 (9.2 to 9.6) | too few runs (3 of 6) |
+| viewers / steps / 2 / dropped | 0 (0 to 4) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 2 / shown | 1506 (1504 to 1507) | 1503 (1503 to 1504) | too few runs (3 of 6) |
+| viewers / steps / 2 / laptop_cpu_percent | 45.6 (42.7 to 56.1) | 21.2 (20.4 to 30.9) | too few runs (3 of 6) |
+| viewers / steps / 4 / starts_ms | 2856 (2551 to 5617) | 3346 (2939 to 4275) | too few runs (3 of 6) |
+| viewers / steps / 4 / waits | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 4 / stalled_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 4 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 4 / least_ahead_s | 2.3 (2.3 to 2.9) | 3.4 (3.4 to 9.4) | too few runs (3 of 6) |
+| viewers / steps / 4 / dropped | 6 (2 to 237) | 0 (0 to 1) | too few runs (3 of 6) |
+| viewers / steps / 4 / shown | 3011 (2836 to 3013) | 3008 (3008 to 3012) | too few runs (3 of 6) |
+| viewers / steps / 4 / laptop_cpu_percent | 55.2 (49.9 to 94.7) | 38.3 (37.5 to 57.2) | too few runs (3 of 6) |
+| viewers / steps / 8 / starts_ms | 8142 (5205 to 17811) | 10028 (5517 to 10342) | too few runs (3 of 6) |
+| viewers / steps / 8 / waits | 4 (0 to 30) | 1 (0 to 10) | too few runs (3 of 6) |
+| viewers / steps / 8 / stalled_ms | 275 (0 to 15768) | 300 (0 to 1301) | too few runs (3 of 6) |
+| viewers / steps / 8 / starved_ms | 0 (0 to 3689) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / steps / 8 / least_ahead_s | 1.7 (0 to 2.2) | 2.1 (1.1 to 2.3) | too few runs (3 of 6) |
+| viewers / steps / 8 / dropped | 353 (6 to 2091) | 84 (28 to 1187) | too few runs (3 of 6) |
+| viewers / steps / 8 / shown | 3027 (1321 to 5804) | 6009 (4723 to 6050) | too few runs (3 of 6) |
+| viewers / steps / 8 / laptop_cpu_percent | 93.2 (62.6 to 100) | 85 (80.5 to 99.2) | too few runs (3 of 6) |
+| viewers / film / start_ms | 1298 (1209 to 1915) | 2224 (2196 to 2472) | too few runs (3 of 6) |
+| viewers / film / jump_ms | 411 (409 to 468) | 200 (169 to 258) | too few runs (3 of 6) |
+| viewers / film / stalled_ms | 0 (0 to 0) | 100 (0 to 100) | too few runs (3 of 6) |
+| viewers / film / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / film / dropped | 0 (0 to 3) | 0 (0 to 0) | too few runs (3 of 6) |
+| viewers / film / shown | 265 (263 to 268) | 265 (263 to 265) | too few runs (3 of 6) |
+| viewers / film / laptop_cpu_percent | 32.5 (30.6 to 40.1) | 15.5 (13.1 to 16.3) | too few runs (3 of 6) |
+| viewers / laptop_was_the_limit_from | 4 (0 to 8) | 0 (0 to 8) | too few runs (3 of 6) |
+| viewers / most_without_pause | 8 (4 to 8) | 8 (8 to 8) | too few runs (3 of 6) |
+| ramp / steps / 1 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| ramp / steps / 1 / mb_s | 1 (1 to 1) | 1 (1 to 1) | too few runs (3 of 6) |
+| ramp / steps / 1 / first_byte_ms | 10.7 (9.2 to 14.3) | 86 (51.4 to 88) | too few runs (3 of 6) |
+| ramp / steps / 1 / behind_s | 0.01 (0.01 to 0.02) | 0.08 (0.05 to 0.08) | too few runs (3 of 6) |
+| ramp / steps / 1 / bytes | 8.03438e+06 (8.01706e+06 to 8.03449e+06) | 8.0623e+06 (8.04107e+06 to 8.06279e+06) | too few runs (3 of 6) |
+| ramp / steps / 2 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| ramp / steps / 2 / mb_s | 2 (2 to 2) | 2 (2 to 2) | too few runs (3 of 6) |
+| ramp / steps / 2 / first_byte_ms | 11.8 (11.4 to 14.3) | 56 (50 to 64.7) | too few runs (3 of 6) |
+| ramp / steps / 2 / behind_s | 0.01 (0 to 0.01) | 0.05 (0.04 to 0.06) | too few runs (3 of 6) |
+| ramp / steps / 2 / bytes | 1.60505e+07 (1.60453e+07 to 1.60869e+07) | 1.60952e+07 (1.60619e+07 to 1.61191e+07) | too few runs (3 of 6) |
+| ramp / steps / 4 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| ramp / steps / 4 / mb_s | 4 (4 to 4) | 4 (4 to 4) | too few runs (3 of 6) |
+| ramp / steps / 4 / first_byte_ms | 16.9 (10.7 to 18.3) | 77.4 (66.9 to 81.9) | too few runs (3 of 6) |
+| ramp / steps / 4 / behind_s | 0.01 (0.01 to 0.02) | 0.08 (0.06 to 0.16) | too few runs (3 of 6) |
+| ramp / steps / 4 / bytes | 3.20955e+07 (3.20605e+07 to 3.21003e+07) | 3.21571e+07 (3.20741e+07 to 3.21896e+07) | too few runs (3 of 6) |
+| ramp / steps / 6 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| ramp / steps / 6 / mb_s | 6 (6 to 6) | 6 (6 to 6) | too few runs (3 of 6) |
+| ramp / steps / 6 / first_byte_ms | 14.4 (13.5 to 17.8) | 104.5 (98.3 to 104.7) | too few runs (3 of 6) |
+| ramp / steps / 6 / behind_s | 0.01 (0.01 to 0.05) | 0.11 (0.1 to 0.14) | too few runs (3 of 6) |
+| ramp / steps / 6 / bytes | 4.81434e+07 (4.81298e+07 to 4.82369e+07) | 4.81568e+07 (4.81558e+07 to 4.82006e+07) | too few runs (3 of 6) |
+| ramp / steps / 8 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| ramp / steps / 8 / mb_s | 8 (7.4 to 8) | 7.61 (6.77 to 8) | too few runs (3 of 6) |
+| ramp / steps / 8 / first_byte_ms | 20.5 (19.9 to 22.1) | 132.2 (127.6 to 138.4) | too few runs (3 of 6) |
+| ramp / steps / 8 / behind_s | 1.56 (0.12 to 2.37) | 3.99 (0.13 to 5.7) | too few runs (3 of 6) |
+| ramp / steps / 8 / bytes | 6.41147e+07 (5.94671e+07 to 6.41395e+07) | 6.10741e+07 (5.4447e+07 to 6.42943e+07) | too few runs (3 of 6) |
+| ramp / most_viewers | 6 (6 to 8) | 6 (6 to 10) | too few runs (3 of 6) |
+| ramp / most_mb_s | 8 (7.4 to 8) | 7.61 (6.77 to 9.68) | too few runs (3 of 6) |
+| ramp / share_of_wifi_percent | 94 (75 to 121) | 94 (71 to 105) | too few runs (3 of 6) |
+| memory_after / programs / com.crabaret.hub.bench | 98.7 (70.1 to 99.8) | – | only one of them |
+| memory_after / programs / com.google.android.webview | 63.4 (47.1 to 63.4) | – | only one of them |
+| memory_after / programs / libmedia_server.so | 7 (5.9 to 7.9) | – | only one of them |
+| memory_after / total_mb | 169.1 (123.1 to 171.1) | 419.7 (374.9 to 455) | too few runs (3 of 6) |
+| memory_after / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (3 of 6) |
+| size_mb | 12 (12 to 12) | 52.3 (52.3 to 52.3) | too few runs (3 of 6) |
+| use / Nothing runs (baseline) / whole_cpu_percent | 4.17 (2.81 to 6.27) | 3.39 (3.19 to 3.97) | too few runs (3 of 6) |
+| use / Nothing runs (baseline) / server_cpu_s | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Nothing runs (baseline) / server_cpu_core_percent | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Nothing runs (baseline) / free_mb | 2868 (2730 to 2947) | 2643 (2360 to 2757) | too few runs (3 of 6) |
+| use / Nothing runs (baseline) / server_rss_mb | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Speed of the Wi-Fi / whole_cpu_percent | 6.55 (5.94 to 8.18) | 6.01 (5.73 to 6.31) | too few runs (3 of 6) |
+| use / Speed of the Wi-Fi / server_cpu_s | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Speed of the Wi-Fi / server_cpu_core_percent | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Speed of the Wi-Fi / free_mb | 2685 (2678 to 2922) | 2663 (2341 to 2784) | too few runs (3 of 6) |
+| use / Speed of the Wi-Fi / server_rss_mb | 0 (0 to 0) | 0 (0 to 0) | too few runs (3 of 6) |
+| use / Start / server_cpu_s | 0.84 (0.55 to 0.85) | 150.39 (113.73 to 173.31) | too few runs (3 of 6) |
+| use / At rest / whole_cpu_percent | 4.88 (2.7 to 13.3) | 5.39 (4.55 to 6.43) | too few runs (3 of 6) |
+| use / At rest / server_cpu_s | 0.27 (0.21 to 0.36) | 0.2 (0.19 to 0.21) | too few runs (3 of 6) |
+| use / At rest / server_cpu_core_percent | 0.23 (0.17 to 0.3) | 0.17 (0.16 to 0.17) | too few runs (3 of 6) |
+| use / At rest / free_mb | 2606 (2199 to 2804) | 2457 (1960 to 2475) | too few runs (3 of 6) |
+| use / At rest / server_rss_mb | 320 (306.6 to 322.8) | 451.6 (444 to 452) | too few runs (3 of 6) |
+| use / film / whole_cpu_percent | 5.88 (4.78 to 6.23) | 11.29 (11.15 to 12.07) | too few runs (3 of 6) |
+| use / film / server_cpu_s | 0.4 (0.27 to 0.41) | 4.46 (4.31 to 4.63) | too few runs (3 of 6) |
+| use / film / server_cpu_core_percent | 4 (2.7 to 4.1) | 44.6 (43.1 to 46.3) | too few runs (3 of 6) |
+| use / film / free_mb | 2435 (2094 to 2783) | 2378 (1918 to 2435) | too few runs (3 of 6) |
+| use / film / server_rss_mb | 306.4 (290.7 to 327.8) | 483.7 (439.4 to 483.8) | too few runs (3 of 6) |
+| use / 1 viewers / whole_cpu_percent | 4.81 (4.53 to 11.71) | 7.97 (6.55 to 9.12) | too few runs (3 of 6) |
+| use / 1 viewers / server_cpu_s | 0.41 (0.33 to 0.52) | 3.88 (3.2 to 4.24) | too few runs (3 of 6) |
+| use / 1 viewers / server_cpu_core_percent | 1.64 (1.32 to 2.08) | 14.92 (12.8 to 16.31) | too few runs (3 of 6) |
+| use / 1 viewers / free_mb | 2465 (2117 to 2679) | 2354 (1921 to 2429) | too few runs (3 of 6) |
+| use / 1 viewers / server_rss_mb | 307.9 (283.8 to 328.1) | 482.2 (441.8 to 483.2) | too few runs (3 of 6) |
+| use / 2 viewers / whole_cpu_percent | 6.72 (5.11 to 9.4) | 9.56 (7.13 to 11.64) | too few runs (3 of 6) |
+| use / 2 viewers / server_cpu_s | 0.47 (0.45 to 0.53) | 4.2 (2.68 to 4.89) | too few runs (3 of 6) |
+| use / 2 viewers / server_cpu_core_percent | 1.88 (1.8 to 2.12) | 16.8 (10.72 to 19.56) | too few runs (3 of 6) |
+| use / 2 viewers / free_mb | 2482 (2112 to 2597) | 2349 (1762 to 2417) | too few runs (3 of 6) |
+| use / 2 viewers / server_rss_mb | 312 (274.4 to 332.1) | 485 (420.7 to 486.6) | too few runs (3 of 6) |
+| use / 4 viewers / whole_cpu_percent | 4.69 (4.51 to 5.81) | 8.38 (8.17 to 16.68) | too few runs (3 of 6) |
+| use / 4 viewers / server_cpu_s | 0.59 (0.53 to 0.64) | 5.2 (4.81 to 6.41) | too few runs (3 of 6) |
+| use / 4 viewers / server_cpu_core_percent | 2.36 (2.12 to 2.46) | 20.8 (19.24 to 25.64) | too few runs (3 of 6) |
+| use / 4 viewers / free_mb | 2476 (2067 to 2555) | 2324 (1765 to 2395) | too few runs (3 of 6) |
+| use / 4 viewers / server_rss_mb | 318.2 (279.1 to 339.7) | 502 (432.6 to 506.6) | too few runs (3 of 6) |
+| use / 8 viewers / whole_cpu_percent | 7.54 (4.82 to 7.85) | 11.03 (10.44 to 17.76) | too few runs (3 of 6) |
+| use / 8 viewers / server_cpu_s | 0.6 (0.57 to 0.78) | 10.76 (8.39 to 10.95) | too few runs (3 of 6) |
+| use / 8 viewers / server_cpu_core_percent | 2.31 (2.28 to 3) | 41.38 (33.56 to 42.12) | too few runs (3 of 6) |
+| use / 8 viewers / free_mb | 2422 (1964 to 2491) | 2086 (1785 to 2294) | too few runs (3 of 6) |
+| use / 8 viewers / server_rss_mb | 328.9 (282.1 to 344.4) | 488.7 (427.5 to 523.6) | too few runs (3 of 6) |
+| use / Simulated viewers / whole_cpu_percent | 10.08 (6.35 to 11.82) | 12.14 (9.84 to 12.78) | too few runs (3 of 6) |
+| use / Simulated viewers / server_cpu_s | 1.73 (1.56 to 2.09) | 10.64 (10.1 to 14.68) | too few runs (3 of 6) |
+| use / Simulated viewers / server_cpu_core_percent | 4.33 (3.8 to 4.35) | 26.6 (25.25 to 29.96) | too few runs (3 of 6) |
+| use / Simulated viewers / free_mb | 2431 (1912 to 2494) | 2086 (2041 to 2319) | too few runs (3 of 6) |
+| use / Simulated viewers / server_rss_mb | 324.4 (274 to 326.1) | 476.5 (422 to 521.7) | too few runs (3 of 6) |
+| more_than_baseline / cpu_percent | -0.11 (-1.39 to 9.13) | 2 (1.36 to 2.46) | too few runs (3 of 6) |
+| more_than_baseline / memory_taken_mb | 262 (143 to 531) | 282 (186 to 400) | too few runs (3 of 6) |
+| ramp / steps / 10 / failed | 0 | 0 | too few runs (1 of 6) |
+| ramp / steps / 10 / mb_s | 7.96 | 9.68 | too few runs (1 of 6) |
+| ramp / steps / 10 / first_byte_ms | 21.9 | 165.7 | too few runs (1 of 6) |
+| ramp / steps / 10 / behind_s | 5.27 | 0.94 | too few runs (1 of 6) |
+| ramp / steps / 10 / bytes | 6.3911e+07 | 7.77761e+07 | too few runs (1 of 6) |
+| memory_app_open / programs / jellyfin | – | 256.4 (250.3 to 256.6) | only one of them |
+| memory_app_open / programs / dev.homedroid | – | 71.9 (70.1 to 72) | only one of them |
+| memory_app_open / programs / libsshd.so | – | 6.5 (6.3 to 6.6) | only one of them |
+| memory_app_open / programs / libcaddy.so | – | 47.9 (47.4 to 48.7) | only one of them |
+| memory_app_open / programs / libproot.so | – | 1.3 (1.2 to 1.3) | only one of them |
+| memory_at_rest / programs / jellyfin | – | 250.7 (243.1 to 255.6) | only one of them |
+| memory_at_rest / programs / dev.homedroid | – | 32.9 (31.5 to 33.2) | only one of them |
+| memory_at_rest / programs / libsshd.so | – | 6.6 (5 to 6.8) | only one of them |
+| memory_at_rest / programs / libcaddy.so | – | 47.6 (35.6 to 48.1) | only one of them |
+| memory_at_rest / programs / libproot.so | – | 1.3 (1.2 to 1.3) | only one of them |
+| memory_after / programs / jellyfin | – | 310.9 (286.8 to 329.3) | only one of them |
+| memory_after / programs / dev.homedroid | – | 68.3 (66.3 to 69.8) | only one of them |
+| memory_after / programs / libsshd.so | – | 5 (3 to 6.6) | only one of them |
+| memory_after / programs / libcaddy.so | – | 34.3 (17.6 to 48.1) | only one of them |
+| memory_after / programs / libproot.so | – | 1.2 (1.2 to 1.2) | only one of them |
+| use / Start / whole_cpu_percent | – | 24.47 (23.78 to 27.83) | only one of them |
+| use / Start / server_cpu_core_percent | – | 182.43 (181.19 to 189.55) | only one of them |
+| use / Start / free_mb | – | 2494 (2163 to 2575) | only one of them |
+| use / Start / server_rss_mb | – | 445.7 (442.2 to 455.1) | only one of them |
+| use / Pages over the network / whole_cpu_percent | – | 20.93 (20.53 to 21.69) | only one of them |
+| use / Pages over the network / server_cpu_s | – | 38.52 (32.21 to 39.43) | only one of them |
+| use / Pages over the network / server_cpu_core_percent | – | 128.4 (127.19 to 134.21) | only one of them |
+| use / Pages over the network / free_mb | – | 2419 (1937 to 2472) | only one of them |
+| use / Pages over the network / server_rss_mb | – | 458.1 (416.8 to 461.4) | only one of them |
+| use / Pages on the device itself / whole_cpu_percent | – | 17.92 (16.79 to 18.13) | only one of them |
+| use / Pages on the device itself / server_cpu_s | – | 31.65 (24.44 to 32.03) | only one of them |
+| use / Pages on the device itself / server_cpu_core_percent | – | 113.04 (111.09 to 114.39) | only one of them |
+| use / Pages on the device itself / free_mb | – | 2401 (1933 to 2458) | only one of them |
+| use / Pages on the device itself / server_rss_mb | – | 457.1 (413.5 to 459.5) | only one of them |
+
+## With screen recording
+
+| | Crabaret, 2 runs | Jellyfin in HomeDroid, 3 runs | |
+| --- | ---: | ---: | --- |
+| wifi_mb_s | 7.41 (6.64 to 8.18) | 8.86 (8.38 to 8.93) | too few runs (2 of 6) |
+| start / ready_s | 0.855 (0.72 to 0.99) | 53.34 (50.19 to 56.37) | too few runs (2 of 6) |
+| start / first_answer_s | 0.855 (0.72 to 0.99) | 2.13 (2.02 to 2.45) | too few runs (2 of 6) |
+| memory_app_open / programs / com.crabaret.hub.bench | 100.9 (94.2 to 107.6) | – | only one of them |
+| memory_app_open / programs / com.google.android.webview | 54.85 (49.5 to 60.2) | – | only one of them |
+| memory_app_open / programs / libmedia_server.so | 5.95 (5.9 to 6) | – | only one of them |
+| memory_app_open / total_mb | 161.7 (149.6 to 173.8) | 380.5 (373.9 to 383.4) | too few runs (2 of 6) |
+| memory_app_open / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (2 of 6) |
+| memory_at_rest / programs / com.crabaret.hub.bench | 58.2 (54 to 62.4) | – | only one of them |
+| memory_at_rest / programs / com.google.android.webview | 57.65 (55.2 to 60.1) | – | only one of them |
+| memory_at_rest / programs / libmedia_server.so | 5.5 (5.2 to 5.8) | – | only one of them |
+| memory_at_rest / total_mb | 121.35 (115 to 127.7) | 338.1 (330.9 to 342.2) | too few runs (2 of 6) |
+| memory_at_rest / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (2 of 6) |
+| pages_network / server information / middle_ms | 2.875 (2.85 to 2.9) | 16.31 (13.61 to 19.42) | too few runs (2 of 6) |
+| pages_network / server information / p95_ms | 3.355 (3.32 to 3.39) | 27.27 (22.5 to 28.67) | too few runs (2 of 6) |
+| pages_network / server information / most_ms | 3.885 (3.79 to 3.98) | 33.83 (22.51 to 35.01) | too few runs (2 of 6) |
+| pages_network / server information / bytes | 217 (217 to 217) | 219 (219 to 219) | too few runs (2 of 6) |
+| pages_network / home: libraries / middle_ms | 3.37 (3.26 to 3.48) | 74.28 (57.96 to 98) | too few runs (2 of 6) |
+| pages_network / home: libraries / p95_ms | 3.86 (3.71 to 4.01) | 82.08 (78.5 to 105.35) | too few runs (2 of 6) |
+| pages_network / home: libraries / most_ms | 4.41 (4.29 to 4.53) | 145.68 (88 to 185.15) | too few runs (2 of 6) |
+| pages_network / home: libraries / bytes | 1160 (1160 to 1160) | 1146 (1146 to 1146) | too few runs (2 of 6) |
+| pages_network / home: continue watching / middle_ms | 3.15 (3.08 to 3.22) | 77.52 (61.78 to 99.89) | too few runs (2 of 6) |
+| pages_network / home: continue watching / p95_ms | 3.89 (3.75 to 4.03) | 83.75 (65.86 to 169.2) | too few runs (2 of 6) |
+| pages_network / home: continue watching / most_ms | 22.34 (3.93 to 40.75) | 94.24 (77.75 to 202.04) | too few runs (2 of 6) |
+| pages_network / home: continue watching / bytes | 676.5 (676 to 677) | 743 (742 to 743) | too few runs (2 of 6) |
+| pages_network / home: newest / middle_ms | 3.145 (3.05 to 3.24) | 44.19 (34.79 to 55.8) | too few runs (2 of 6) |
+| pages_network / home: newest / p95_ms | 3.845 (3.73 to 3.96) | 54.17 (39.08 to 64.33) | too few runs (2 of 6) |
+| pages_network / home: newest / most_ms | 4.385 (4.29 to 4.48) | 55.45 (54.68 to 77.95) | too few runs (2 of 6) |
+| pages_network / home: newest / bytes | 1173.5 (1173 to 1174) | 1336 (1335 to 1336) | too few runs (2 of 6) |
+| pages_network / list of films / middle_ms | 3.43 (3.38 to 3.48) | 80.48 (66.21 to 101.18) | too few runs (2 of 6) |
+| pages_network / list of films / p95_ms | 4.225 (4.02 to 4.43) | 90.14 (74.12 to 176.21) | too few runs (2 of 6) |
+| pages_network / list of films / most_ms | 4.48 (4.26 to 4.7) | 98.25 (77.68 to 204.93) | too few runs (2 of 6) |
+| pages_network / list of films / bytes | 1219.5 (1219 to 1220) | 1352 (1351 to 1352) | too few runs (2 of 6) |
+| pages_network / search / middle_ms | 3.245 (3.21 to 3.28) | 76.29 (65.64 to 101.41) | too few runs (2 of 6) |
+| pages_network / search / p95_ms | 4.36 (3.85 to 4.87) | 92.28 (75.16 to 129.11) | too few runs (2 of 6) |
+| pages_network / search / most_ms | 4.69 (4 to 5.38) | 94.43 (78.81 to 203.41) | too few runs (2 of 6) |
+| pages_network / search / bytes | 590 (590 to 590) | 656 (656 to 656) | too few runs (2 of 6) |
+| pages_network / one film / middle_ms | 5.14 (5 to 5.28) | 53.21 (44.42 to 65.38) | too few runs (2 of 6) |
+| pages_network / one film / p95_ms | 6.2 (6.15 to 6.25) | 66.08 (56.93 to 73.4) | too few runs (2 of 6) |
+| pages_network / one film / most_ms | 7.11 (6.61 to 7.61) | 66.95 (57.52 to 93.13) | too few runs (2 of 6) |
+| pages_network / one film / bytes | 4859.5 (4859 to 4860) | 6020 (6019 to 6020) | too few runs (2 of 6) |
+| pages_network / ready to play / middle_ms | 3.69 (3.42 to 3.96) | 47.68 (37.96 to 59.65) | too few runs (2 of 6) |
+| pages_network / ready to play / p95_ms | 4.74 (4.47 to 5.01) | 55.38 (45.66 to 67.23) | too few runs (2 of 6) |
+| pages_network / ready to play / most_ms | 5.685 (5.48 to 5.89) | 62.45 (49.68 to 71.39) | too few runs (2 of 6) |
+| pages_network / ready to play / bytes | 2287 (2287 to 2287) | 2788 (2788 to 2788) | too few runs (2 of 6) |
+| cpu_ms_per_question_network | 0.8725 (0.778 to 0.967) | 82.052 (68.585 to 100.684) | too few runs (2 of 6) |
+| pages_device / server information / middle_ms | 0.195 (0.19 to 0.2) | 13.68 (12.76 to 16.84) | too few runs (2 of 6) |
+| pages_device / server information / p95_ms | 0.6 (0.4 to 0.8) | 20.91 (20.43 to 23.61) | too few runs (2 of 6) |
+| pages_device / server information / most_ms | 0.68 (0.47 to 0.89) | 23.96 (21.03 to 29.84) | too few runs (2 of 6) |
+| pages_device / server information / bytes | 212 (212 to 212) | 214 (214 to 214) | too few runs (2 of 6) |
+| pages_device / home: libraries / middle_ms | 0.2 (0.2 to 0.2) | 68.67 (59.9 to 93.59) | too few runs (2 of 6) |
+| pages_device / home: libraries / p95_ms | 0.23 (0.22 to 0.24) | 74.58 (68.96 to 100.95) | too few runs (2 of 6) |
+| pages_device / home: libraries / most_ms | 0.245 (0.24 to 0.25) | 76.97 (74.57 to 105.75) | too few runs (2 of 6) |
+| pages_device / home: libraries / bytes | 1160 (1160 to 1160) | 1146 (1146 to 1146) | too few runs (2 of 6) |
+| pages_device / home: continue watching / middle_ms | 0.18 (0.18 to 0.18) | 73.57 (62.86 to 98.08) | too few runs (2 of 6) |
+| pages_device / home: continue watching / p95_ms | 0.22 (0.21 to 0.23) | 79.87 (69.14 to 104.44) | too few runs (2 of 6) |
+| pages_device / home: continue watching / most_ms | 0.84 (0.76 to 0.92) | 82.04 (70.2 to 106.02) | too few runs (2 of 6) |
+| pages_device / home: continue watching / bytes | 676.5 (676 to 677) | 743 (742 to 743) | too few runs (2 of 6) |
+| pages_device / home: newest / middle_ms | 0.19 (0.17 to 0.21) | 42.4 (35.08 to 52.48) | too few runs (2 of 6) |
+| pages_device / home: newest / p95_ms | 0.475 (0.28 to 0.67) | 53.9 (44.44 to 59.11) | too few runs (2 of 6) |
+| pages_device / home: newest / most_ms | 0.69 (0.64 to 0.74) | 56.45 (47.9 to 60.21) | too few runs (2 of 6) |
+| pages_device / home: newest / bytes | 1173.5 (1173 to 1174) | 1336 (1335 to 1336) | too few runs (2 of 6) |
+| pages_device / list of films / middle_ms | 0.205 (0.2 to 0.21) | 76.79 (63.61 to 98.61) | too few runs (2 of 6) |
+| pages_device / list of films / p95_ms | 0.66 (0.63 to 0.69) | 83.23 (72.3 to 103.98) | too few runs (2 of 6) |
+| pages_device / list of films / most_ms | 0.72 (0.7 to 0.74) | 84.41 (75.21 to 107.22) | too few runs (2 of 6) |
+| pages_device / list of films / bytes | 1219.5 (1219 to 1220) | 1352 (1351 to 1352) | too few runs (2 of 6) |
+| pages_device / search / middle_ms | 0.2 (0.2 to 0.2) | 74.88 (63.47 to 98.72) | too few runs (2 of 6) |
+| pages_device / search / p95_ms | 0.625 (0.62 to 0.63) | 81.75 (69.92 to 103.47) | too few runs (2 of 6) |
+| pages_device / search / most_ms | 0.68 (0.68 to 0.68) | 83.38 (76.3 to 104.09) | too few runs (2 of 6) |
+| pages_device / search / bytes | 590 (590 to 590) | 656 (656 to 656) | too few runs (2 of 6) |
+| pages_device / one film / middle_ms | 0.295 (0.29 to 0.3) | 52.22 (41.05 to 59.11) | too few runs (2 of 6) |
+| pages_device / one film / p95_ms | 0.76 (0.73 to 0.79) | 63.76 (52.39 to 67.39) | too few runs (2 of 6) |
+| pages_device / one film / most_ms | 1.05 (1.03 to 1.07) | 69.13 (63.04 to 69.15) | too few runs (2 of 6) |
+| pages_device / one film / bytes | 4859.5 (4859 to 4860) | 6020 (6019 to 6020) | too few runs (2 of 6) |
+| pages_device / ready to play / middle_ms | 0.335 (0.29 to 0.38) | 46.74 (36.99 to 54.37) | too few runs (2 of 6) |
+| pages_device / ready to play / p95_ms | 0.55 (0.35 to 0.75) | 53.67 (51.31 to 60.73) | too few runs (2 of 6) |
+| pages_device / ready to play / most_ms | 0.815 (0.81 to 0.82) | 55.81 (53.73 to 62.97) | too few runs (2 of 6) |
+| pages_device / ready to play / bytes | 2287 (2287 to 2287) | 2788 (2788 to 2788) | too few runs (2 of 6) |
+| cpu_ms_per_question | 0.2005 (0.189 to 0.212) | 65.802 (55.259 to 81.651) | too few runs (2 of 6) |
+| viewers / steps / 1 / waits | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 1 / stalled_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 1 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 1 / least_ahead_s | 12.8 (12.7 to 12.9) | 12.7 (12.6 to 12.9) | too few runs (2 of 6) |
+| viewers / steps / 1 / dropped | 7 (4 to 10) | 13 (0 to 21) | too few runs (2 of 6) |
+| viewers / steps / 1 / shown | 757.5 (757 to 758) | 757 (754 to 761) | too few runs (2 of 6) |
+| viewers / steps / 1 / laptop_cpu_percent | 84.8 (78.9 to 90.7) | 92.4 (79.7 to 92.6) | too few runs (2 of 6) |
+| viewers / steps / 2 / starts_ms | 2029 (1889 to 2169) | 2568 (2464 to 2843) | too few runs (2 of 6) |
+| viewers / steps / 2 / waits | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 2 / stalled_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 2 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 2 / least_ahead_s | 9.15 (9.1 to 9.2) | 9.4 (9.1 to 9.7) | too few runs (2 of 6) |
+| viewers / steps / 2 / dropped | 29 (15 to 43) | 48 (3 to 54) | too few runs (2 of 6) |
+| viewers / steps / 2 / shown | 1517.5 (1514 to 1521) | 1505 (1492 to 1536) | too few runs (2 of 6) |
+| viewers / steps / 2 / laptop_cpu_percent | 93.75 (90.6 to 96.9) | 97.3 (90 to 97.6) | too few runs (2 of 6) |
+| viewers / steps / 4 / starts_ms | 4424 (4295 to 4553) | 5182 (4220 to 5368) | too few runs (2 of 6) |
+| viewers / steps / 4 / waits | 1 (0 to 2) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 4 / stalled_ms | 451.5 (0 to 903) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 4 / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / steps / 4 / least_ahead_s | 3.85 (2.7 to 5) | 2.5 (2.4 to 3.5) | too few runs (2 of 6) |
+| viewers / steps / 4 / dropped | 406.5 (318 to 495) | 397 (162 to 422) | too few runs (2 of 6) |
+| viewers / steps / 4 / shown | 2681 (2629 to 2733) | 2736 (2673 to 2860) | too few runs (2 of 6) |
+| viewers / steps / 4 / laptop_cpu_percent | 99.7 (99.6 to 99.8) | 99.8 (99.1 to 99.8) | too few runs (2 of 6) |
+| viewers / steps / 8 / starts_ms | 13991 (10919 to 17063) | 11691 (8460 to 13162) | too few runs (2 of 6) |
+| viewers / steps / 8 / waits | 19.5 (17 to 22) | 24 (10 to 26) | too few runs (2 of 6) |
+| viewers / steps / 8 / stalled_ms | 7452 (6445 to 8459) | 7066 (2202 to 8410) | too few runs (2 of 6) |
+| viewers / steps / 8 / starved_ms | 750.5 (200 to 1301) | 1400 (503 to 1402) | too few runs (2 of 6) |
+| viewers / steps / 8 / least_ahead_s | 0.45 (0.2 to 0.7) | 0.1 (0.1 to 0.1) | too few runs (2 of 6) |
+| viewers / steps / 8 / dropped | 2011.5 (1776 to 2247) | 2302 (1592 to 2339) | too few runs (2 of 6) |
+| viewers / steps / 8 / shown | 3013 (2517 to 3509) | 2914 (2787 to 4451) | too few runs (2 of 6) |
+| viewers / steps / 8 / laptop_cpu_percent | 100 (100 to 100) | 100 (100 to 100) | too few runs (2 of 6) |
+| viewers / film / start_ms | 1413.5 (1405 to 1422) | 2375 (2348 to 2443) | too few runs (2 of 6) |
+| viewers / film / jump_ms | 195 (179 to 211) | 225 (214 to 257) | too few runs (2 of 6) |
+| viewers / film / stalled_ms | 100.5 (100 to 101) | 100 (100 to 103) | too few runs (2 of 6) |
+| viewers / film / starved_ms | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| viewers / film / dropped | 2.5 (2 to 3) | 1 (1 to 2) | too few runs (2 of 6) |
+| viewers / film / shown | 259 (257 to 261) | 262 (262 to 263) | too few runs (2 of 6) |
+| viewers / film / laptop_cpu_percent | 75.6 (70.7 to 80.5) | 78.8 (64.1 to 79.1) | too few runs (2 of 6) |
+| viewers / laptop_was_the_limit_from | 1.5 (1 to 2) | 1 (1 to 2) | too few runs (2 of 6) |
+| viewers / most_without_pause | 6 (4 to 8) | 4 (4 to 4) | too few runs (2 of 6) |
+| ramp / steps / 1 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| ramp / steps / 1 / mb_s | 1 (1 to 1) | 1 (1 to 1) | too few runs (2 of 6) |
+| ramp / steps / 1 / first_byte_ms | 12.55 (11.8 to 13.3) | 73 (68.6 to 74.7) | too few runs (2 of 6) |
+| ramp / steps / 1 / behind_s | 0.01 (0.01 to 0.01) | 0.07 (0.07 to 0.07) | too few runs (2 of 6) |
+| ramp / steps / 1 / bytes | 8.02997e+06 (8.00334e+06 to 8.05661e+06) | 8.04128e+06 (8.03665e+06 to 8.06279e+06) | too few runs (2 of 6) |
+| ramp / steps / 2 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| ramp / steps / 2 / mb_s | 2 (2 to 2) | 2 (2 to 2) | too few runs (2 of 6) |
+| ramp / steps / 2 / first_byte_ms | 11.8 (10.3 to 13.3) | 54.9 (45 to 67.4) | too few runs (2 of 6) |
+| ramp / steps / 2 / behind_s | 0.01 (0.01 to 0.01) | 0.05 (0.04 to 0.06) | too few runs (2 of 6) |
+| ramp / steps / 2 / bytes | 1.60877e+07 (1.60639e+07 to 1.61115e+07) | 1.60789e+07 (1.6036e+07 to 1.60796e+07) | too few runs (2 of 6) |
+| ramp / steps / 4 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| ramp / steps / 4 / mb_s | 4 (4 to 4) | 4 (4 to 4) | too few runs (2 of 6) |
+| ramp / steps / 4 / first_byte_ms | 13.05 (12.5 to 13.6) | 76.7 (74.2 to 77.4) | too few runs (2 of 6) |
+| ramp / steps / 4 / behind_s | 0.01 (0.01 to 0.01) | 0.07 (0.07 to 0.08) | too few runs (2 of 6) |
+| ramp / steps / 4 / bytes | 3.20969e+07 (3.20906e+07 to 3.21032e+07) | 3.21327e+07 (3.206e+07 to 3.21477e+07) | too few runs (2 of 6) |
+| ramp / steps / 6 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| ramp / steps / 6 / mb_s | 6 (6 to 6) | 6 (6 to 6) | too few runs (2 of 6) |
+| ramp / steps / 6 / first_byte_ms | 14 (12.1 to 15.9) | 101.1 (95.8 to 122.2) | too few runs (2 of 6) |
+| ramp / steps / 6 / behind_s | 0.015 (0.01 to 0.02) | 0.12 (0.09 to 0.18) | too few runs (2 of 6) |
+| ramp / steps / 6 / bytes | 4.81816e+07 (4.81489e+07 to 4.82143e+07) | 4.82083e+07 (4.81604e+07 to 4.82084e+07) | too few runs (2 of 6) |
+| ramp / steps / 8 / failed | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| ramp / steps / 8 / mb_s | 7.615 (7.23 to 8) | 7.79 (7.77 to 7.87) | too few runs (2 of 6) |
+| ramp / steps / 8 / first_byte_ms | 19.2 (18.2 to 20.2) | 150.7 (128.2 to 155.4) | too few runs (2 of 6) |
+| ramp / steps / 8 / behind_s | 2.355 (0.35 to 4.36) | 1.17 (0.86 to 1.95) | too few runs (2 of 6) |
+| ramp / steps / 8 / bytes | 6.11791e+07 (5.81206e+07 to 6.42376e+07) | 6.25046e+07 (6.24086e+07 to 6.32113e+07) | too few runs (2 of 6) |
+| ramp / most_viewers | 7 (6 to 8) | 6 (6 to 8) | too few runs (2 of 6) |
+| ramp / most_mb_s | 7.615 (7.23 to 8) | 7.79 (7.77 to 8.94) | too few runs (2 of 6) |
+| ramp / share_of_wifi_percent | 103.5 (98 to 109) | 88 (87 to 107) | too few runs (2 of 6) |
+| memory_after / programs / com.crabaret.hub.bench | 98.25 (97.2 to 99.3) | – | only one of them |
+| memory_after / programs / com.google.android.webview | 61.7 (57.6 to 65.8) | – | only one of them |
+| memory_after / programs / libmedia_server.so | 7.35 (6.7 to 8) | – | only one of them |
+| memory_after / total_mb | 167.3 (163.6 to 171) | 436.8 (424.5 to 455.3) | too few runs (2 of 6) |
+| memory_after / processes | 3 (3 to 3) | 5 (5 to 5) | too few runs (2 of 6) |
+| size_mb | 12 (12 to 12) | 52.3 (52.3 to 52.3) | too few runs (2 of 6) |
+| use / Nothing runs (baseline) / whole_cpu_percent | 5.25 (3.48 to 7.02) | 4.42 (2.79 to 4.58) | too few runs (2 of 6) |
+| use / Nothing runs (baseline) / server_cpu_s | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Nothing runs (baseline) / server_cpu_core_percent | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Nothing runs (baseline) / free_mb | 2709.5 (2476 to 2943) | 2785 (2565 to 2962) | too few runs (2 of 6) |
+| use / Nothing runs (baseline) / server_rss_mb | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Speed of the Wi-Fi / whole_cpu_percent | 5.945 (5.28 to 6.61) | 7.06 (5.11 to 12.62) | too few runs (2 of 6) |
+| use / Speed of the Wi-Fi / server_cpu_s | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Speed of the Wi-Fi / server_cpu_core_percent | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Speed of the Wi-Fi / free_mb | 2676.5 (2441 to 2912) | 2771 (2551 to 2913) | too few runs (2 of 6) |
+| use / Speed of the Wi-Fi / server_rss_mb | 0 (0 to 0) | 0 (0 to 0) | too few runs (2 of 6) |
+| use / Start / server_cpu_s | 0.885 (0.68 to 1.09) | 100.97 (100.28 to 101.52) | too few runs (2 of 6) |
+| use / At rest / whole_cpu_percent | 3.905 (3.5 to 4.31) | 3.18 (2.73 to 4.19) | too few runs (2 of 6) |
+| use / At rest / server_cpu_s | 0.21 (0.16 to 0.26) | 0.24 (0.2 to 0.27) | too few runs (2 of 6) |
+| use / At rest / server_cpu_core_percent | 0.175 (0.13 to 0.22) | 0.2 (0.17 to 0.23) | too few runs (2 of 6) |
+| use / At rest / free_mb | 2598 (2441 to 2755) | 2524 (2328 to 2616) | too few runs (2 of 6) |
+| use / At rest / server_rss_mb | 311.65 (303.2 to 320.1) | 440.4 (438.9 to 444.6) | too few runs (2 of 6) |
+| use / film / whole_cpu_percent | 5.79 (5.42 to 6.16) | 14.47 (13.69 to 20.51) | too few runs (2 of 6) |
+| use / film / server_cpu_s | 0.39 (0.34 to 0.44) | 4.1 (3.9 to 4.29) | too few runs (2 of 6) |
+| use / film / server_cpu_core_percent | 3.9 (3.4 to 4.4) | 39 (37.27 to 39) | too few runs (2 of 6) |
+| use / film / free_mb | 2515 (2383 to 2647) | 2390 (2263 to 2510) | too few runs (2 of 6) |
+| use / film / server_rss_mb | 315.4 (309.6 to 321.2) | 474.5 (474 to 488.1) | too few runs (2 of 6) |
+| use / 1 viewers / whole_cpu_percent | 9.26 (4.67 to 13.85) | 10.59 (9 to 10.89) | too few runs (2 of 6) |
+| use / 1 viewers / server_cpu_s | 0.48 (0.46 to 0.5) | 3.69 (3.27 to 4.09) | too few runs (2 of 6) |
+| use / 1 viewers / server_cpu_core_percent | 1.845 (1.77 to 1.92) | 14.19 (13.08 to 15.73) | too few runs (2 of 6) |
+| use / 1 viewers / free_mb | 2434.5 (2384 to 2485) | 2399 (2237 to 2508) | too few runs (2 of 6) |
+| use / 1 viewers / server_rss_mb | 316.05 (310.6 to 321.5) | 473.9 (472.8 to 488.4) | too few runs (2 of 6) |
+| use / 2 viewers / whole_cpu_percent | 4.31 (4.23 to 4.39) | 10.73 (10.67 to 12.97) | too few runs (2 of 6) |
+| use / 2 viewers / server_cpu_s | 0.55 (0.5 to 0.6) | 4.51 (4.37 to 4.57) | too few runs (2 of 6) |
+| use / 2 viewers / server_cpu_core_percent | 2.115 (1.92 to 2.31) | 17.35 (16.81 to 17.58) | too few runs (2 of 6) |
+| use / 2 viewers / free_mb | 2376 (2372 to 2380) | 2389 (2222 to 2484) | too few runs (2 of 6) |
+| use / 2 viewers / server_rss_mb | 308.2 (301.9 to 314.5) | 477.8 (476.7 to 491.8) | too few runs (2 of 6) |
+| use / 4 viewers / whole_cpu_percent | 4.815 (4.48 to 5.15) | 10.92 (10.92 to 11.97) | too few runs (2 of 6) |
+| use / 4 viewers / server_cpu_s | 0.6 (0.48 to 0.72) | 6.41 (5.31 to 6.45) | too few runs (2 of 6) |
+| use / 4 viewers / server_cpu_core_percent | 2.295 (1.92 to 2.67) | 24.65 (20.42 to 25.8) | too few runs (2 of 6) |
+| use / 4 viewers / free_mb | 2355 (2352 to 2358) | 2212 (2201 to 2481) | too few runs (2 of 6) |
+| use / 4 viewers / server_rss_mb | 314.9 (310 to 319.8) | 487.8 (483.6 to 498.2) | too few runs (2 of 6) |
+| use / 8 viewers / whole_cpu_percent | 5.16 (4.92 to 5.4) | 12.64 (11.62 to 15.03) | too few runs (2 of 6) |
+| use / 8 viewers / server_cpu_s | 0.705 (0.62 to 0.79) | 9.88 (7.71 to 11.2) | too few runs (2 of 6) |
+| use / 8 viewers / server_cpu_core_percent | 2.71 (2.38 to 3.04) | 38 (29.65 to 43.08) | too few runs (2 of 6) |
+| use / 8 viewers / free_mb | 2325 (2318 to 2332) | 2188 (2146 to 2390) | too few runs (2 of 6) |
+| use / 8 viewers / server_rss_mb | 324.9 (317.5 to 332.3) | 499.2 (477.7 to 518.2) | too few runs (2 of 6) |
+| use / Simulated viewers / whole_cpu_percent | 6.24 (5.83 to 6.65) | 10.24 (9.57 to 12.03) | too few runs (2 of 6) |
+| use / Simulated viewers / server_cpu_s | 1.86 (1.61 to 2.11) | 11.16 (10.43 to 13.68) | too few runs (2 of 6) |
+| use / Simulated viewers / server_cpu_core_percent | 4.17 (4.03 to 4.31) | 27.22 (25.44 to 28.5) | too few runs (2 of 6) |
+| use / Simulated viewers / free_mb | 2378.5 (2377 to 2380) | 2285 (2255 to 2541) | too few runs (2 of 6) |
+| use / Simulated viewers / server_rss_mb | 323.35 (318.6 to 328.1) | 501 (481.1 to 520.3) | too few runs (2 of 6) |
+| more_than_baseline / cpu_percent | -1.345 (-2.71 to 0.02) | -0.39 (-1.24 to -0.06) | too few runs (2 of 6) |
+| more_than_baseline / memory_taken_mb | 111.5 (35 to 188) | 261 (237 to 346) | too few runs (2 of 6) |
+| ramp / steps / 10 / failed | 0 | 0 | too few runs (1 of 6) |
+| ramp / steps / 10 / mb_s | 7.68 | 8.94 | too few runs (1 of 6) |
+| ramp / steps / 10 / first_byte_ms | 29.6 | 180.5 | too few runs (1 of 6) |
+| ramp / steps / 10 / behind_s | 6.01 | 2.28 | too few runs (1 of 6) |
+| ramp / steps / 10 / bytes | 6.16828e+07 | 7.17807e+07 | too few runs (1 of 6) |
+| memory_app_open / programs / libsshd.so | – | 5.5 (5.4 to 6.6) | only one of them |
+| memory_app_open / programs / libcaddy.so | – | 44.4 (37 to 48.3) | only one of them |
+| memory_app_open / programs / dev.homedroid | – | 75 (73 to 76.2) | only one of them |
+| memory_app_open / programs / jellyfin | – | 254.2 (253.1 to 255.2) | only one of them |
+| memory_app_open / programs / libproot.so | – | 1.3 (1.3 to 1.3) | only one of them |
+| memory_at_rest / programs / libsshd.so | – | 5.7 (5.7 to 6.6) | only one of them |
+| memory_at_rest / programs / libcaddy.so | – | 44.6 (37.2 to 48.5) | only one of them |
+| memory_at_rest / programs / dev.homedroid | – | 36.4 (34.7 to 38.5) | only one of them |
+| memory_at_rest / programs / jellyfin | – | 250.3 (248 to 251.2) | only one of them |
+| memory_at_rest / programs / libproot.so | – | 1.3 (1.2 to 1.3) | only one of them |
+| memory_after / programs / libsshd.so | – | 5.1 (5.1 to 6.6) | only one of them |
+| memory_after / programs / libcaddy.so | – | 37.2 (35.4 to 48.5) | only one of them |
+| memory_after / programs / dev.homedroid | – | 72.2 (70.8 to 73.2) | only one of them |
+| memory_after / programs / jellyfin | – | 322.5 (310.6 to 325.8) | only one of them |
+| memory_after / programs / libproot.so | – | 1.2 (1.2 to 1.2) | only one of them |
+| use / Start / whole_cpu_percent | – | 30.35 (28.13 to 33.51) | only one of them |
+| use / Start / server_cpu_core_percent | – | 179.07 (169.2 to 190.51) | only one of them |
+| use / Start / free_mb | – | 2530 (2352 to 2554) | only one of them |
+| use / Start / server_rss_mb | – | 444 (438.9 to 452.1) | only one of them |
+| use / Pages over the network / whole_cpu_percent | – | 23.72 (23.4 to 25.42) | only one of them |
+| use / Pages over the network / server_cpu_s | – | 34.79 (29.08 to 41.93) | only one of them |
+| use / Pages over the network / server_cpu_core_percent | – | 128.85 (123.32 to 132.18) | only one of them |
+| use / Pages over the network / free_mb | – | 2429 (2305 to 2544) | only one of them |
+| use / Pages over the network / server_rss_mb | – | 452.7 (451 to 463.3) | only one of them |
+| use / Pages on the device itself / whole_cpu_percent | – | 17.7 (17.7 to 17.87) | only one of them |
+| use / Pages on the device itself / server_cpu_s | – | 27.66 (22.96 to 34.63) | only one of them |
+| use / Pages on the device itself / server_cpu_core_percent | – | 114.8 (111.71 to 115.25) | only one of them |
+| use / Pages on the device itself / free_mb | – | 2511 (2365 to 2596) | only one of them |
+| use / Pages on the device itself / server_rss_mb | – | 448.1 (445.6 to 459.3) | only one of them |
