@@ -33,6 +33,8 @@ The message names the part your player cannot play, such as the picture or the s
 
 - "the server cannot read this kind of file": see [Other files](formats.md#other-files).
 - "This device can only play the first sound of a film": choose the first sound, or watch in the Crabaret app.
+- "This film's sound cannot be played here", in Crabaret for Android: the film plays without sound. Press **Open in another app**.
+- "This film's file is damaged or incomplete", in Crabaret for Android: the file ends too soon or part of it cannot be read. Copy it to the server again.
 
 Try another browser or app too. What can be played depends on the player.
 
