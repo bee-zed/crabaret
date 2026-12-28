@@ -6,6 +6,8 @@ Crabaret reads names the way Jellyfin and Kodi do. A library made for them shoul
 
 Give films and series a folder each, and add both in Settings, under Libraries. A folder holds either **films** or **series**.
 
+A library may have several folders, for example films on the phone and more on a memory card. Under Libraries, press **Add a folder** on the library. What is in its folders shows as one library. A series that is in two folders of one library, under the same folder name, becomes one series. The same film in two folders shows twice.
+
 ## Films
 
 ```
