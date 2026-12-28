@@ -58,7 +58,7 @@ Series/
 
 The end is `.jpg`, `.jpeg`, `.png` or `.webp`. When several films share a folder, put the film's file name in front: `Sintel (2010)-poster.jpg`. For an episode: `Example Show S01E01-thumb.jpg`.
 
-While a picture loads, the web app shows its colours as a blur. The server makes these blurs for `.jpg` and `.png` pictures after it has looked for new files, one picture at a time, so on a phone a large library takes some minutes. `.webp` pictures get none.
+While a picture loads, the web app and Crabaret for Android show its colours as a blur. The server makes these blurs for `.jpg` and `.png` pictures after it has looked for new files, one picture at a time, so on a phone a large library takes some minutes. `.webp` pictures get none.
 
 ## Descriptions
 

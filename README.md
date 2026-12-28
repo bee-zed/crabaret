@@ -33,12 +33,12 @@ If the phone should run other services too: [run Crabaret inside HomeDroid](docs
 
 **With Docker or Podman.**
 
-There is a ready image for 64-bit Intel, AMD and ARM, `ghcr.io/bee-zed/crabaret:0.4.6`:
+There is a ready image for 64-bit Intel, AMD and ARM, `ghcr.io/bee-zed/crabaret:0.4.7`:
 
 ```
 docker volume create crabaret-data
-docker run --rm -i -v crabaret-data:/data ghcr.io/bee-zed/crabaret:0.4.6 --add-user anna
-docker run -d --name crabaret --network host -v crabaret-data:/data -v /path/to/your/films:/media:ro --restart unless-stopped ghcr.io/bee-zed/crabaret:0.4.6
+docker run --rm -i -v crabaret-data:/data ghcr.io/bee-zed/crabaret:0.4.7 --add-user anna
+docker run -d --name crabaret --network host -v crabaret-data:/data -v /path/to/your/films:/media:ro --restart unless-stopped ghcr.io/bee-zed/crabaret:0.4.7
 ```
 
 The second line makes your user: type a password and press Enter. It is not hidden while you type.

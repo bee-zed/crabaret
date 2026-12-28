@@ -18,7 +18,7 @@ MP4 with H.264 video and AAC sound plays nearly everywhere. If a browser refuses
 
 ## Other files
 
-AVI, TS, M2TS, MTS, WMV, FLV, MPG and similar files are listed and sent as they are, for players that know them. The server does not convert them. It finds the length of AVI, TS, M2TS and MTS files, so they can count as watched. The others stay under Continue watching until you mark them as watched yourself. DVDs copied as a folder (`VIDEO_TS`) are not shown.
+AVI, TS, M2TS, MTS, WMV, FLV, MPG and similar files are listed and sent as they are, for players that know them. The server does not convert them. It reads the length of AVI, TS, M2TS and MTS files, so they can count as watched, and their picture and sound tracks. On the film's page they are under **More**, **Media Info**. The others stay under Continue watching until you mark them as watched yourself. DVDs copied as a folder (`VIDEO_TS`) are not shown.
 
 Crabaret for Android plays TS, M2TS and MTS files itself, also those from camcorders and Blu-ray discs. Their picture subtitles are not shown. When the app cannot play a film's sound, it says so and offers to open the film in another app.
 
@@ -49,7 +49,8 @@ Nothing is converted there. It says so in the message when a film cannot be play
 | SRT, WebVTT and MP4 text inside MKV and MP4 | Yes. They are taken out the first time somebody chooses one, and kept |
 | ASS and SSA inside the film | As plain text, without their look |
 | PGS (Blu-ray) and VobSub (DVD), which are pictures | No, except in players that read them from the film itself |
+| Subtitles inside AVI, TS, M2TS and MTS films | Only in players that read them from the film itself |
 
 ## Sound tracks
 
-Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. If it runs on a computer, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
+Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. If it runs on a computer, or the film is an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
