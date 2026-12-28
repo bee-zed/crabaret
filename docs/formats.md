@@ -31,7 +31,7 @@ The phone uses the converter that is built into Android, and its own video chip 
 - The phone gets warmer and uses more battery meanwhile.
 - It can be turned off in [Settings](settings.md).
 
-Measured on a Galaxy A20: a film starts after 5 to 7 seconds, and is converted 2.8 times faster than it plays. On a Galaxy S20 FE, an AV1 film with Dolby Digital Plus sound started after 2 seconds. The A20 cannot read AV1 at all. Other phones will differ.
+Measured on a Galaxy A20e: a film starts after 5 to 7 seconds, and is converted 2.8 times faster than it plays. On a Galaxy S20 FE, an AV1 film with Dolby Digital Plus sound started after 2 seconds. The A20e cannot read AV1 at all. Other phones will differ.
 
 ## Prepare films while charging
 

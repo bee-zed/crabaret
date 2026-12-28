@@ -28,6 +28,23 @@ What it can do:
 
 It has no downloads, no casting, no layout for TVs, and speaks only English.
 
+## The home screen
+
+At the top are Continue watching, Next up, your favourites, the newest of each library, and "Because you watched". From 0.5.0 the server adds rows of its own below them, the same in the browser and in Crabaret for Android:
+
+- **Top rated, not seen yet**
+- **More Comedy** and the like: up to three genres, the ones you watch most
+- **Released lately:** this year and last
+- **From the 1990s:** one decade, another one each day
+- **Under 90 minutes**
+- **Watch again:** what you watched more than half a year ago, and favourites you have watched
+- **Your favourites**, in the Android app
+- **With** an actor or **Directed by** a director of whom you have much left to see
+
+A row shows only when it has at least six films or series with a poster, so a small library has few of these rows. They stay the same all day and change with what you watch. Press the name of a row to see all of it; "Under 90 minutes" and "Watch again" have no such list.
+
+Apps made for Jellyfin do not show these rows.
+
 ## Apps made for Jellyfin
 
 The server follows Jellyfin's API, so apps made for Jellyfin can connect. Choose to add a server, and pick the one that is found or type its address.

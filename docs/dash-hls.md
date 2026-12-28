@@ -53,4 +53,4 @@ ffmpeg -i film.mkv -filter_complex "[0:v]split=3[a][b][c];[b]scale=-2:720[b1];[c
 
 ## How many people can watch?
 
-Measured on a Galaxy A20 as server, with everyone on one 2.4 GHz Wi-Fi: twelve at 360p or four at 720p without waiting. Four at 1080p was too much for that Wi-Fi.
+Measured on a Galaxy A20e as server, with everyone on one 2.4 GHz Wi-Fi: twelve at 360p or four at 720p without waiting. Four at 1080p was too much for that Wi-Fi.

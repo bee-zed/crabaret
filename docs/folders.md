@@ -26,6 +26,16 @@ Films/
 - A folder for each film is best, because pictures can then have short names. Films directly in the main folder work too.
 - Words such as `1080p` or `BluRay` after the year are left out of the title.
 
+### Blu-ray folders
+
+A Blu-ray copied to a folder (the folder holds `BDMV`) shows as one film, named after its folder: `Films/Example Film (2019)/BDMV/…`. The server cannot join the pieces of a disc, so it plays the largest one, which on most discs is the film itself. On a disc that splits the film over several pieces you see only one of them.
+
+A film on several discs shows once for each disc, as "Example Film - Disc 1" and "Example Film - Disc 2". Name the folders `Example Film (2019)/Disc 1` and `Disc 2`, or `Example Film (2019) Disc 1`. Jellyfin joins such discs into one film; Crabaret does not, so that every disc can be played.
+
+A camcorder's card has the same folders (`AVCHD/BDMV/STREAM`). There every recording is listed.
+
+DVD folders (`VIDEO_TS`) are not shown.
+
 ## Series
 
 ```
@@ -39,9 +49,12 @@ Series/
       Example Show S00E01.mkv
 ```
 
-- `S01E02`, `s1e2` and `1x02` are all understood. `S01E01-E02` is one file with two episodes.
-- What follows the number becomes the name of the episode.
+- `S01E02`, `s1e2` and `1x02` are all understood. `S01E01-E02` is one file with two episodes. What follows the number becomes the name of the episode.
+- From 0.5.0, the other forms Jellyfin knows are read too: `01.mkv`, `04 - The Title.mkv`, `Episode 3`, `E05`, `Example Show - 12`. The season then comes from the folder. With these the file name stays the episode's name until a title is found online.
+- A daily show named by date, `Example Show 2024-05-01.mkv`, is put in order by its day. It gets no title or picture from the internet, since those are looked up by episode number.
+- Season folders: `Season 2`, `S02`, `Example Show Season 2`, and the word in other languages, such as `Staffel 2`, `Saison 2` or `Temporada 2`.
 - `Specials` or `Season 00` holds extras that belong to no season.
+- Use `S01E02` where you can. The other forms can be misread, as in Jellyfin: in a series folder, `Example Show 1080p.mkv` is taken for episode 1080.
 
 ## File types
 
@@ -75,6 +88,8 @@ Put `.srt` or `.vtt` files beside the film, with the same name and then the lang
 - Files and folders whose name begins with a dot
 - A folder that holds a file called `.ignore`
 - Trailers and samples, and folders such as `Extras`, `Trailers`, `Featurettes`, `Interviews` and `Samples`
+- From 0.5.0, the folders Jellyfin leaves out too: recycle bins (`$RECYCLE.BIN`, `#recycle`, `@Recycle`), folders a NAS makes for itself (`@eaDir`, `.snapshot`, `lost+found`, `System Volume Information`), and folders called `metadata`, `subs`, `sample`, `extrafanart` or `extrathumbs`
+- Files called `sample.mkv` or ending in `.sample.mkv`. A film such as `Sample People (2000).mkv` is listed
 - Links to folders. Links to single files are followed
 
 ## When something new does not appear

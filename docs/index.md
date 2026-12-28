@@ -15,7 +15,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 
 ## What you need
 
-- For the phone: Android 8 or newer. It was tested on two Galaxy phones, an A20 and an S20 FE. Other phones may work, but nobody has checked.
+- For the phone: Android 8 or newer. It was tested on two Galaxy phones, an A20e and an S20 FE. Other phones may work, but nobody has checked.
 - For a computer: 64-bit Windows 10 or 11 on Intel or AMD, or 64-bit Linux on Intel, AMD or ARM. The container image has been tried on Intel, AMD and ARM, but not on a Raspberry Pi.
 - Films and series as files in folders. Crabaret does not come with any, and does not help you find them.
 - A home network. There is no HTTPS yet, so keep the server at home. See [Your network](network.md).
@@ -28,7 +28,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 4. Open the server's address in a browser on another device, for example `http://server-address:16192`.
 5. [Connect an app](apps.md), if you prefer one to the browser.
 
-> Crabaret is at version 0.4.7. 
+> Crabaret is at version 0.5.0. 
 
 
 ## All pages

@@ -14,7 +14,7 @@
 
 ## What you need
 
-We tried this on a Galaxy A20 with Android 11, with HomeDroid 2.1.0 and Crabaret 0.4.2 to 0.4.4. A second phone, a Huawei Mate 9, was set up by hand with this guide, with films on its internal storage, and works. The names of buttons and fields are from that version of HomeDroid and may differ a little in yours.
+We tried this on a Galaxy A20e with Android 11, with HomeDroid 2.1.0 and Crabaret 0.4.2 to 0.4.4. A second phone, a Huawei Mate 9, was set up by hand with this guide, with films on its internal storage, and works. The names of buttons and fields are from that version of HomeDroid and may differ a little in yours.
 
 - A 64-bit ARM phone, as most newer phones are, with HomeDroid 2 or newer. See HomeDroid's own page for how to install it.
 - A computer or another device on the same home network, with a web browser.
@@ -33,7 +33,7 @@ We tried this on a Galaxy A20 with Android 11, with HomeDroid 2.1.0 and Crabaret
 4. Open **Import from docker run or docker-compose.yml** and paste this one line:
 
 ```
-docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.4.7 --allow-set-up
+docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.5.0 --allow-set-up
 ```
 
 5. The line fills in the form **Add custom container**. In the field **Library folder (optional)**, type `/media`. Check that **Persistent folders** says `data:/data` and **Environment variables** says `MODULE_ROOTS=/storage`.

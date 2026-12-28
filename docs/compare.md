@@ -34,7 +34,7 @@ Checked against Jellyfin's source code (13.0.0, not released yet) in December 20
 
 **This compares two ways of running a server on a phone, not two servers in general.** HomeDroid runs Jellyfin inside a small Linux system with a helper (proot) that slows every file and network operation. Jellyfin on a normal computer does not carry that burden and was not part of this test. Both measurements below used HomeDroid 1.2.0. Newer versions exist (2.1.1 on 27 December 2026), and they may be faster or slower.
 
-We also asked whether HomeDroid slows Crabaret itself. On a Galaxy A20, with small requests only (such as the list of films), we saw no clear difference between the Crabaret app and Crabaret inside HomeDroid (2.1.0), in two full runs. A first try broke off when requests to the one in HomeDroid failed, and we do not know why.
+We also asked whether HomeDroid slows Crabaret itself. On a Galaxy A20e, with small requests only (such as the list of films), we saw no clear difference between the Crabaret app and Crabaret inside HomeDroid (2.1.0), in two full runs. A first try broke off when requests to the one in HomeDroid failed, and we do not know why.
 
 ### 27 December 2026: Galaxy S20 FE
 
@@ -84,7 +84,7 @@ The full results are [one text file](data/benchmark-2026-12-27-s20fe.txt), with 
 
 #### Jumping within a film
 
-In the table above, a jump took longer with Crabaret. That was one jump in each run, through each server's own web app, and the runs with recording showed the opposite. So on 28 December we compared again on a Galaxy A20, in a different setup: **both servers ran inside HomeDroid 2.1.0**, with Crabaret 0.4.3. Both sent the same 62 MB file to the same bare player. Over 20 jumps each, in 2 runs of 10, the middle value was 804 ms for Crabaret and 937 ms for Jellyfin. The wait for the server itself was 24 ms against 136 ms in the middle (the longest waits were 337 and 272 ms). This test did not include the web apps' own part of a jump, and it was not done on the S20 FE.
+In the table above, a jump took longer with Crabaret. That was one jump in each run, through each server's own web app, and the runs with recording showed the opposite. So on 28 December we compared again on a Galaxy A20e, in a different setup: **both servers ran inside HomeDroid 2.1.0**, with Crabaret 0.4.3. Both sent the same 62 MB file to the same bare player. Over 20 jumps each, in 2 runs of 10, the middle value was 804 ms for Crabaret and 937 ms for Jellyfin. The wait for the server itself was 24 ms against 136 ms in the middle (the longest waits were 337 and 272 ms). This test did not include the web apps' own part of a jump, and it was not done on the S20 FE.
 
 ### 25 December 2026: the earlier, rougher measurement
 
@@ -106,7 +106,7 @@ On 25 December 2026 we ran both servers on two phones, one full run each, with l
 | Processor time for each GB sent | 3.1 s | 26 s | 8 times less |
 | Size | 11.6 MB | HomeDroid 52 MB, and 364 MB for Jellyfin and what it needs | 36 times smaller |
 
-#### Galaxy A20 (Android 11, 3 GB of memory)
+#### Galaxy A20e (Android 11, 3 GB of memory)
 
 | | Crabaret | Jellyfin in HomeDroid | Difference |
 | --- | --- | --- | --- |
@@ -129,10 +129,10 @@ On 25 December 2026 we ran both servers on two phones, one full run each, with l
 - HomeDroid 1.2.0 was used. Version 2.0.2 was already out on 24 December 2026, and may be faster or slower.
 - Both could serve the 10 simulated viewers at 8 Mbit/s without falling behind (Jellyfin at most 0.3 s). While a film plays, nobody would notice a difference. Starting, browsing and the memory left for other apps are where it can be felt.
 - HomeDroid is more than a media server. Its own dashboard, SSH and web hosting are part of its memory (about 90 MB).
-- The libraries were not the same. On the S20 FE Crabaret had 5 films and 45 episodes, and Jellyfin 2 films, which is easier for Jellyfin. On the A20 both had the same 13 folders, which Jellyfin showed as 36 films, because it lists the loose pieces of DASH and HLS films.
+- The libraries were not the same. On the S20 FE Crabaret had 5 films and 45 episodes, and Jellyfin 2 films, which is easier for Jellyfin. On the A20e both had the same 13 folders, which Jellyfin showed as 36 films, because it lists the loose pieces of DASH and HLS films.
 - Crabaret's requests were made 100 times each, Jellyfin's 25 times, because 100 took too long.
 - Posters are left out of the first tables. Crabaret sent the original (238 KB), Jellyfin a smaller copy (55 KB).
-- The time Jellyfin needs to start was taken by hand, from pressing "Start server" in HomeDroid until Jellyfin answered: 75.2, 84 and 84 seconds on the S20 FE, and 64.7, 64.8 and 63.0 seconds on the A20. One more try on the S20 FE was given up because the timer's limit was too short.
+- The time Jellyfin needs to start was taken by hand, from pressing "Start server" in HomeDroid until Jellyfin answered: 75.2, 84 and 84 seconds on the S20 FE, and 64.7, 64.8 and 63.0 seconds on the A20e. One more try on the S20 FE was given up because the timer's limit was too short.
 - **Battery use was not measured.** We do not claim that Crabaret uses less power.
 
 ### On a laptop, without HomeDroid
@@ -146,7 +146,7 @@ Both ran on the same laptop. The Jellyfin was a development build and the laptop
 
 ## Every number
 
-The results of 27 December are in [one text file](data/benchmark-2026-12-27-s20fe.txt). The results of 25 December are files you can download: [Crabaret on the S20 FE](data/crabaret-s20fe.json), [Jellyfin on the S20 FE](data/jellyfin-s20fe.json), [Crabaret on the A20](data/crabaret-a20.json), [Jellyfin on the A20](data/jellyfin-a20.json). The test program of 25 December is `scripts/bench/bench.py` in the server's source code. "Middle" is the median: half of the requests were faster.
+The results of 27 December are in [one text file](data/benchmark-2026-12-27-s20fe.txt). The results of 25 December are files you can download: [Crabaret on the S20 FE](data/crabaret-s20fe.json), [Jellyfin on the S20 FE](data/jellyfin-s20fe.json), [Crabaret on the A20e](data/crabaret-a20.json), [Jellyfin on the A20e](data/jellyfin-a20.json). The test program of 25 December is `scripts/bench/bench.py` in the server's source code. "Middle" is the median: half of the requests were faster.
 
 ### Every number of 25 December: Galaxy S20 FE
 Measured 2026-12-25 02:35 (Crabaret) and 2026-12-25 02:42 (Jellyfin). Times in milliseconds.
@@ -182,7 +182,7 @@ Measured 2026-12-25 02:35 (Crabaret) and 2026-12-25 02:42 (Jellyfin). Times in m
 
 Memory by program: Crabaret: `com.crabaret.hub` 65.5 MB, `libmedia_server.so` 4.9 MB; Jellyfin: `libcaddy.so` 35.2 MB, `libsshd.so` 5.1 MB, `libproot.so` 1.3 MB, `jellyfin` 284.7 MB, `dev.homedroid` 53.9 MB.
 
-### Every number of 25 December: Galaxy A20
+### Every number of 25 December: Galaxy A20e
 Measured 2026-12-25 02:31 (Crabaret) and 2026-12-25 02:26 (Jellyfin). Times in milliseconds.
 
 | Request | Crabaret: middle | 95 of 100 | slowest | bytes | Jellyfin: middle | 95 of 100 | slowest | bytes |
