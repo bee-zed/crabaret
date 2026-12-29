@@ -85,7 +85,9 @@ To name a program:
 
 4. Start the server again.
 
-If there is no `ffmpegPath` in the file, add it just after the first `{`, with a comma after it: `"ffmpegPath":"/usr/bin/ffmpeg",`. The name must be in the file only once, or the server does not start. If there is no `config.json` yet, save any setting in the web app first.
+If there is no `ffmpegPath` in the file, add it just after the first `{`, with a comma after it: `"ffmpegPath":"/usr/bin/ffmpeg",`. The name must be in the file only once, or the server does not start. If there is no `config.json` yet, save any setting in the web app first, or make the file yourself with only this in it: `{"ffmpegPath":"/usr/bin/ffmpeg"}`.
+
+If the file is not valid after your change, the server does not start and says in its log what is wrong and where. A path that cannot be run is passed over: the log says so, and the server goes on to the next FFmpeg in the order above.
 
 Write the full path to the program itself, not to its folder. On Windows, write every backslash twice: `"C:\\ffmpeg\\bin\\ffmpeg.exe"`.
 
