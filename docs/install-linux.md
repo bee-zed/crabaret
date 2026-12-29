@@ -6,7 +6,7 @@ Most people want the [finished packages](install-computer.md) instead of this pa
 
 The server is one program without other parts to install. Together with the web app it makes a complete server.
 
-A server on a computer **cannot convert films**. Files are sent as they are. See [Formats and conversion](formats.md).
+Files are sent as they are. The server does not convert the picture of a film. From version 0.5.4 you can add the [converter](converter.md), which converts the **sound** only. See [Formats and conversion](formats.md).
 
 The program is in the `.tar.gz` file on the [releases page](https://github.com/bee-zed/crabaret/releases/latest).
 
@@ -104,4 +104,4 @@ To let people choose folders only inside certain places, set `MODULE_ROOTS` to t
 
 ## Your data and backups
 
-Everything is in the data folder: `server.db` with users and progress, `config.json` with the settings, and `pictures` with downloaded posters. There is no backup button yet. Stop the server and copy the folder.
+Everything is in the data folder: `server.db` with users and progress, `config.json` with the settings, `pictures` with downloaded posters, and `addons` with the converter if you added it. There is no backup button yet. Stop the server and copy the folder.
