@@ -26,7 +26,7 @@ Then open `http://localhost:8090`. Stop it with Ctrl+C. The web app must have be
 You need two things: the program `media-server`, and a folder with the web app. Build them ([Building from source](building.md)), or take both out of the [container image](install-docker.md), where the program needs no other files:
 
 ```
-podman create --name copy ghcr.io/bee-zed/crabaret:0.5.1
+podman create --name copy ghcr.io/bee-zed/crabaret:0.5.2
 podman cp copy:/usr/local/bin/media-server .
 podman cp copy:/usr/share/crabaret/web .
 podman rm copy

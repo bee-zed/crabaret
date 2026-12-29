@@ -54,3 +54,5 @@ Nothing is converted there. It says so in the message when a film cannot be play
 ## Sound tracks
 
 Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. If it runs on a computer, or the film is an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
+
+Firefox on a computer leaves out AC3, EAC3 and DTS sound. When only such sounds stand in front of the one that is to be played, Firefox plays that one as if it were the first, so Crabaret sends the film as it is.

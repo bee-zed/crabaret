@@ -25,6 +25,7 @@ What it can do:
 - **When it ends.** The player says at what time the film will be over. Tap the length to see the time left instead.
 - **Watched.** Mark a film, an episode, a season or a whole series on its page.
 - **Identify**, for administrators, when a film or series got the wrong details.
+- **Kept on the phone.** Home, your libraries and their pictures are kept, so that they open at once. While the server cannot be reached you can still look through them; a line at the top says so, with **Try again**, and nothing plays until the server is back. What is not used for 30 days is deleted, and signing out deletes all of it. The space for pictures and a **Clear** button are in Settings, under **Kept on this phone**.
 
 It has no downloads, no casting, no layout for TVs, and speaks only English.
 
