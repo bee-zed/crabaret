@@ -1,0 +1,164 @@
+# Converting sound with FFmpeg
+
+[All pages](index.md)
+
+Many films have Dolby or DTS sound, which most browsers cannot play. A server on a computer or in a container can convert that sound while you watch, if you add FFmpeg, a free program for video and sound. In Crabaret this is an add-on called **Converter (FFmpeg)**. It comes with version 0.5.4.
+
+Without it nothing changes: the server stays small, and sends films as they are.
+
+## What it does
+
+- Only the **sound** is converted, to stereo AAC, a format that browsers know. The picture is copied as it is, so this is light work.
+- It is used when a player cannot play Dolby Digital (AC3), Dolby Digital Plus (EAC3), DTS or Dolby TrueHD sound, or another sound that it does not know.
+- It also helps when only the kind of file, such as MKV, is in the way. The sound is converted then too.
+- You can choose a sound that is not the first one, also in a browser that can play only the first sound of a file.
+- You can jump to any place in the film.
+- Three people can watch converted films at once. People whose films play as they are do not count.
+
+With the add-on, the server does not quietly play another language. If the film's usual sound cannot play, it converts that sound. It takes another one only if it is in the same language and plays as it is.
+
+## Where it works
+
+| Server runs on | Add-on |
+| --- | --- |
+| Linux, Intel or AMD | Yes |
+| Linux, ARM, also in a container | Yes |
+| Windows 10 or 11, Intel or AMD | Yes |
+| The Crabaret Server app for Android | Not needed. The phone converts with its own video chip, see [Formats and conversion](formats.md#converting-on-a-phone) |
+
+## Add it
+
+You need to be an administrator, and the server needs the internet for this once.
+
+1. Open **Settings, Converting films** in the web app.
+2. Under **Converter (FFmpeg)**, press **Install**.
+3. Wait until it says **Installed and working**.
+
+The server downloads about 2 MB from Crabaret's [release page on GitHub](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1). On disk it takes about 4 to 4.5 MB. The server checks that the file is exactly the one it expects, converts a tiny film of its own as a test, and only then uses it. It is kept in the folder `addons/ffmpeg`, inside the server's data folder.
+
+The switch **Convert while watching**, below the section, turns converting off and on. It is on to begin with.
+
+**Free space.** While somebody watches, converted pieces of the film are kept for a while in the server's data folder. The first viewer needs about 600 MB of free space there, and each further one about 400 MB more.
+
+## What the section says
+
+| It says | Meaning | Buttons |
+| --- | --- | --- |
+| Not installed. Download about …, uses …. | There is no FFmpeg yet | **Install** |
+| Downloading: …% | The file is on its way | |
+| Checking that it works. | The test is running. It also runs when the server starts | |
+| Installed and working. Version …. | The downloaded FFmpeg is in use | **Test again**, **Remove** |
+| Using the FFmpeg already on this computer (version …). Nothing was downloaded. | The server found one on the computer, or you named one | **Install** (not if you named one), **Test again** |
+| Using the FFmpeg named in the server's config file (version …). The downloaded one is kept and not used. | See [Use your own FFmpeg](#use-your-own-ffmpeg) | **Test again**, **Remove** |
+| Using the FFmpeg already on this computer (version …). The downloaded one is kept but not used. | The downloaded one did not pass, for example after an update of the server | **Install**, **Test again**, **Remove** |
+| It did not work: …. | The download or the test failed. The reason follows | **Install**, **Test again**, **Remove** |
+| A download is not available for this system yet. | There is no build for this kind of computer. You can still [use your own FFmpeg](#use-your-own-ffmpeg) | |
+| Not needed. The phone already converts films itself. | The server runs in the phone app | |
+
+A button that cannot be used now may still be shown, but greyed out. A line that begins with **The server says:** tells you about something that went wrong while the converter keeps working.
+
+## Remove it
+
+Press **Remove** and confirm. The downloaded FFmpeg is deleted. Anyone who is watching a film converted with it is stopped. You can install it again later. If there is another FFmpeg on the computer, the server uses that one.
+
+An FFmpeg that was on the computer already is not removed.
+
+## Use your own FFmpeg
+
+If the computer already has an FFmpeg that can do the job, the server uses it and downloads nothing. It looks in this order:
+
+1. the program named by `ffmpegPath` in `config.json`
+2. the downloaded one
+3. `ffmpeg` on the computer's `PATH`, the list of folders where the system looks for programs
+
+An FFmpeg is used only if it passes the server's test. It needs at least an AC3 decoder and an AAC encoder. Some Linux systems ship one that cannot read Dolby Digital Plus (EAC3). AC3 and DTS films still play with it, and an EAC3 film says why it cannot. Press **Install** to get one that reads it.
+
+To name a program, stop the server, open `config.json`, add the line `ffmpegPath`, and start the server again. Keep the other lines as they are.
+
+```
+{
+  "ffmpegPath": "/usr/bin/ffmpeg",
+  ...
+}
+```
+
+Write the full path to the program itself, not to its folder. On Windows, write every backslash twice: `"C:\\ffmpeg\\bin\\ffmpeg.exe"`.
+
+This can only be set in the file, not in the web app. That is on purpose: otherwise somebody who got hold of an administrator's sign-in could make the server run any program.
+
+`config.json` is in the server's data folder:
+
+| | Folder |
+| --- | --- |
+| Windows, installed | `%LOCALAPPDATA%\Crabaret Server` |
+| Windows, unpacked from the zip | `data`, beside the program |
+| Linux | `~/.local/share/crabaret` |
+| Linux, as a service | `/var/lib/crabaret-server` |
+
+The container image has no FFmpeg of its own, so use **Install** there.
+
+The server looks for FFmpeg when it starts. If you install FFmpeg on the computer while the server runs, restart the server.
+
+## What it cannot do
+
+- **It does not change the picture.** It does not make a film smaller. If the browser cannot play the picture itself, for example HEVC in a browser without it, the film is still refused, and the message says so.
+- **MKV, MP4 and MOV films only.** Not films in pieces ([DASH and HLS](dash-hls.md)), and not [other files](formats.md#other-files).
+- **Stereo only.** 5.1 sound is mixed down to two channels. Keeping 5.1 is planned for later.
+- **Three viewers at once.** A fourth is told that the server is already converting for as many viewers as it can.
+- **The film needs an index of its keyframes,** the complete pictures from which playing can start. A film without one, or with keyframes very far apart, is refused.
+- **It needs a player that can take the film in MP4 pieces** (HLS). Some apps cannot.
+
+## If it does not work
+
+### In Settings
+
+These words follow **It did not work:** or **The server says:**.
+
+| The server says | What to do |
+| --- | --- |
+| "the download could not be reached", "the download broke off" | Check that the server can reach the internet, then press **Install** again |
+| "the download was not found", "the download was refused; try again later" | Try again later |
+| "the download led to an address that is not allowed", "the download is larger than it should be", "the download is not what it should be", "the downloaded file does not unpack into what it should" | What arrived was not the expected file. Something on the way, such as a proxy, may have changed it. Try again later |
+| "the server has too little free space for it", "it cannot be written here: …", "it cannot be put in its place: …" | Free some space, and check that the server may write in its data folder |
+| "the downloaded FFmpeg does not work here: …" | The rest of the line says what failed. Please report it |
+| "the added FFmpeg: it has been changed since it was installed, so it is not used; install it again" | Press **Install** |
+| "the added FFmpeg: it is from another version of this server; install it again" | A newer server expects a newer FFmpeg. Press **Install** |
+| A path, then "it has no decoder for AC3 sound", "it has no AAC encoder", "it is not FFmpeg", "it cannot be started: …" or similar | That FFmpeg cannot be used. Press **Install**, or name another one |
+| A path, then "it is not written as a full path" | Write the whole path in `ffmpegPath` |
+
+Two other messages can appear when you press a button: "The converter is busy. Try again in a moment." means that a download or test is still running. "It is not ours to remove: this FFmpeg was on the computer already." means what it says.
+
+### When a film does not play
+
+When only the sound is in the way, the web app says "This browser cannot play the film's … sound, and this server could not convert it", followed by **The server says:** and the reason. In other cases the message is "This device cannot play …, and the server cannot convert it:" and the reason.
+
+| Reason | What it means |
+| --- | --- |
+| "the converter is not installed; an administrator can add it in Settings" | [Add it](#add-it) |
+| "converting while watching is turned off in Settings" | Turn on **Convert while watching** |
+| "it is still starting up: try again in a moment" | The server is still testing FFmpeg |
+| "the FFmpeg on this computer cannot be used; the server's log says why" | See the section in Settings, or the [server's messages](troubleshooting.md#see-what-the-server-says) |
+| "the FFmpeg on this computer cannot read its … sound" | Press **Install** in Settings. If `config.json` names an FFmpeg, take that line out first |
+| "it can only convert the sound here, not the picture, its size or this kind of file" | Converting the sound would not be enough for this player |
+| "only MKV and MP4 files can be converted" | MOV files work too. Other kinds do not |
+| "it has no picture" | There is no picture to copy |
+| "it has no index of keyframes that can be used", "its index of keyframes cannot be used", "its keyframes are too far apart to cut it into pieces" | The film's index does not allow it. Another app may play the file as it is |
+| "its keyframes are too far apart for its size: a piece would take too much memory" | The same |
+| "the chosen sound is missing", "the chosen sound cannot be found in the file" | Choose another sound |
+| "the server has too little free space" | See **Free space** under [Add it](#add-it) |
+
+"The server is already converting for as many viewers as it can. Try again later." means that all three places are taken.
+
+If a film starts and then stops, look at the [server's messages](troubleshooting.md#see-what-the-server-says). Lines about FFmpeg begin with "cannot convert the sound of the film".
+
+## Licence and source
+
+The downloaded program is FFmpeg 8.1.4, under the GNU Lesser General Public License, version 2.1 or later. Crabaret builds it with only what this job needs. Its source code, the build script and the licence texts are in the same [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1) as the programs, and the settings section links there. [How it is built](../scripts/ffmpeg/README.md).
+
+## What was tested
+
+- Playing converted films in Chromium 159 and Firefox 162 on one Linux laptop, with test films that we made.
+- A real installation from GitHub on that laptop.
+- The programs for Linux on Intel or AMD, Linux on ARM and Windows were built and tried on GitHub's computers.
+
+**Not tested:** the add-on on a Windows computer used by a person, the add-on in a container or on a Raspberry Pi, Safari, Google Chrome, Crabaret for Android, Dolby TrueHD in a browser, large real films, and how much memory three viewers take.
