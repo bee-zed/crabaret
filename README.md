@@ -15,7 +15,7 @@ All files are on the [releases page](https://github.com/bee-zed/crabaret/release
 
 ### 1. Install the server
 
-**On an Android phone** (Android 8 or newer). The only kind that can also convert films a player cannot play.
+**On an Android phone** (Android 8 or newer). The only kind that can also convert the picture of films a player cannot play.
 1. Open `crabaret-server-<version>-arm64.apk` on the phone. Older 32-bit phones need `arm32`. Android asks whether this source may install apps.
 2. Press **Start**, let the app read your files, create your user, and choose the folder with your films.
 
@@ -81,10 +81,11 @@ The films are open films by the Blender Foundation. [Credits](docs/credits.md)
 - MP4, MKV and other files as they are, and films in pieces (DASH and HLS)
 - Subtitles in files of their own and inside MKV and MP4
 - Converting while you watch, up to 720p for one viewer, with the video chip of the phone that runs the server
+- On a computer or in a container, an optional [add-on](docs/converter.md) that converts Dolby and DTS sound (from 0.5.4)
 - Users, folders for each person, and sign-up with approval
 - A phone that pauses when it gets too hot or its battery is nearly empty
 
-**Not there yet:** music, live TV, collections, playlists, casting, HTTPS, converting on computers, apps for TVs and iPhones. If you need those, [Jellyfin](https://jellyfin.org) is the better choice. [The full comparison](docs/compare.md) has every number we measured.
+**Not there yet:** music, live TV, collections, playlists, casting, HTTPS, converting the picture on computers, apps for TVs and iPhones. If you need those, [Jellyfin](https://jellyfin.org) is the better choice. [The full comparison](docs/compare.md) has every number we measured.
 
 ## The parts
 
