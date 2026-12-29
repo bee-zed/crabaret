@@ -11,7 +11,7 @@ permissions: {}
 concurrency: { group: "ffmpeg-${{ github.ref }}", cancel-in-progress: false }
 env:
   DRAFT: ${{ inputs.draft }}
-  ALPINE: docker.io/library/alpine:3.23
+  ALPINE: docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
 defaults: { run: { shell: bash } }
 jobs:
   # FFmpeg's source, fetched and checked once; every build gets these very files and checks them again
