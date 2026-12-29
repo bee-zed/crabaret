@@ -8,7 +8,7 @@ Crabaret has a **server**, which holds your films and series, and **apps**, whic
 | --- | --- | --- |
 | An Android phone you no longer use | [The phone app](install-phone.md) | Yes, with the phone's video chip |
 | A Windows or Linux computer that is often on | [The program for computers](install-computer.md) | Only the sound, with an [add-on](converter.md) |
-| An Android phone that should run other services too | [HomeDroid](install-homedroid.md) | No |
+| An Android phone that should run other services too | [HomeDroid](install-homedroid.md) | Only the sound, with an [add-on](converter.md) |
 | A computer or home server with Docker or Podman | [The container](install-docker.md) | Only the sound, with an [add-on](converter.md) |
 
 Converting matters when a player cannot play a film as it is. [Formats and conversion](formats.md) says which films that concerns.

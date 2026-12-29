@@ -9,7 +9,7 @@
 | You want | Use |
 | --- | --- |
 | Only your films and series | [The Crabaret Server app](install-phone.md). It is simpler |
-| Films converted when a player cannot play them | [The Crabaret Server app](install-phone.md). In HomeDroid, Crabaret cannot convert films |
+| Films converted when a player cannot play them | [The Crabaret Server app](install-phone.md) converts picture and sound. In HomeDroid, Crabaret can convert the sound only, with [an add-on](converter.md) |
 | Other services on the same phone as well | HomeDroid, as described here |
 
 ## What you need
@@ -75,7 +75,7 @@ We tested the list of folders with a script: it showed `emulated`, then `0`, the
 - It ran beside Jellyfin on the same phone.
 - Updating kept everything. We changed the version twice (0.4.2 to 0.4.3, then to 0.4.4) with a script, through HomeDroid's API. Users, films, watch marks and the place in a film were still there. The server was away for about 20 seconds.
 - A library with two folders worked, added in the browser.
-- **No converting.** Films a player cannot play will not play. Converting needs the [Crabaret Server app](install-phone.md).
+- **Only sound is converted, and only with an add-on.** An administrator can add the [converter](converter.md) in Settings; then films with Dolby or DTS sound play in browsers. A film whose picture a player cannot play will still not play: converting the picture needs the [Crabaret Server app](install-phone.md).
 - **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low. That is part of the Crabaret Server app.
 - **Apps may not find the server by themselves.** Apps look for servers on port 7359. If another server on the phone already uses it, such as Jellyfin, type the address into the app: `http://phone-address:16192`.
 

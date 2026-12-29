@@ -165,5 +165,6 @@ The downloaded program is FFmpeg 8.1.4, under the GNU Lesser General Public Lice
 - Playing converted films in Chromium 159 and Firefox 162 on one Linux laptop, with test films that we made.
 - A real installation from GitHub on that laptop.
 - The programs for Linux on Intel or AMD, Linux on ARM and Windows were built and tried on GitHub's computers.
+- Inside HomeDroid on one phone, a Galaxy A20e, in a test container: installing from GitHub (46 seconds), and playing in Chromium and Firefox on a laptop with jumps forwards and back. A 1080p film of ours at 12 Mbit/s played too; there the phone's Wi-Fi was the limit, not the converting.
 
-**Not tested:** the add-on on a Windows computer used by a person, the add-on in a container or on a Raspberry Pi, Safari, Google Chrome, Crabaret for Android, Dolby TrueHD in a browser, large real films, and how much memory three viewers take.
+**Not tested:** the add-on on a Windows computer used by a person, the add-on in the published container image or on a Raspberry Pi, three viewers at once on a phone, Safari, Google Chrome, Crabaret for Android, Dolby TrueHD in a browser, large real films, and how much memory three viewers take.
