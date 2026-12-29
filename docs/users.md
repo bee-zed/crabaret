@@ -21,6 +21,16 @@ The sign-in page then shows a form for the first user. This works only while the
 - The **display name** is what others see. Two people may have the same one, and everybody can change their own.
 - An **email address** can be added. It is not needed, and the server sends no mail.
 
+## Profile picture
+
+From version 0.5.3 everybody can give themselves a picture, and an administrator can set anybody's.
+
+- In the web app: your picture at the top right, **My account**, then **Add Image**. To change it, press the picture itself. **Delete Image** removes it.
+- The web app sends a small copy of the photo, at most 512 pixels on its longer side and standing upright. What the photo says about where and with which camera it was taken is not sent. A GIF is sent as it is, so that it can move.
+- The server takes JPEG, PNG, WebP and GIF, up to 5 MB. An app made for Jellyfin may send the photo as it is; then the server keeps it as it came.
+- Crabaret for Android shows the picture, and follows a new one when the app comes back into sight. Choosing one there is not built yet. In the Crabaret Server app, Settings has the same page as the web app.
+- The picture is not secret at home: like the posters, it is fetched without a sign-in by whoever knows the user's id.
+
 ## Add somebody
 
 Sign in as an administrator, open **Settings**, then **Users**. Choose a username and a password. You can also make the person an administrator. Administrators can change folders, users and all settings of the server.

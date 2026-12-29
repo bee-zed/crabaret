@@ -28,7 +28,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 4. Open the server's address in a browser on another device, for example `http://server-address:16192`.
 5. [Connect an app](apps.md), if you prefer one to the browser.
 
-> Crabaret is at version 0.5.2. 
+> Crabaret is at version 0.5.3. 
 
 
 ## All pages

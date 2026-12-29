@@ -9,6 +9,7 @@ Crabaret has no account, no advertising and no statistics about you. The project
 The server keeps these in its data folder:
 
 - usernames, display names and, if given, email addresses
+- profile pictures, if given
 - passwords as a hash (Argon2), which cannot be read back
 - progress, favourites and watched marks
 - which devices signed in, when, and recent activity such as who started which film
