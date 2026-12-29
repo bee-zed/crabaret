@@ -51,4 +51,4 @@ An app that you connect has rules of its own.
 
 ## This website
 
-No cookies, no trackers, and nothing loaded from elsewhere. Your choice of light or dark stays in your browser. Whoever hosts the site can see visits in its log, as with every website.
+No cookies, no trackers, and nothing loaded from elsewhere. When the top bar shows a number of GitHub stars, it was written into the pages when the site was made. Your browser does not ask GitHub for it. Whoever hosts the site can see visits in its log, as with every website.
