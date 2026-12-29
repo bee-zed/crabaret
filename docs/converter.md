@@ -15,7 +15,7 @@ Without it nothing changes: the server stays small, and sends films as they are.
 - You can jump to any place in the film.
 - Three people can watch converted films at once. People whose films play as they are do not count.
 
-With the add-on, the server does not quietly play another language. If the film's usual sound cannot play, it converts that sound. It takes another one only if it is in the same language and plays as it is.
+With the add-on, the server does not quietly swap in another language for a sound that it can convert. If the film's usual sound cannot play, it converts that sound. It takes another one only if it is in the same language and plays as it is.
 
 ## Where it works
 
@@ -73,13 +73,12 @@ If the computer already has an FFmpeg that can do the job, the server uses it an
 
 An FFmpeg is used only if it passes the server's test. It needs at least an AC3 decoder and an AAC encoder. Some Linux systems ship one that cannot read Dolby Digital Plus (EAC3). AC3 and DTS films still play with it, and an EAC3 film says why it cannot. Press **Install** to get one that reads it.
 
-To name a program, stop the server, open `config.json`, add the line `ffmpegPath`, and start the server again. Keep the other lines as they are.
+To name a program, stop the server, open `config.json`, add the line `ffmpegPath`, and start the server again. The file has other lines too: keep them. The top of the file then looks like this, for example:
 
 ```
 {
   "ffmpegPath": "/usr/bin/ffmpeg",
-  ...
-}
+  "port": 16192,
 ```
 
 Write the full path to the program itself, not to its folder. On Windows, write every backslash twice: `"C:\\ffmpeg\\bin\\ffmpeg.exe"`.
