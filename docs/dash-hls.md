@@ -39,7 +39,7 @@ A film that cannot be read is left out, and the server's messages say why.
 
 ## Make one yourself
 
-With FFmpeg, for three sizes and pieces of 6 seconds:
+With FFmpeg, for three sizes and pieces of 6 seconds. You need a full FFmpeg for this: the small one of the [converter](converter.md) cannot convert pictures.
 
 ```
 ffmpeg -i film.mkv -filter_complex "[0:v]split=3[a][b][c];[b]scale=-2:720[b1];[c]scale=-2:360[c1]" \
