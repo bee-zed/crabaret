@@ -209,7 +209,7 @@ build() {
       EXE=ffmpeg
       ;;
     windows)
-      need x86_64-w64-mingw32-gcc-win32 x86_64-w64-mingw32-strip x86_64-w64-mingw32-objdump make gzip tar xz
+      need gcc x86_64-w64-mingw32-gcc-win32 x86_64-w64-mingw32-strip x86_64-w64-mingw32-objdump make gzip tar xz
       STRIP=x86_64-w64-mingw32-strip
       EXE=ffmpeg.exe
       ;;

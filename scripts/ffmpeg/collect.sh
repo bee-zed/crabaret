@@ -61,7 +61,7 @@ Building it again, or with a changed FFmpeg
     bash build.sh linux-x86_64 | linux-aarch64     in an Alpine Linux container, with
       apk add bash build-base curl gnupg gzip xz pkgconf linux-headers zlib-dev zlib-static nasm
     bash build.sh windows-x86_64                   on Ubuntu, with
-      apt-get install gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make curl gnupg xz-utils
+      apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make curl gnupg xz-utils
   (nasm is only for x86_64.) To build a changed source, take out the size, signature and SHA-256 checks of build.sh
   and pack your tree under the same name. To use your own program, name it as "ffmpegPath" in Crabaret's config.json.
 EOF

@@ -38,7 +38,7 @@ Linux, on a computer of the processor in question, with Docker or Podman:
 
 (for `linux-aarch64` leave out `nasm`). Windows, on Ubuntu or Debian:
 
-    sudo apt-get install gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make curl gnupg xz-utils
+    sudo apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make curl gnupg xz-utils
     bash scripts/ffmpeg/build.sh windows-x86_64
 
 Trying a Linux program, with `python3`, a full `ffmpeg` with `ffprobe`, and `mkvmerge` for one of the films:
