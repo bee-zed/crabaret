@@ -1,0 +1,153 @@
+# Builds and tries the small FFmpeg that the server can download, for three systems. It publishes nothing.
+# See scripts/ffmpeg/README.md. Started by hand with "draft", it also puts the files into a draft release.
+name: FFmpeg add-on
+on:
+  push:
+    branches: [ffmpeg-ci]
+  workflow_dispatch:
+    inputs:
+      draft: { description: "Draft release to fill, such as ffmpeg-8.1.4-1 (empty: none)", required: false, type: string }
+permissions: {}
+concurrency: { group: "ffmpeg-${{ github.ref }}", cancel-in-progress: false }
+env:
+  DRAFT: ${{ inputs.draft }}
+  ALPINE: docker.io/library/alpine:3.23
+defaults: { run: { shell: bash } }
+jobs:
+  # FFmpeg's source, fetched and checked once; every build gets these very files and checks them again
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: |
+          V=$(bash scripts/ffmpeg/build.sh version)
+          [ -z "$DRAFT" ] || [ "$DRAFT" = "ffmpeg-$V" ] || { echo "The draft for this build is ffmpeg-$V, not $DRAFT"; exit 1; }
+          SOURCE_DIR=source bash scripts/ffmpeg/build.sh source
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: source, path: source, retention-days: 3, compression-level: 0 }
+
+  # The test films, made with Ubuntu's full FFmpeg. It is only a tool here.
+  films:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends ffmpeg mkvtoolnix
+      - run: python3 -I scripts/ffmpeg/test.py make --out films --require-all
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: films, path: films, retention-days: 3 }
+
+  linux:
+    needs: [source, films]
+    strategy: { fail-fast: false, matrix: { include: [{ arch: x86_64, os: ubuntu-24.04, nasm: nasm }, { arch: aarch64, os: ubuntu-24.04-arm, nasm: "" }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: source, path: source }
+      # By hand with docker: GitHub's own actions do not run inside an Alpine container on arm64
+      - name: Build in Alpine
+        env: { TARGET: "linux-${{ matrix.arch }}", NASM: "${{ matrix.nasm }}" }
+        run: |
+          docker pull -q "$ALPINE"
+          docker image inspect "$ALPINE" --format 'Alpine image: {{index .RepoDigests 0}}'
+          docker run --rm -v "$PWD:/w" -w /w -e TARGET -e NASM -e DRAFT -e HOST_IDS="$(id -u):$(id -g)" "$ALPINE" sh -euc '
+            apk add -q --no-cache bash build-base curl gnupg gzip xz pkgconf linux-headers zlib-dev zlib-static $NASM
+            trap "chown -R $HOST_IDS /w" EXIT
+            SOURCE_DIR=source OUT_DIR=out WORK_DIR=work RELEASE_TAG="$DRAFT" bash scripts/ffmpeg/build.sh "$TARGET"'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "linux-${{ matrix.arch }}", path: out, retention-days: 3, compression-level: 0 }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: films, path: films }
+      # The packed program is what is tried: it is what people get
+      - name: Try the program
+        run: |
+          gzip -dc out/crabaret-ffmpeg-*.gz > ffmpeg && chmod +x ffmpeg
+          python3 -I scripts/ffmpeg/test.py convert --ffmpeg ffmpeg --films films --out results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "results-linux-${{ matrix.arch }}", path: results, retention-days: 3 }
+
+  windows-build:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: source, path: source }
+      - run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm
+      - run: SOURCE_DIR=source OUT_DIR=out WORK_DIR="$RUNNER_TEMP/work" RELEASE_TAG="$DRAFT" bash scripts/ffmpeg/build.sh windows-x86_64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: windows-x86_64, path: out, retention-days: 3, compression-level: 0 }
+
+  windows-try:
+    needs: [films, windows-build]
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: windows-x86_64, path: out }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: films, path: films }
+      - run: |
+          gzip -dc out/crabaret-ffmpeg-*.gz > ffmpeg.exe
+          python -I scripts/ffmpeg/test.py convert --ffmpeg ffmpeg.exe --films films --out results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: results-windows-x86_64, path: results, retention-days: 3 }
+
+  # What all three made, looked at with the full ffprobe
+  judge:
+    needs: [films, linux, windows-try]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: films, path: films }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: results-*, path: results }
+      - run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends ffmpeg
+      - run: python3 -I scripts/ffmpeg/test.py check --films films results/results-linux-x86_64 results/results-linux-aarch64 results/results-windows-x86_64
+
+  collect:
+    needs: [source, linux, windows-build, judge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: "{source,linux-x86_64,linux-aarch64,windows-x86_64}", path: in }
+      - run: bash scripts/ffmpeg/collect.sh in release && cat release/server-table.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: ffmpeg-release, path: release, retention-days: 30, compression-level: 0 }
+
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft != ''
+    needs: collect
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: ffmpeg-release, path: release }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: scripts/ffmpeg/draft.sh "$DRAFT" release
