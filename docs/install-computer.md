@@ -4,7 +4,7 @@
 
 For Windows 10 or 11 (64-bit Intel or AMD) and for Linux (64-bit Intel, AMD or ARM, such as a Raspberry Pi with a 64-bit system).
 
-A server on a computer **cannot convert films**. That is done by a phone's video chip, through the phone app. On a computer, files are sent as they are. See [Formats and conversion](formats.md).
+A server on a computer sends files as they are. It does not convert the picture of a film. From version 0.5.4 an administrator can add the [converter](converter.md), which converts the **sound** only, so that browsers can play Dolby and DTS films. See also [Formats and conversion](formats.md).
 
 [Download the files](https://github.com/bee-zed/crabaret/releases/latest)
 
