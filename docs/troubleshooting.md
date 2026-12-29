@@ -24,11 +24,14 @@ Another program has the server's port. New servers use 16192. Servers set up bef
 
 The message names the part your player cannot play, such as the picture or the sound, and says why the server could not convert it.
 
-- "it only converts when it runs on a phone": the server is on a computer or in a container.
+- "the converter is not installed; an administrator can add it in Settings": on a computer or in a container, only the sound can be converted, with [an add-on](converter.md#add-it).
+- "it can only convert the sound here, not the picture, its size or this kind of file": the add-on cannot help with this film. Try another browser or app.
+- "converting while watching is turned off in Settings": turn on **Convert while watching** under Converting films.
+- More reasons about the add-on: see [Converting sound with FFmpeg](converter.md#if-it-does-not-work).
 - "the phone that runs the server has no decoder for EAC3 sound": that phone cannot read this sound. Another app may play the film as it is, for example Crabaret for Android.
 - "does not find the … sound in this file" or "does not start on the phone that runs the server": the server's messages say what the phone saw. Please report it.
 - "10-bit and HDR films cannot be converted yet": try another player that knows the format.
-- Another person is watching a converted film. Only one at a time is possible. The place becomes free about a minute after they leave.
+- Others are watching converted films. A phone converts for one viewer at a time, the add-on for three. A place becomes free about a minute after somebody leaves.
 - A film in pieces: see [DASH and HLS](dash-hls.md).
 
 - "the server cannot read this kind of file": see [Other files](formats.md#other-files).
@@ -58,6 +61,8 @@ Without a key, only pictures beside your films are shown. See [Settings](setting
 | Where | How |
 | --- | --- |
 | Phone | Phone options, then Messages |
+| Computer | The file `server.log` in the [data folder](install-computer.md#where-your-settings-are) |
+| Linux, as a service | `journalctl -u crabaret-server` |
 | Container | `docker logs crabaret` |
 | systemd | `journalctl --user -u crabaret` |
 
