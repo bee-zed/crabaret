@@ -8,7 +8,7 @@ A video file holds a picture, sound and often subtitles, each in some format. If
 
 1. **As it is.** Always tried first.
 2. **A version prepared in advance.** If you switched on Prepare films while charging, and this film has one.
-3. **Converted while you watch.** Only when the server runs on a phone, and only for one viewer at a time.
+3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, if you add the [converter](converter.md).
 
 If none of the three is possible, the player tells you which format is the problem.
 
@@ -39,7 +39,9 @@ The phone makes a 720p version of films that some players or a slow Wi-Fi cannot
 
 ## On a computer or in a container
 
-Nothing is converted there. It says so in the message when a film cannot be played. Prepare such films yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
+Nothing is converted there unless you add the [converter](converter.md), an add-on with FFmpeg. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
+
+When a film cannot be played, the message says why. Prepare films that the add-on cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
 
 ## Subtitles
 
@@ -53,6 +55,6 @@ Nothing is converted there. It says so in the message when a film cannot be play
 
 ## Sound tracks
 
-Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. If it runs on a computer, or the film is an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
+Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. On a computer or in a container with the [converter](converter.md), the sound you choose is converted, if the film is an MKV, MP4 or MOV file and the browser can play its picture. Without the converter, or with an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
 
 Firefox on a computer leaves out AC3, EAC3 and DTS sound. When only such sounds stand in front of the one that is to be played, Firefox plays that one as if it were the first, so Crabaret sends the film as it is.
