@@ -12,10 +12,13 @@ The image is at `ghcr.io/bee-zed/crabaret:0.5.3`. It is for 64-bit computers, In
 | Play DASH and HLS films | Yes |
 | Subtitles from files and from inside MKV and MP4 | Yes |
 | Posters and descriptions, with your own key | Yes |
-| **Convert films a player cannot play** | **No.** Converting uses Android's own converter, through the phone app. There is no FFmpeg in the image, and giving the container a graphics card changes nothing |
+| Convert the sound of films | Only if you add the [converter](converter.md) (from version 0.5.4). There is no FFmpeg in the image |
+| **Convert the picture of films** | **No.** Giving the container a graphics card changes nothing |
 | Be found by apps on their own | Only with the host's network, see below |
 
 If a player cannot play a film, it says which kind of video or sound is the problem.
+
+The converter is downloaded from Settings and kept in `/data`, so it stays when you update the container. Adding it in a container has not been tried yet.
 
 ## Create the first user
 
@@ -92,7 +95,7 @@ Write the name of your own image, such as `crabaret-server:local`, in place of `
 
 | Folder | What it is |
 | --- | --- |
-| `/data` | Users, progress, settings and downloaded posters. Keep it in a volume. Never mount only `config.json`: the server replaces that file when it saves, and that fails on a single mounted file |
+| `/data` | Users, progress, settings, downloaded posters and, if you add it, the converter. Keep it in a volume. Never mount only `config.json`: the server replaces that file when it saves, and that fails on a single mounted file |
 | `/media` | Your films and series. Read only (`:ro`) is enough, the server never changes them. For more than one place, mount them as `/media/films`, `/media/series` and so on |
 
 The server runs as user 1000, not as root. That user must be able to read your films. If it cannot, Libraries shows the folder as a problem.
