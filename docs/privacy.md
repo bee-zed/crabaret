@@ -42,6 +42,8 @@ One thing. In Chrome, Edge, Opera and browsers based on them, the web app loads 
 
 **Once a day the server looks whether there is a newer version** (from version 0.3.0). It asks GitHub for one small file, the same for everybody. As with any web page, GitHub sees the internet address of your home and the time. The server sends nothing about itself, about you or about your films.
 
+When an administrator presses **Install** for the [converter](converter.md), the server downloads it from GitHub. GitHub sees the internet address of your home, the time and which file was asked for, and so which kind of system you have.
+
 When you press **Download and install** in the Crabaret Server app, the phone also gets the app file from GitHub. Nothing is installed without your press.
 
 To stop the daily look, turn off **Look for updates once a day** in Settings, General, or in the phone app under Phone options, Updates. **Check now** still asks when you press it.
