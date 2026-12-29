@@ -225,6 +225,8 @@ build() {
   local name="crabaret-ffmpeg-$VERSION-$OS-$ARCH" program="$WORK_DIR/ffmpeg-$FFMPEG_VERSION/$EXE"
   (
     cd "$WORK_DIR/ffmpeg-$FFMPEG_VERSION"
+    # The source is unpacked inside somebody's repository perhaps; FFmpeg must not take its version from that one
+    export GIT_CEILING_DIRECTORIES="$WORK_DIR"
     configure_flags
     ./configure "${FLAGS[@]}" || { tail -n 50 ffbuild/config.log; exit 1; }
     check_configured
