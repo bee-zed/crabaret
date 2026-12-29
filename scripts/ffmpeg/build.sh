@@ -23,8 +23,8 @@ VERSION="$FFMPEG_VERSION-$BUILD_NUMBER"
 
 TARBALL="ffmpeg-$FFMPEG_VERSION.tar.xz"
 TARBALL_BYTES=11782376
-# SHA-256 of the tarball. Fill in from the first good run; while empty, only the signature protects the source.
-TARBALL_SHA256=""
+# SHA-256 of the tarball, as the first build on GitHub printed it after the signature was found good.
+TARBALL_SHA256=8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac
 SOURCE_URL="https://ffmpeg.org/releases/$TARBALL"
 KEY_URL="https://ffmpeg.org/ffmpeg-devel.asc"
 KEY_FINGERPRINT=FCF986EA15E6E293A5644F10B4322F04D67658D8
