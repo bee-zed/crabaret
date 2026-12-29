@@ -32,11 +32,12 @@ The folders with your films and series, a button to look for new files, and the 
 
 | Setting | Meaning |
 | --- | --- |
-| Convert while watching | For films a player cannot play as they are. One viewer at a time, 720p at most |
+| Converter (FFmpeg) | On a computer or in a container: adds, tests and removes [the converter](converter.md) |
+| Convert while watching | For films a player cannot play as they are. On a phone: one viewer at a time, 720p at most. With the converter: only the sound, three viewers |
 | Prepare films while charging | Makes a 720p version in advance. Off to begin with |
 | Space, in GB | The most that prepared films may use. 10 GB to begin with. Two hours take about 2.4 GB |
 
-These work only when the server runs on a phone.
+Preparing films, and the space for them, work only when the server runs on a phone. **Convert while watching** also works on a computer or in a container, once the converter is added.
 
 ## Where they are kept
 
