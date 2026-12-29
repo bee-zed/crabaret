@@ -8,7 +8,6 @@
 | [crabaret-server](https://github.com/bee-zed/crabaret-server) | The server and Crabaret Server, the phone app | GNU GPL, version 2 or later |
 | [crabaret-web](https://github.com/bee-zed/crabaret-web) | The web app, a changed version of Jellyfin Web | GNU GPL, version 2 or later |
 | [crabaret-android](https://github.com/bee-zed/crabaret-android) | Crabaret for Android, the app for watching | GNU GPL, version 2 or later |
-| [crabaret-website](https://github.com/bee-zed/crabaret-website) | This website and its documentation | GNU GPL, version 2 or later |
 
 Put the repositories beside each other in one folder.
 

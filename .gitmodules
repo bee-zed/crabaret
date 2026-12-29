@@ -8,6 +8,3 @@
 	path = web
 	url = https://github.com/bee-zed/crabaret-web.git
 	shallow = true
-[submodule "website"]
-	path = website
-	url = https://github.com/bee-zed/crabaret-website.git

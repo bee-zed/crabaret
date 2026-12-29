@@ -88,14 +88,13 @@ The films are open films by the Blender Foundation. [Credits](docs/credits.md)
 
 ## The parts
 
-This repository has the releases, the documentation and the reports of faults. The code is in four others, linked here as submodules:
+This repository has the releases, the documentation and the reports of faults. The code is in three others, linked here as submodules:
 
 | Folder | Repository | What |
 | --- | --- | --- |
 | `server` | [crabaret-server](https://github.com/bee-zed/crabaret-server) | The server (Rust), the Crabaret Server app, and the packages for computers |
 | `android` | [crabaret-android](https://github.com/bee-zed/crabaret-android) | The app for watching (Kotlin) |
 | `web` | [crabaret-web](https://github.com/bee-zed/crabaret-web) | The web app, a changed version of Jellyfin Web |
-| `website` | [crabaret-website](https://github.com/bee-zed/crabaret-website) | The website, and the source of the documentation |
 
 ```
 git clone --recurse-submodules --shallow-submodules https://github.com/bee-zed/crabaret.git
