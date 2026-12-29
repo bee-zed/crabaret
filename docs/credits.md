@@ -21,4 +21,6 @@ The screens of Crabaret Server were taken in a browser, with a stand-in for the 
 
 The web app's own artwork and icons belong to Jellyfin Web and are under the GNU GPL, version 2 or later. The Crabaret logo belongs to this project.
 
+The optional [converter](converter.md) is [FFmpeg](https://ffmpeg.org), under the GNU Lesser General Public License, version 2.1 or later. It is not part of the server: the server downloads it when an administrator asks. Its source code and licence texts are in the [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1) it comes from. [How it is built](../scripts/ffmpeg/README.md). The makers of FFmpeg do not endorse Crabaret.
+
 The font is [Inter](https://rsms.me/inter/) by Rasmus Andersson and others, under the [SIL Open Font License](fonts/INTER-LICENSE.txt).

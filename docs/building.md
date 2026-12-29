@@ -35,6 +35,10 @@ npm run build:production
 
 The result is in `dist`. Use the branch `feat/modern-ui-rebuild`.
 
+## The converter's FFmpeg
+
+The small FFmpeg of the [converter](converter.md) is built by scripts in this repository. See [The small FFmpeg](../scripts/ffmpeg/README.md). You do not need it to build the server.
+
 ## The container image
 
 See [Install with Docker](install-docker.md).
