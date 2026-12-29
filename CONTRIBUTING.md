@@ -6,4 +6,6 @@
 
 **Change something.** Each part has its own repository, see the README. Open an issue first for anything large. Send the change to the repository of that part. By sending it you agree that it is shared under the licence of that repository.
 
+**Improve the documentation.** It is in `docs/` of this repository, as plain Markdown, and is written there. Send the change here.
+
 **Security.** Please do not write about a hole in public before it is closed. Use "Report a vulnerability" under [Security](https://github.com/bee-zed/crabaret/security).
