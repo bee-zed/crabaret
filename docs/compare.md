@@ -10,7 +10,8 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 
 - Music, photos, books, live TV, collections and playlists
 - Plugins, and watching together
-- Converting several films at once, in more than 720p, and 10-bit or HDR films
+- Converting the picture, also on a computer: in more than 720p, 10-bit or HDR films, and several films at once
+- Keeping more than two sound channels when it converts
 - Picture subtitles from Blu-ray and DVD, and styled subtitles
 - Limits for each user, such as age ratings
 - HTTPS, and access from outside your home
@@ -26,7 +27,8 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 | DASH and HLS films in the library | Listed like other films | These file types are not listed as videos |
 | Heat and battery of a phone | Pauses when too hot or nearly empty | Not part of a server made for computers |
 | Settings | One list for your own and the server's | Your own settings and the server's dashboard are separate |
-| Files on a computer or in a container | Sent as they are, never converted | Converted when needed, also with graphics cards |
+| Files on a computer or in a container | Sent as they are. With an optional [add-on](converter.md) (from 0.5.4), the sound is converted, never the picture | Picture and sound are converted when needed, also with graphics cards |
+| FFmpeg, the program that converts on a computer | Not included. You add it if you want it | Comes with the server |
 
 Checked against Jellyfin's source code (13.0.0, not released yet) in December 2026.
 
