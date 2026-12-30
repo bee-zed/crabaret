@@ -18,7 +18,7 @@ MP4 with H.264 video and AAC sound plays nearly everywhere. If a browser refuses
 
 ## Other files
 
-AVI, TS, M2TS, MTS, WMV, FLV, MPG and similar files are listed and sent as they are, for players that know them. The server does not convert them. It reads the length of AVI, TS, M2TS and MTS files, so they can count as watched, and their picture and sound tracks. On the film's page they are under **More**, **Media Info**. The others stay under Continue watching until you mark them as watched yourself. DVDs copied as a folder (`VIDEO_TS`) are not shown.
+AVI, TS, M2TS, MTS, WMV, FLV, MPG and similar files are listed and sent as they are, for players that know them. The server does not convert them. It reads the length of AVI, TS, M2TS and MTS files, so they can count as watched, and their picture and sound tracks. On the film's page they are under **More**, **Media Info**. The others stay under Continue watching until you mark them as watched yourself. DVDs copied as a folder (`VIDEO_TS`) cannot be played.
 
 Crabaret for Android plays TS, M2TS and MTS files itself, also those from camcorders and Blu-ray discs. Their picture subtitles are not shown. When the app cannot play a film's sound, it says so and offers to open the film in another app.
 
