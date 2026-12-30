@@ -4,11 +4,13 @@
 
 Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesigned. The server is new, written in Rust, and follows Jellyfin's API so that existing apps work. Crabaret is a separate project. The Jellyfin team did not make it and does not endorse it.
 
-**Choose Jellyfin** if you have a normal computer or home server, want music, live TV or plugins, need apps for your TV, or want software that has been tested for years. **Look at Crabaret** if you have an old Android phone, want films and series only, and do not mind an early version.
+**Choose Jellyfin** if you have a normal computer or home server, want music, live TV or plugins, need apps for your TV, or want software that has been tested for years. **Look at Crabaret** if you have an old Android phone, want films, series and your own videos only, and do not mind an early version.
 
 ## What Jellyfin does better
 
 - Music, photos, books, live TV, collections and playlists
+- Pictures made from a video, for videos that have no picture file
+- Joining a film or video that lies in several files, and putting versions of one together
 - Plugins, and watching together
 - Converting the picture, also on a computer: in more than 720p, 10-bit or HDR films, and several films at once
 - Keeping more than two sound channels when it converts
@@ -24,6 +26,7 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 | --- | --- | --- |
 | Server on an Android phone | One app of about 12 MB | Needs a Linux environment inside Android. The free app HomeDroid sets that up for you |
 | Converting on a phone | With Android's own converter, picture and sound | HomeDroid adds the phone's chip for writing video. Reading is done by the processor, according to its guide |
+| Home videos, music videos and mixed libraries | From 0.6.0, with less than Jellyfin. [The differences](#home-videos-music-videos-and-mixed-libraries) | Yes |
 | DASH and HLS films in the library | Listed like other films | These file types are not listed as videos |
 | Heat and battery of a phone | Pauses when too hot or nearly empty | Not part of a server made for computers |
 | Settings | One list for your own and the server's | Your own settings and the server's dashboard are separate |
@@ -31,6 +34,32 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 | FFmpeg, the program that converts on a computer | Not included. You add it if you want it | Comes with the server |
 
 Checked against Jellyfin's source code (13.0.0, not released yet) in December 2026.
+
+## Home videos, music videos and mixed libraries
+
+[Kinds of library](kinds.md) says how these work, from version 0.6.0. They were made to behave as in Jellyfin. What Jellyfin does was read from its source code. Nothing was compared with a running Jellyfin.
+
+Where Jellyfin does more:
+
+- It makes pictures for videos that have none. Crabaret takes pictures only from files beside the videos, in `.jpg`, `.png` or `.webp`.
+- It can show photos. Crabaret shows videos only.
+- It joins files in parts into one video.
+- It reads artist and date from more kinds of file, such as WebM and AVI. Crabaret reads MP4, MOV and MKV.
+- It has artist lists, music genres, playlists and collections.
+- In a mixed library it also finds series that lie deeper than the top folder.
+- It makes a DVD folder into a video.
+
+Where Crabaret does something else:
+
+- Two music videos in one folder, such as `Artist B - One` and `Artist B - Two`, stay two. By its source, Jellyfin would make them one video with two versions.
+- A mixed library never holds loose videos that are neither film nor series. Jellyfin can.
+- In a music video library, a folder directly in the library with a name such as `Clips` and one video in it is replaced by the video. Jellyfin keeps the folder.
+- Folders are shown six levels deep.
+- Files with names ending in words such as `-scene` or `-short` are left out.
+- A file called `.ignore` hides its whole folder.
+- A folder is sorted as new as the newest video in it. Jellyfin uses the folder's own date.
+- On the home screen, home videos have wide cards and mixed libraries posters.
+- In Crabaret for Android, a mixed library is one list of films and series, not folder by folder. There are no Suggestions, Playlists or Collections tabs.
 
 ## The measurements
 
