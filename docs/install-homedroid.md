@@ -73,7 +73,7 @@ We tested the list of folders with a script: it showed `emulated`, then `0`, the
 - If Crabaret crashed, HomeDroid started it again after about 2 seconds.
 - After switching the service off and on, or HomeDroid itself, users, films and progress were still there.
 - It ran beside Jellyfin on the same phone.
-- Updating kept everything. We changed the version twice (0.4.2 to 0.4.3, then to 0.4.4) with a script, through HomeDroid's API. Users, films, watch marks and the place in a film were still there. The server was away for about 20 seconds.
+- Updating kept everything. We changed the version twice (0.4.2 to 0.4.3, then to 0.4.4) with a script, through HomeDroid's API. Users, films, watch marks and the place in a film were still there. The server was away for about 20 seconds. With 0.6.1 we did it again in a test module with libraries of all five kinds, from 0.6.0: we changed the tag of the image and installed the module again. The user, the libraries, every title, a watched mark and a favourite stayed. HomeDroid needed about four minutes to fetch the new image on a slow line, and the old server went on answering until the new one took over.
 - A library with two folders worked, added in the browser.
 - **Only sound is converted, and only with an add-on.** An administrator can add the [converter](converter.md) in Settings; then films with Dolby or DTS sound play in browsers. A film whose picture a player cannot play will still not play: converting the picture needs the [Crabaret Server app](install-phone.md).
 - **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low. That is part of the Crabaret Server app.
