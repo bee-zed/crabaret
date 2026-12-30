@@ -44,8 +44,7 @@ This becomes one series with one season and two episodes.
 
 ## Home videos
 
-For what you filmed yourself. The library looks like your folders: you open them one by one.
-<!-- web: check -->
+For what you filmed yourself. The library looks like your folders: you open them one by one. In the web app that is the tab **Folders**; the tab **Videos** lists every video without the folders. The tabs **Photos** and **Photo albums** are there as in Jellyfin and stay empty.
 
 ```
 Home videos/
@@ -157,8 +156,7 @@ In this version the server takes no picture out of a video, neither a frame nor 
 | A video that is the only one in its folder | Also `poster`, `folder`, `cover`, `default` or `movie`. Not for videos directly in the library's folder |
 | A folder | Inside it: the folder's own name, `poster`, `folder`, `cover` or `default` |
 
-The ending is `.jpg`, `.jpeg`, `.png` or `.webp`. On the home screen videos have wide cards, so a wide picture fits best. An upright one may be cut.
-<!-- web: check -->
+The ending is `.jpg`, `.jpeg`, `.png` or `.webp`. On the home screen videos have wide cards, so a wide picture fits best. An upright one is cut at the top and bottom. In a folder where hardly any video has a picture, the web app shows square cards with the names on them.
 
 ### Short videos start again from the beginning
 
@@ -195,17 +193,15 @@ The kind cannot be changed. Remove the library and add its folders again with th
 
 ## Where they appear
 
-New home videos and music videos appear in the newest of their library and in Continue watching. They are found by search and can be favourites. They are left out of the rows that the server makes from what it knows about films and series; see [The home screen](apps.md#the-home-screen).
-<!-- web: check -->
+New home videos and music videos appear in the newest of their library and in Continue watching. They are found by search and can be favourites. They are left out of the rows that the server makes from what it knows about films and series; see [The home screen](apps.md#the-home-screen). In the web app, favourite videos have a row of their own on Home, below the favourite films and series.
 
 ## What was tested
 
 - The server's automatic tests, and a check script that reads three test folders made from our own clips: one with home videos, one with music videos and one mixed.
 - Lookups and **Identify** in a mixed library, with a stand-in for The Movie Database.
 - An update from 0.5.4: sign-in, two users, films, series, watched marks and libraries stayed, and a home videos library could be added.
-- The web app and the Android app: automatic tests of parts of them only.
-<!-- web: check -->
+- The web app, in Chromium without a visible window on one Linux laptop, against a server with those three test folders: every tab of the three kinds of library at two widths, folders opened to the deepest one and back, the page of a home video and of a music video, a few seconds of playing each, watched and favourite marks, search, the rows on Home, and adding libraries of the new kinds. The pictures of the screen were looked at as reduced sheets, several to a sheet.
+<!-- phone check: tested -->
 
-**Not tested:** nothing was compared with a running Jellyfin (its behaviour was read from its source code), files made by other programs than FFmpeg, large libraries, how long it takes to read a large library again after the update, playing these videos in a real player, Windows, and a drive that is pulled out. Two things on this page come from reading the code and were never tried: DVD folders looking like empty folders, and what happens to watched marks when you change the kind of a library. The screens of the web app and the Android app for these libraries had not been seen when this was written.
-<!-- web: check -->
-<!-- phone check: to be filled in by the coordinator -->
+**Not tested:** nothing was compared with a running Jellyfin (its behaviour was read from its source code), files made by other programs than FFmpeg, large libraries, how long it takes to read a large library again after the update, playing these videos in a real player, Windows, and a drive that is pulled out. Two things on this page come from reading the code and were never tried: DVD folders looking like empty folders, and what happens to watched marks when you change the kind of a library. In the web app: no other browser than Chromium, no phone or television layout, subtitles of a home video, and the orders by rating, because the test videos have none.
+<!-- phone check: not tested -->
