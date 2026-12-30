@@ -157,11 +157,12 @@ In this version the server takes no picture out of a video, neither a frame nor 
 | A video that is the only one in its folder | Also `poster`, `folder`, `cover`, `default` or `movie`. Not for videos directly in the library's folder |
 | A folder | Inside it: the folder's own name, `poster`, `folder`, `cover` or `default` |
 
-The ending is `.jpg`, `.jpeg`, `.png` or `.webp`. Videos are shown on wide cards, so a wide picture fits best. An upright one may be cut.
+The ending is `.jpg`, `.jpeg`, `.png` or `.webp`. On the home screen videos have wide cards, so a wide picture fits best. An upright one may be cut.
+<!-- web: check -->
 
 ### Short videos start again from the beginning
 
-A video shorter than five minutes keeps no place to continue from. If you stop between 5 % and 90 % of it, it is marked as watched. Films are treated the same way, and so does Jellyfin.
+A video shorter than five minutes keeps no place to continue from. If you stop between 5 % and 90 % of it, it is marked as watched. The same is true for short films, and Jellyfin does the same.
 
 ### Folders for extras are left out
 
@@ -205,6 +206,6 @@ New home videos and music videos appear in the newest of their library and in Co
 - The web app and the Android app: automatic tests of parts of them only.
 <!-- web: check -->
 
-**Not tested:** nothing was compared with a running Jellyfin (its behaviour was read from its source code), files made by other programs than FFmpeg, large libraries, how long it takes to read a large library again after the update, playing these videos in a real player, Windows, and a drive that is pulled out. The screens of the web app and the Android app for these libraries had not been seen when this was written.
+**Not tested:** nothing was compared with a running Jellyfin (its behaviour was read from its source code), files made by other programs than FFmpeg, large libraries, how long it takes to read a large library again after the update, playing these videos in a real player, Windows, and a drive that is pulled out. Two things on this page come from reading the code and were never tried: DVD folders looking like empty folders, and what happens to watched marks when you change the kind of a library. The screens of the web app and the Android app for these libraries had not been seen when this was written.
 <!-- web: check -->
 <!-- phone check: to be filled in by the coordinator -->
