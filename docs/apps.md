@@ -24,6 +24,7 @@ What it can do:
 - **Full screen** shows the whole picture. "Zoom to fill", under **More** in the player, cuts off the edges.
 - **When it ends.** The player says at what time the film will be over. Tap the length to see the time left instead.
 - **Watched.** Mark a film, an episode, a season or a whole series on its page.
+- **Home videos and music videos**, from version 0.6.0. You open these libraries folder by folder. **All videos** lists every video of the library. Long press a folder to mark all videos in it as watched. Search and Favourites have their own groups for videos and music videos. A folder cannot be made a favourite, and the next video does not start by itself. A mixed library is one list of films and series.
 - **Identify**, for administrators, when a film or series got the wrong details.
 - **Kept on the phone.** Home, your libraries and their pictures are kept, so that they open at once. While the server cannot be reached you can still look through them; a line at the top says so, with **Try again**, and nothing plays until the server is back. What is not used for 30 days is deleted, and signing out deletes all of it. The space for pictures and a **Clear** button are in Settings, under **Kept on this phone**.
 
@@ -42,7 +43,7 @@ At the top are Continue watching, Next up, your favourites, the newest of each l
 - **Your favourites**, in the Android app
 - **With** an actor or **Directed by** a director of whom you have much left to see
 
-A row shows only when it has at least six films or series with a poster, so a small library has few of these rows. They stay the same all day and change with what you watch. Press the name of a row to see all of it; "Under 90 minutes" and "Watch again" have no such list.
+A row shows only when it has at least six films or series with a poster, so a small library has few of these rows. Home videos and music videos are not in them, except that favourite ones with a picture can be in **Your favourites**. They stay the same all day and change with what you watch. Press the name of a row to see all of it; "Under 90 minutes" and "Watch again" have no such list.
 
 Apps made for Jellyfin do not show these rows.
 
