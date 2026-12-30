@@ -4,7 +4,7 @@
 
 Crabaret reads names the way Jellyfin and Kodi do. A library made for them should need no changes.
 
-Give films and series a folder each, and add both in Settings, under Libraries. A folder holds either **films** or **series**.
+Give films and series a folder each, and add both in Settings, under Libraries. This page is about films and series. From version 0.6.0 a library can also hold home videos, music videos, or films and series mixed: see [Kinds of library](kinds.md).
 
 A library may have several folders, for example films on the phone and more on a memory card. Under Libraries, press **Add a folder** on the library. What is in its folders shows as one library. A series that is in two folders of one library, under the same folder name, becomes one series. The same film in two folders shows twice.
 
@@ -87,7 +87,8 @@ Put `.srt` or `.vtt` files beside the film, with the same name and then the lang
 
 - Files and folders whose name begins with a dot
 - A folder that holds a file called `.ignore`
-- Trailers and samples, and folders such as `Extras`, `Trailers`, `Featurettes`, `Interviews` and `Samples`
+- Trailers and samples: files whose names end in `-trailer`, `-sample`, `-featurette`, `-behindthescenes`, `-deleted`, `-interview`, `-scene` or `-short`
+- Folders for extras, below the top of a library: `Extras`, `Extra`, `Trailers`, `Featurettes`, `Behind The Scenes`, `Deleted Scenes`, `Interviews`, `Scenes`, `Shorts`, `Samples`, `Other`, `Clips`, `Theme-music` and `Backdrops`. From 0.6.0, a folder with one of these names **directly** in a library's folder is shown, and `Extra` and `Clips` further down are left out
 - From 0.5.0, the folders Jellyfin leaves out too: recycle bins (`$RECYCLE.BIN`, `#recycle`, `@Recycle`), folders a NAS makes for itself (`@eaDir`, `.snapshot`, `lost+found`, `System Volume Information`), and folders called `metadata`, `subs`, `sample`, `extrafanart` or `extrathumbs`
 - Files called `sample.mkv` or ending in `.sample.mkv`. A film such as `Sample People (2000).mkv` is listed
 - Links to folders. Links to single files are followed
