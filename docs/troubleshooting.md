@@ -15,10 +15,22 @@ Another program has the server's port. New servers use 16192. Servers set up bef
 
 ## The library is empty
 
-- The folder must be of the right kind, films or series.
+- The library must be of the right kind for what is in its folders. See [Kinds of library](kinds.md).
 - The server must be allowed to read it. On a phone, look at Phone options, Permissions. In a container, see the notes on user 1000 and on SELinux in [Docker](install-docker.md).
 - Series need a folder for each series inside the folder you chose.
 - Look for new files in Settings, under Libraries.
+
+## My home videos have no pictures
+
+This version makes no picture from a video. Put a picture beside each file, with the same name, for example `clip 001.jpg` for `clip 001.mp4`, and scan again. Music videos are the same. See [Kinds of library](kinds.md#no-picture-is-made-from-the-video).
+
+## My series shows up as films in a mixed library
+
+In a **Mixed movies and shows** library, a folder is a series only if it lies directly in the library's folder and holds a season folder such as `Season 1`, or a file called `tvshow.nfo`. Folders called only `1`, `2` or `Specials` are not enough. Rename the season folder, or add `tvshow.nfo`, and scan again. See [Mixed movies and shows](kinds.md#mixed-movies-and-shows).
+
+## A video is missing
+
+Folders such as `Extras` or `Clips` below the top of a library are left out, and so are files whose names end in words such as `-short` or `-scene`. Photos are not shown. See [What is left out](folders.md#what-is-left-out).
 
 ## A film does not play
 
