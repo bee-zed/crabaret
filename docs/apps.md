@@ -43,7 +43,7 @@ At the top are Continue watching, Next up, your favourites, the newest of each l
 - **Your favourites**, in the Android app
 - **With** an actor or **Directed by** a director of whom you have much left to see
 
-A row shows only when it has at least six films or series with a poster, so a small library has few of these rows. Home videos and music videos are not in them, except that favourite ones with a picture can be in **Your favourites**. They stay the same all day and change with what you watch. Press the name of a row to see all of it; "Under 90 minutes" and "Watch again" have no such list.
+A row shows only when it has at least six films or series with a poster, so a small library has few of these rows. Home videos and music videos are not in the rows that are made from what is known about films and series. They stay the same all day and change with what you watch. Press the name of a row to see all of it; "Under 90 minutes" and "Watch again" have no such list.
 
 Apps made for Jellyfin do not show these rows.
 
