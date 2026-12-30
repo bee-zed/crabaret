@@ -58,7 +58,7 @@ Where Crabaret does something else:
 - Files with names ending in words such as `-scene` or `-short` are left out.
 - A file called `.ignore` hides its whole folder.
 - A folder is sorted as new as the newest video in it. Jellyfin uses the folder's own date.
-- On the home screen, home videos have wide cards and mixed libraries posters.
+- On the home screen, Crabaret shows home videos on wide cards and mixed libraries as posters. Jellyfin's older home screen uses square cards for home videos and wide cards for mixed libraries.
 - In Crabaret for Android, a mixed library is one list of films and series, not folder by folder. There are no Suggestions, Playlists or Collections tabs.
 
 ## The measurements
