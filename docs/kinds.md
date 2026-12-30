@@ -103,7 +103,7 @@ Music videos/
 A folder of extras inside does not count as "a folder of its own".
 
 - **Name:** the file name without its ending. A title in the `.nfo` file of the same name replaces it. A title stored inside the video file is not used.
-<!-- year from name: to be filled in by the coordinator -->
+- **Year:** read from the file name, as in `Song (1999).mp4`, `Song.1999.mp4` or `Prince - 1999.mp4`. When the file name has none and the video is the only one in its folder, the folder's name is read. A year in the `.nfo` file wins over the name, and the name wins over a date stored inside the file. The name that is shown keeps the year. A number from 1900 to 2099 after the name is taken as the year even when it is not one: `Song 1920x1080.mp4` gets 1920, as in Jellyfin. A name that is only a year or begins with one gives none, and neither does a full date such as `Song 2019-07-14.mp4`.
 - **Artist and album:** first from the `.nfo` file of the same name, then from tags inside the file. Tags are read from MP4, MOV and MKV files only. The folder name and the file name give no artist and no album.
 - **Date:** as for home videos.
 - **Pictures:** files beside the videos.
@@ -202,7 +202,7 @@ New home videos and music videos appear in the newest of their library and in Co
 
 - The server's automatic tests, and a check script that reads three test folders made from our own clips: one with home videos, one with music videos and one mixed.
 - Lookups and **Identify** in a mixed library, with a stand-in for The Movie Database.
-- An update from 0.5.4, with the server as it was when only home videos had been built: sign-in, two users, films, series, watched marks and libraries stayed, and a home videos library could be added.
+- An update from 0.5.4: sign-in, two users, films, series, watched marks and libraries stayed, and a home videos library could be added.
 - The web app and the Android app: automatic tests of parts of them only.
 <!-- web: check -->
 
