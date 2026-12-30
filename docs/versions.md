@@ -12,6 +12,8 @@ The server and the apps are updated separately, so they can have different versi
 | The server is older than the app | Films play, but some newer things are missing | Update the server when it suits you |
 | They do not fit | The app could behave wrongly with this server | Update the older one. Until then, use the web version |
 
+Crabaret for Android from 0.6.0 says to a server from before 0.6.0, once, that the server is older than the app and that some things are missing: these are the new [kinds of library](kinds.md).
+
 **The web version** always fits, because it comes from the server itself. The app can open it for you. It has no swiping for brightness and volume, no sound with the screen off, and no picture subtitles from Blu-ray and DVD.
 
 ## Update
@@ -22,7 +24,7 @@ Install the newer version over the old one. Settings, users and progress stay. A
 - **Server on a computer:** [Install on Windows or Linux](install-computer.md)
 - **Server in a container:** [Install with Docker or Podman](install-docker.md)
 
-Do not go back to an older server. Version 0.1.0, for example, does not know folder limits and would ignore them.
+Do not go back to an older server. Version 0.1.0, for example, does not know folder limits and would ignore them. A server from before 0.6.0 would read a home videos, music videos or mixed library as films.
 
 ## How it is decided
 
@@ -32,6 +34,7 @@ Besides its version, the server has a whole number, `Api`, that goes up only whe
 | --- | --- | --- |
 | 0.2.0 | 1, taken for granted since this version does not say | 1 |
 | 0.3.0 to 0.5.4 | 2 | 1 |
+| 0.6.0 | 3 | 1 |
 
 Anybody can read them at `http://server-address:16192/Crabaret/Version`.
 
