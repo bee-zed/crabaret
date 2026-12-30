@@ -1,6 +1,6 @@
 # Start here
 
-Crabaret has a **server**, which holds your films and series, and **apps**, which play them. The server runs on one device that stays on. You watch from any other device on the same home network.
+Crabaret has a **server**, which holds your films, series and other videos, and **apps**, which play them. The server runs on one device that stays on. You watch from any other device on the same home network.
 
 ## Which way to install?
 
@@ -17,7 +17,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 
 - For the phone: Android 8 or newer. It was tested on two Galaxy phones, an A20e and an S20 FE. Other phones may work, but nobody has checked.
 - For a computer: 64-bit Windows 10 or 11 on Intel or AMD, or 64-bit Linux on Intel, AMD or ARM. The container image has been tried on Intel, AMD and ARM, but not on a Raspberry Pi.
-- Films and series as files in folders. Crabaret does not come with any, and does not help you find them.
+- Films, series or other videos as files in folders. Crabaret does not come with any, and does not help you find them.
 - A home network. There is no HTTPS yet, so keep the server at home. See [Your network](network.md).
 
 ## The first ten minutes
@@ -39,6 +39,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 - [Run Crabaret inside HomeDroid](install-homedroid.md): For a phone that should run other services too. HomeDroid runs Crabaret as a custom container, beside them.
 - [Linux by hand](install-linux.md): Run the server program by hand, or as a service that starts with the computer.
 - [Folders and file names](folders.md): How to name films, series, pictures and subtitles so that they are recognised.
+- [Kinds of library](kinds.md): Movies, shows, home videos, music videos and mixed libraries, and how their files should lie.
 - [Users and passwords](users.md): Add people, choose what they see, and change passwords.
 - [Settings](settings.md): One list with your own settings first and the server's after them.
 - [Formats and conversion](formats.md): When a film plays as it is, when it is converted, and what cannot be converted.

@@ -1,0 +1,209 @@
+# Kinds of library
+
+[All pages](index.md)
+
+A library is a set of folders that hold one kind of thing. The kind decides how the server reads the files. From version 0.6.0 there are five:
+
+| Kind | For | Looked up online |
+| --- | --- | --- |
+| **Movies** | Films | Yes, with your key |
+| **Shows** | Series with seasons and episodes | Yes, with your key |
+| **Home videos** | Your own recordings | No |
+| **Music videos** | Music videos | No |
+| **Mixed movies and shows** | Films and series in the same folder | Yes, with your key |
+
+You choose the kind when you add the library, in Settings, under Libraries, **Add a folder**. The key for posters and descriptions is explained under [Settings](settings.md#libraries).
+
+## Movies
+
+Every video is a film. Extras are left out. A folder for each film is best. Names, pictures, descriptions and subtitles are explained in [Folders and file names](folders.md#films).
+
+```
+Films/
+  Big Buck Bunny (2008)/
+    Big Buck Bunny (2008).mp4
+    poster.jpg
+  Sintel (2010).mkv
+```
+
+Each of the two becomes one film.
+
+## Shows
+
+Each folder is a series. Its seasons and episodes are read from the folder and file names. See [Series](folders.md#series).
+
+```
+Series/
+  Example Show (2019)/
+    Season 01/
+      Example Show S01E01.mkv
+      Example Show S01E02.mkv
+```
+
+This becomes one series with one season and two episodes.
+
+## Home videos
+
+For what you filmed yourself. The library looks like your folders: you open them one by one.
+
+```
+Home videos/
+  2019/
+    Summer/
+      clip 001.mp4
+      clip 001.en.srt
+      clip 002.mkv
+    Birthday_part1.mp4
+    Birthday_part2.mp4
+  Named/
+    a.mp4
+    a.nfo
+    a-poster.jpg
+```
+
+| In the folder | What it becomes |
+| --- | --- |
+| A folder | A folder, also when it holds one video or none |
+| A video file | A video |
+| `clip 001.en.srt` | English subtitles of `clip 001` |
+| Photos and other files | Not shown |
+
+- **Name:** the file name without its ending, as it is. Nothing is cut off, and no year is taken from it. A title in the `.nfo` file of the same name (`a.nfo` for `a.mp4`) replaces it.
+- **Date:** from the `.nfo` file. Without one, from a date stored inside an MP4, MOV or MKV file: first a date tag, then the day the file was made. Other kinds of file give no date.
+- **Description:** from the `.nfo` file.
+- **Pictures:** files beside the videos. See [No picture](#no-picture-is-made-from-the-video).
+
+Nothing is looked up on the internet.
+
+## Music videos
+
+```
+Music videos/
+  Artist A/
+    First Album/
+      Song Two.mkv
+      Song Two.nfo
+    Song One.mp4
+  Artist B/
+    Artist B - One.mp4
+    Artist B - Two.mp4
+  Single/
+    Single.mp4
+    poster.jpg
+  Loose Song.mp4
+```
+
+| In the folder | What it becomes |
+| --- | --- |
+| A video file | A music video |
+| A folder with exactly one video and no folder of its own, such as `Single` and `First Album` | Not shown. The video takes its place and keeps its file name. The folder's picture goes with it |
+| Any other folder, such as `Artist A` and `Artist B` | A folder |
+
+A folder of extras inside does not count as "a folder of its own".
+
+- **Name:** the file name without its ending. A title in the `.nfo` file of the same name replaces it. A title stored inside the video file is not used.
+<!-- year from name: to be filled in by the coordinator -->
+- **Artist and album:** first from the `.nfo` file of the same name, then from tags inside the file. Tags are read from MP4, MOV and MKV files only. The folder name and the file name give no artist and no album.
+- **Date:** as for home videos.
+- **Pictures:** files beside the videos.
+
+In the `.nfo` file, write one `<artist>` line for each artist, and `<album>` for the album. In a tag, several artists can be separated, for example by `;`. A few names with a `/` in them, such as AC/DC, are kept whole.
+
+There are no pages for artists, and music videos are not grouped by artist or album. Search finds a music video by its name, not by its artist. Nothing is looked up on the internet.
+
+## Mixed movies and shows
+
+For folders where films and series lie together.
+
+```
+Mixed/
+  Film (2001)/
+    Film (2001).mp4
+  Loose Film (2002).mkv
+  Show With Seasons/
+    Season 01/
+      Show With Seasons S01E01.mkv
+    Season 02/
+      Show With Seasons S02E01.mkv
+  Show With Nfo/
+    tvshow.nfo
+    S01E01.mkv
+```
+
+The server decides for each folder that lies **directly** in the library's folder:
+
+| The folder | What it becomes |
+| --- | --- |
+| Holds a file called `tvshow.nfo` | A series |
+| Holds a season folder, such as `Season 1`, `S02` or `2. Staffel` | A series |
+| Anything else | Read as in a Movies library: its videos are films |
+
+Here the two folders with `Show` in their names become series. `Film (2001)` and `Loose Film` become films. Names, pictures, descriptions and lookups are as for films and series.
+
+**Check your series.** Folders called only `1`, `2` or `Specials` are not enough here. File names such as `S01E01` are not enough either. A show like that appears as separate films. Rename a season folder to `Season 1`, or put a file called `tvshow.nfo` in the show's folder. An empty file of that name is enough. Then scan again.
+
+**Do not put a folder of series one level down.** If you add a folder that holds `Films` and `Series`, the series inside `Series` are not found, and their episodes become films. Add the two folders to the library one by one instead, with **Add a folder** on the library.
+
+## Things to know
+
+### No picture is made from the video
+
+In this version the server takes no picture out of a video, neither a frame nor a picture stored in the file. A home video or music video without a picture file shows a placeholder with its name. To give it a picture, put one beside it:
+
+| Picture for | File names, for a video `clip 001.mp4` |
+| --- | --- |
+| A video | `clip 001`, `clip 001-poster`, `clip 001-folder`, `clip 001-cover`, `clip 001-default` or `clip 001-movie` |
+| A video that is the only one in its folder | Also `poster`, `folder`, `cover`, `default` or `movie`. Not for videos directly in the library's folder |
+| A folder | Inside it: the folder's own name, `poster`, `folder`, `cover` or `default` |
+
+The ending is `.jpg`, `.jpeg`, `.png` or `.webp`. Videos are shown on wide cards, so a wide picture fits best. An upright one may be cut.
+
+### Short videos start again from the beginning
+
+A video shorter than five minutes keeps no place to continue from. If you stop between 5 % and 90 % of it, it is marked as watched. Films are treated the same way, and so does Jellyfin.
+
+### Folders for extras are left out
+
+Below the top of a library, folders with these names are not shown, in every kind of library: `Extras`, `Extra`, `Trailers`, `Featurettes`, `Behind The Scenes`, `Deleted Scenes`, `Interviews`, `Scenes`, `Shorts`, `Samples`, `Other`, `Clips`, `Theme-music` and `Backdrops`. Capitals do not matter. A folder with one of these names **directly** in the library's folder is shown.
+
+Some files are left out by their names too: names ending in `-trailer`, `-sample`, `-featurette`, `-behindthescenes`, `-deleted`, `-interview`, `-scene` or `-short`. So a home video called `Beach-short.mp4` does not appear. Rename it. The [full list of what is left out](folders.md#what-is-left-out) has more.
+
+### Files in several parts are not joined
+
+`Birthday_part1.mp4` and `Birthday_part2.mp4` are two videos. Two versions of one song or film are listed separately too.
+
+### Photos are not shown
+
+A folder that holds only photos looks empty. A folder with no video in it is still shown, and counts as watched.
+
+### Deep folders
+
+Folders are listed six levels deep. A folder at the sixth level shows its videos, but not its folders.
+
+### Discs
+
+A Blu-ray folder is one video. For a camcorder's card, every recording is listed. DVD folders (`VIDEO_TS`) cannot be played. In a home videos library they look like empty folders.
+
+### Changing the kind of a library
+
+The kind cannot be changed. Remove the library and add its folders again with the new kind. Your files are not touched.
+
+- Watched marks, favourites and the place where you stopped stay only if a file is still listed as the same sort of thing. A film stays a film when a Movies library becomes a mixed one. A film that becomes a home video or a music video starts without them.
+- People who see only some folders must get the new library chosen for them again. See [Choose what somebody sees](users.md#choose-what-somebody-sees).
+
+## Where they appear
+
+New home videos and music videos appear in the newest of their library and in Continue watching. They are found by search and can be favourites. They are left out of the rows that the server makes from what it knows about films and series; see [The home screen](apps.md#the-home-screen).
+<!-- web: check -->
+
+## What was tested
+
+- The server's automatic tests, and a check script that reads three test folders made from our own clips: one with home videos, one with music videos and one mixed.
+- Lookups and **Identify** in a mixed library, with a stand-in for The Movie Database.
+- An update from 0.5.4, with the server as it was when only home videos had been built: sign-in, two users, films, series, watched marks and libraries stayed, and a home videos library could be added.
+- The web app and the Android app: automatic tests of parts of them only.
+<!-- web: check -->
+
+**Not tested:** nothing was compared with a running Jellyfin (its behaviour was read from its source code), files made by other programs than FFmpeg, large libraries, how long it takes to read a large library again after the update, playing these videos in a real player, Windows, and a drive that is pulled out. The screens of the web app and the Android app for these libraries had not been seen when this was written.
+<!-- web: check -->
+<!-- phone check: to be filled in by the coordinator -->
