@@ -45,6 +45,7 @@ This becomes one series with one season and two episodes.
 ## Home videos
 
 For what you filmed yourself. The library looks like your folders: you open them one by one.
+<!-- web: check -->
 
 ```
 Home videos/
@@ -174,11 +175,11 @@ Some files are left out by their names too: names ending in `-trailer`, `-sample
 
 ### Photos are not shown
 
-A folder that holds only photos looks empty. A folder with no video in it is still shown, and counts as watched.
+In a home videos or music videos library, a folder that holds only photos looks empty. A folder with no video in it is still shown, and counts as watched.
 
 ### Deep folders
 
-Folders are listed six levels deep. A folder at the sixth level shows its videos, but not its folders.
+In home videos and music videos libraries, folders are listed six levels deep. A folder at the sixth level shows its videos, but not its folders.
 
 ### Discs
 
