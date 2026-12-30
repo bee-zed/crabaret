@@ -22,9 +22,9 @@ See [Users and passwords](users.md).
 
 ### Libraries
 
-The folders with your films and series, a button to look for new files, and the key for posters and descriptions.
+The folders with your films, series and other videos, a button to look for new files, and the key for posters and descriptions. Each library has a [kind](kinds.md), which you choose when you add it.
 
-**Posters and descriptions** come from The Movie Database, and only if you add your own free key. Make an account at [themoviedb.org](https://www.themoviedb.org), open its Settings, then API, and copy the key. Once saved it is hidden, and you can only replace or remove it. [Privacy](privacy.md) says what is sent there.
+**Posters and descriptions** come from The Movie Database, and only if you add your own free key. Nothing is looked up for home videos and music videos. Make an account at [themoviedb.org](https://www.themoviedb.org), open its Settings, then API, and copy the key. Once saved it is hidden, and you can only replace or remove it. [Privacy](privacy.md) says what is sent there.
 
 **When a film or series got the wrong details**, open its page as an administrator, choose **More**, then **Identify**. In Crabaret for Android, **Identify** is a button on that page. Search by name, year, or its number at The Movie Database or IMDb, and pick the right one. Your choice stays, also after the next look for new files. For a series, seasons and episodes follow by themselves. What comes from an `.nfo` file or a picture in the folder is never replaced, and the page tells you what that is.
 
