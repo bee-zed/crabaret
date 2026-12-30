@@ -78,6 +78,7 @@ The films are open films by the Blender Foundation. [Credits](docs/credits.md)
 ## What it can do
 
 - Films and series with posters, search, favourites, resume and next episode
+- From 0.6.0, libraries of home videos and music videos, and of films and series mixed. [Kinds of library](docs/kinds.md)
 - MP4, MKV and other files as they are, and films in pieces (DASH and HLS)
 - Subtitles in files of their own and inside MKV and MP4
 - Converting while you watch, up to 720p for one viewer, with the video chip of the phone that runs the server
