@@ -1,7 +1,8 @@
 # The small FFmpeg
 
-The server can convert a film's sound to AAC while it copies the picture. It uses an FFmpeg that is already on the
-computer, or one that an administrator adds. This folder builds the one that is added: an FFmpeg with only what that
+The server can convert a film's sound to AAC while it copies the picture. The Docker image and the Windows and Linux
+packages bring an FFmpeg for that; a server without one can download it, or use one that is already on the computer.
+This folder builds the one that is brought and downloaded: an FFmpeg with only what that
 needs, as one static program for Linux x86_64, Linux aarch64 and Windows x86_64, under the LGPL 2.1 or later.
 
 | File | What it does |
@@ -60,6 +61,9 @@ Trying a Linux program, with `python3`, a full `ffmpeg` with `ffprobe`, and `mkv
 for the table `BUILDS` in the server's `install.rs`: the address, and size and SHA-256 of the `.gz` and of the program.
 The address is right for a release with the tag `ffmpeg-<version>`. Take the values from the very files that were
 published: another run can give other ones.
+
+The packages take their FFmpeg by this same table (`packaging/ffmpeg.sh` in the server's repository). With a new
+release, set `SUMS_SHA` in that script to the SHA-256 of the release's `SHA256SUMS` as well.
 
 ## Licences
 
