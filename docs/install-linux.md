@@ -6,7 +6,7 @@ Most people want the [finished packages](install-computer.md) instead of this pa
 
 The server is one program without other parts to install. Together with the web app it makes a complete server.
 
-Files are sent as they are. The server does not convert the picture of a film. The [converter](converter.md) converts the **sound** only, so that browsers can play Dolby and DTS films. After version 0.6.2 the packages bring it (FFmpeg 8.1.4, LGPL, about 2 MB more to download), and nothing needs to be installed. From 0.5.4 to 0.6.2 an administrator adds it in Settings. See [Formats and conversion](formats.md).
+Files are sent as they are. The server does not convert the picture of a film. The [converter](converter.md) converts the **sound** only, so that browsers can play Dolby and DTS films. From version 0.6.3 the packages bring it (FFmpeg 8.1.4, LGPL, about 2 MB more to download), and nothing needs to be installed. From 0.5.4 to 0.6.2 an administrator adds it in Settings. See [Formats and conversion](formats.md).
 
 The program is in the `.tar.gz` file on the [releases page](https://github.com/bee-zed/crabaret/releases/latest).
 

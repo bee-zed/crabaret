@@ -4,7 +4,7 @@
 
 Many films have Dolby or DTS sound, which most browsers cannot play. A server on a computer or in a container can convert that sound while you watch, with FFmpeg, a free program for video and sound. In Crabaret this is the **Converter (FFmpeg)**.
 
-**After version 0.6.2, the Docker image and the packages for Windows and Linux bring it.** It is FFmpeg 8.1.4, under the LGPL, a small build that makes each download about 2 MB larger. Nothing needs to be installed. A newer FFmpeg comes with a new version of Crabaret. The Android apps do not use FFmpeg.
+**From version 0.6.3, the Docker image and the packages for Windows and Linux bring it.** It is FFmpeg 8.1.4, under the LGPL, a small build that makes each download about 2 MB larger. Nothing needs to be installed. A newer FFmpeg comes with a new version of Crabaret. The Android apps do not use FFmpeg.
 
 Versions 0.5.4 to 0.6.2 do not bring it: there an administrator [adds it](#add-it) once.
 

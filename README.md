@@ -82,7 +82,7 @@ The films are open films by the Blender Foundation. [Credits](docs/credits.md)
 - MP4, MKV and other files as they are, and films in pieces (DASH and HLS)
 - Subtitles in files of their own and inside MKV and MP4
 - Converting while you watch, up to 720p for one viewer, with the video chip of the phone that runs the server
-- On a computer or in a container, [converting Dolby and DTS sound](docs/converter.md) with FFmpeg (from 0.5.4). After 0.6.2 the Docker image and the Windows and Linux packages bring it
+- On a computer or in a container, [converting Dolby and DTS sound](docs/converter.md) with FFmpeg (from 0.5.4). From 0.6.3 the Docker image and the Windows and Linux packages bring it
 - Users, folders for each person, and sign-up with approval
 - A phone that pauses when it gets too hot or its battery is nearly empty
 

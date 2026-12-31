@@ -39,7 +39,7 @@ The phone makes a 720p version of films that some players or a slow Wi-Fi cannot
 
 ## On a computer or in a container
 
-There the [converter](converter.md), with FFmpeg, does it. After version 0.6.2 it comes with the server; before that an administrator adds it. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
+There the [converter](converter.md), with FFmpeg, does it. From version 0.6.3 it comes with the server; before that an administrator adds it. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
 
 When a film cannot be played, the message says why. Prepare films that the converter cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
 

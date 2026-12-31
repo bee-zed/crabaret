@@ -42,7 +42,7 @@ One thing. In Chrome, Edge, Opera and browsers based on them, the web app loads 
 
 **Once a day the server looks whether there is a newer version** (from version 0.3.0). It asks GitHub for one small file, the same for everybody. As with any web page, GitHub sees the internet address of your home and the time. The server sends nothing about itself, about you or about your films.
 
-After version 0.6.2 the [converter](converter.md) comes with the Docker image and the Windows and Linux packages, and nothing is downloaded for it. When an administrator presses **Install** for one (older versions, or if the included one is missing), the server downloads it from GitHub. GitHub sees the internet address of your home, the time and which file was asked for, and so which kind of system you have.
+From version 0.6.3 the [converter](converter.md) comes with the Docker image and the Windows and Linux packages, and nothing is downloaded for it. When an administrator presses **Install** for one (older versions, or if the included one is missing), the server downloads it from GitHub. GitHub sees the internet address of your home, the time and which file was asked for, and so which kind of system you have.
 
 When you press **Download and install** in the Crabaret Server app, the phone also gets the app file from GitHub. Nothing is installed without your press.
 
