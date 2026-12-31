@@ -8,7 +8,7 @@ A video file holds a picture, sound and often subtitles, each in some format. If
 
 1. **As it is.** Always tried first.
 2. **A version prepared in advance.** If you switched on Prepare films while charging, and this film has one.
-3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, with the [converter](converter.md).
+3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, with the [converter](converter.md). From version 0.7.0 a server on a phone keeps what it converted, so the same part is not converted twice: see [Cache of converted films](settings.md#cache-of-converted-films).
 
 If none of the three is possible, the player tells you which format is the problem.
 

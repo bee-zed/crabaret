@@ -34,10 +34,29 @@ The folders with your films, series and other videos, a button to look for new f
 | --- | --- |
 | Converter (FFmpeg) | On a computer or in a container: shows and tests [the converter](converter.md), and adds or removes a downloaded one |
 | Convert while watching | For films a player cannot play as they are. On a phone: one viewer at a time, 720p at most. With the converter: only the sound, three viewers |
+| Cache of converted films | From version 0.7.0. Keeps what was converted while somebody watched, so that it is not converted again: see below |
 | Prepare films while charging | Makes a 720p version in advance. Off to begin with |
 | Space, in GB | The most that prepared films may use. 10 GB to begin with. Two hours take about 2.4 GB |
 
 Preparing films, and the space for them, work only when the server runs on a phone. **Convert while watching** also works on a computer or in a container, with the converter.
+
+#### Cache of converted films
+
+From version 0.7.0. When a film is converted while somebody watches it, the converted pieces are kept. Watching the same part again in the same quality then needs no converting: the film starts sooner and the phone has less work. Only the parts that were watched are kept, so ten minutes watched take the space of ten minutes.
+
+**For now only a server on a phone fills the cache**, with the films that the phone's own chip converts. A server on a computer, in a container or inside HomeDroid converts only the sound, and that is not kept, because those pieces would be as large as the film itself. The section says which of the two your server is.
+
+| Setting | Meaning |
+| --- | --- |
+| Most space for the cache, in GB | 5 GB to begin with. 0 turns the cache off. One minute at 720p takes about 20 MB, so 5 GB hold about four hours |
+| Days to keep a film that nobody watches | 30 to begin with, counted from the last time any part of it was watched |
+| Space always left free on the storage, in GB | 2 GB to begin with. The cache stores nothing that would leave less free |
+
+The cache empties itself. A film that nobody watched for the set number of days goes. When the cache is full, the films watched longest ago go first, whole, to make room for new pieces. A film that somebody is watching is never removed for that; if there is still no room, the new pieces are simply not kept.
+
+Below the settings is the list of cached films, each with its quality, its size and when it was last watched. **Keep** protects a film: it is never removed to make room and stays however long nobody watches it. **Remove** deletes its pieces. **Empty the cache** deletes all of them, also those of kept films. Your films themselves are never touched; what was removed is converted again when it is next watched.
+
+When you replace a film's file with another one, its cached pieces are dropped, because they no longer fit.
 
 ## Where they are kept
 
