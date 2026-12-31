@@ -8,7 +8,7 @@ A video file holds a picture, sound and often subtitles, each in some format. If
 
 1. **As it is.** Always tried first.
 2. **A version prepared in advance.** If you switched on Prepare films while charging, and this film has one.
-3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, if you add the [converter](converter.md).
+3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, with the [converter](converter.md).
 
 If none of the three is possible, the player tells you which format is the problem.
 
@@ -39,9 +39,9 @@ The phone makes a 720p version of films that some players or a slow Wi-Fi cannot
 
 ## On a computer or in a container
 
-Nothing is converted there unless you add the [converter](converter.md), an add-on with FFmpeg. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
+There the [converter](converter.md), with FFmpeg, does it. After version 0.6.2 it comes with the server; before that an administrator adds it. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
 
-When a film cannot be played, the message says why. Prepare films that the add-on cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
+When a film cannot be played, the message says why. Prepare films that the converter cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
 
 ## Subtitles
 

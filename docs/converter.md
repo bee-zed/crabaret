@@ -2,9 +2,11 @@
 
 [All pages](index.md)
 
-Many films have Dolby or DTS sound, which most browsers cannot play. A server on a computer or in a container can convert that sound while you watch, if you add FFmpeg, a free program for video and sound. In Crabaret this is an add-on called **Converter (FFmpeg)**. It comes with version 0.5.4.
+Many films have Dolby or DTS sound, which most browsers cannot play. A server on a computer or in a container can convert that sound while you watch, with FFmpeg, a free program for video and sound. In Crabaret this is the **Converter (FFmpeg)**.
 
-Without it nothing changes: the server stays small, and sends films as they are.
+**After version 0.6.2, the Docker image and the packages for Windows and Linux bring it.** It is FFmpeg 8.1.4, under the LGPL, a small build that makes each download about 2 MB larger. Nothing needs to be installed. A newer FFmpeg comes with a new version of Crabaret. The Android apps do not use FFmpeg.
+
+Versions 0.5.4 to 0.6.2 do not bring it: there an administrator [adds it](#add-it) once.
 
 ## What it does
 
@@ -15,20 +17,20 @@ Without it nothing changes: the server stays small, and sends films as they are.
 - You can jump to any place in the film.
 - Three people can watch converted films at once. People whose films play as they are do not count.
 
-With the add-on, the server does not quietly swap in another language for a sound that it can convert. If the film's usual sound cannot play, it converts that sound. It takes another one only if it is in the same language and plays as it is.
+With the converter, the server does not quietly swap in another language for a sound that it can convert. If the film's usual sound cannot play, it converts that sound. It takes another one only if it is in the same language and plays as it is.
 
 ## Where it works
 
-| Server runs on | Add-on |
+| Server runs on | Converter |
 | --- | --- |
-| Linux, Intel or AMD | Yes |
-| Linux, ARM, also in a container | Yes |
-| Windows 10 or 11, Intel or AMD | Yes |
+| Linux, Intel or AMD | Included |
+| Linux, ARM 64-bit, also in a container | Included |
+| Windows 10 or 11, Intel or AMD | Included |
 | The Crabaret Server app for Android | Not needed. The phone converts with its own video chip, see [Formats and conversion](formats.md#converting-on-a-phone) |
 
 ## Add it
 
-You need to be an administrator, and the server needs the internet for this once.
+This is only for a server that did not come with the converter: version 0.6.2 or older, or a program built without one. Settings then offers **Install**. You need to be an administrator, and the server needs the internet for this once.
 
 1. Open **Settings, Converting films** in the web app.
 2. Under **Converter (FFmpeg)**, press **Install**.
@@ -44,6 +46,8 @@ The switch **Convert while watching**, below the section, turns converting off a
 
 | It says | Meaning | Buttons |
 | --- | --- | --- |
+| Included with Crabaret. Working, version …. | The FFmpeg that came with the server is in use | **Test again** |
+| Included with Crabaret. Working, version …. The downloaded one is kept but not used. | As above, and an earlier version had downloaded one | **Test again**, **Remove** |
 | Not installed. Download about …, uses …. | There is no FFmpeg yet | **Install** |
 | Downloading: …% | The file is on its way | |
 | Checking that it works. | The test is running. It also runs when the server starts | |
@@ -59,19 +63,22 @@ A button that cannot be used now may still be shown, but greyed out. A line that
 
 ## Remove it
 
-Press **Remove** and confirm. The downloaded FFmpeg is deleted. Anyone who is watching a film converted with it is stopped. You can install it again later. If there is another FFmpeg on the computer, the server uses that one.
+The converter that came with the server is not removed. To stop converting, turn off **Convert while watching**. An FFmpeg that an earlier version downloaded stays in the data folder, unused, until you press **Remove**.
+
+For a downloaded one in use: press **Remove** and confirm. The downloaded FFmpeg is deleted. Anyone who is watching a film converted with it is stopped. You can install it again later. If there is another FFmpeg on the computer, the server uses that one.
 
 An FFmpeg that was on the computer already is not removed.
 
 ## Use your own FFmpeg
 
-If the computer already has an FFmpeg that can do the job, the server uses it and downloads nothing. It looks in this order:
+You can have the server use another FFmpeg than its own. It looks in this order, and takes the first that passes its test:
 
 1. the program named by `ffmpegPath` in `config.json`
-2. the downloaded one
-3. `ffmpeg` on the computer's `PATH`, the list of folders where the system looks for programs
+2. the one that came with the server, the file `crabaret-ffmpeg` beside the server's program. It is used only if it is unchanged
+3. the downloaded one
+4. `ffmpeg` on the computer's `PATH`, the list of folders where the system looks for programs
 
-An FFmpeg is used only if it passes the server's test. It needs at least an AC3 decoder and an AAC encoder. Some Linux systems ship one that cannot read Dolby Digital Plus (EAC3). AC3 and DTS films still play with it, and an EAC3 film says why it cannot. Press **Install** to get one that reads it.
+An FFmpeg is used only if it passes the server's test. It needs at least an AC3 decoder and an AAC encoder. Some Linux systems ship one that cannot read Dolby Digital Plus (EAC3). AC3 and DTS films still play with it, and an EAC3 film says why it cannot. The included one reads it.
 
 To name a program:
 
@@ -102,8 +109,6 @@ This can only be set in the file, not in the web app. That is on purpose: otherw
 | Linux | `~/.local/share/crabaret` |
 | Linux, as a service | `/var/lib/crabaret-server` |
 
-The container image has no FFmpeg of its own, so use **Install** there.
-
 The server looks for FFmpeg when it starts. If you install FFmpeg on the computer while the server runs, restart the server.
 
 ## What it cannot do
@@ -128,12 +133,13 @@ These words follow **It did not work:** or **The server says:**.
 | "the download led to an address that is not allowed", "the download is larger than it should be", "the download is not what it should be", "the downloaded file does not unpack into what it should" | What arrived was not the expected file. Something on the way, such as a proxy, may have changed it. Try again later |
 | "the server has too little free space for it", "it cannot be written here: …", "it cannot be put in its place: …" | Free some space, and check that the server may write in its data folder |
 | "the downloaded FFmpeg does not work here: …" | The rest of the line says what failed. Please report it |
+| "the included FFmpeg: it is not the FFmpeg that this version of the server was made for, so it is not used" | The file `crabaret-ffmpeg` beside the server was changed or comes from another version. Install the server again. Until then you can press **Install** |
 | "the added FFmpeg: it has been changed since it was installed, so it is not used; install it again" | Press **Install** |
 | "the added FFmpeg: it is from another version of this server; install it again" | A newer server expects a newer FFmpeg. Press **Install** |
 | A path, then "it has no decoder for AC3 sound", "it has no AAC encoder", "it is not FFmpeg", "it cannot be started: …" or similar | That FFmpeg cannot be used. Press **Install**, or name another one |
 | A path, then "it is not written as a full path" | Write the whole path in `ffmpegPath` |
 
-Two other messages can appear when you press a button: "The converter is busy. Try again in a moment." means that a download or test is still running. "It is not ours to remove: this FFmpeg was on the computer already." means what it says.
+Two other messages can appear when you press a button: "The converter is busy. Try again in a moment." means that a download or test is still running. "It is not ours to remove: this FFmpeg was on the computer already." and "It is not removed: this FFmpeg came with the server." mean what they say.
 
 ### When a film does not play
 
@@ -141,11 +147,11 @@ When only the sound is in the way, the web app says "This browser cannot play th
 
 | Reason | What it means |
 | --- | --- |
-| "the converter is not installed; an administrator can add it in Settings" | [Add it](#add-it) |
+| "the converter is not installed; an administrator can add it in Settings" | The included one is missing. Install the server again, or [add one](#add-it) |
 | "converting while watching is turned off in Settings" | Turn on **Convert while watching** |
 | "it is still starting up: try again in a moment" | The server is still testing FFmpeg |
 | "the FFmpeg on this computer cannot be used; the server's log says why" | See the section in Settings, or the [server's messages](troubleshooting.md#see-what-the-server-says) |
-| "the FFmpeg on this computer cannot read its … sound" | Press **Install** in Settings. If `config.json` names an FFmpeg, take that line out first |
+| "the FFmpeg on this computer cannot read its … sound" | Another FFmpeg than the included one is in use. If `config.json` names one, take that line out |
 | "it can only convert the sound here, not the picture, its size or this kind of file" | Converting the sound would not be enough for this player |
 | "only MKV and MP4 files can be converted" | MOV files work too. Other kinds do not |
 | "it has no picture" | There is no picture to copy |
@@ -160,13 +166,15 @@ If a film starts and then stops, look at the [server's messages](troubleshooting
 
 ## Licence and source
 
-The downloaded program is FFmpeg 8.1.4, under the GNU Lesser General Public License, version 2.1 or later. Crabaret builds it with only what this job needs. Its source code, the build script and the licence texts are in the same [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1) as the programs, and the settings section links there. [How it is built](../scripts/ffmpeg/README.md).
+The program that is included, and the one that can be downloaded, is FFmpeg 8.1.4, under the GNU Lesser General Public License, version 2.1 or later. Crabaret builds it with only what this job needs. Its source code, the build script and the licence texts are in the same [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1) as the programs, and the settings section links there. [How it is built](../scripts/ffmpeg/README.md).
 
 ## What was tested
+
+The tests below were made with a downloaded FFmpeg, which is the same program as the included one.
 
 - Playing converted films in Chromium 159 and Firefox 162 on one Linux laptop, with test films that we made.
 - A real installation from GitHub on that laptop.
 - The programs for Linux on Intel or AMD, Linux on ARM and Windows were built and tried on GitHub's computers.
 - Inside HomeDroid on one phone, a Galaxy A20e, in a test container: installing from GitHub (46 seconds), and playing in Chromium and Firefox on a laptop with jumps forwards and back. A 1080p film of ours at 12 Mbit/s played too; there the phone's Wi-Fi was the limit, not the converting. With the published image of 0.5.4 the same was tried with three small films, and also: the converter is still there after the container is restarted, **Test again** works, and **Remove** takes it away.
 
-**Not tested:** the add-on on a Windows computer used by a person, the add-on in Docker on a computer or on a Raspberry Pi, three viewers at once on a phone, Safari, Google Chrome, Crabaret for Android, Dolby TrueHD in a browser, large real films, and how much memory three viewers take.
+**Not tested:** the converter on a Windows computer used by a person, the converter in Docker on a computer or on a Raspberry Pi, three viewers at once on a phone, Safari, Google Chrome, Crabaret for Android, Dolby TrueHD in a browser, large real films, and how much memory three viewers take.
