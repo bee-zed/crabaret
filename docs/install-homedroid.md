@@ -33,7 +33,7 @@ We tried this on a Galaxy A20e with Android 11, with HomeDroid 2.1.0 and Crabare
 4. Open **Import from docker run or docker-compose.yml** and paste this one line:
 
 ```
-docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.6.2 --allow-set-up
+docker run -d --name crabaret -p 16192:16192 -e MODULE_ROOTS=/storage -v data:/data ghcr.io/bee-zed/crabaret:0.6.3 --allow-set-up
 ```
 
 5. The line fills in the form **Add custom container**. In the field **Library folder (optional)**, type `/media`. Check that **Persistent folders** says `data:/data` and **Environment variables** says `MODULE_ROOTS=/storage`.

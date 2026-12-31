@@ -20,7 +20,7 @@ The app is called **Crabaret Server**. It holds the whole server and the web app
 Or from a computer, with [Android's adb tool](https://developer.android.com/tools/adb) and USB debugging turned on:
 
 ```
-adb install -r crabaret-server-0.6.2-arm64.apk
+adb install -r crabaret-server-0.6.3-arm64.apk
 ```
 
 The `-r` keeps your settings when you update.
