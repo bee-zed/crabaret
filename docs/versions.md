@@ -34,7 +34,7 @@ Besides its version, the server has a whole number, `Api`, that goes up only whe
 | --- | --- | --- |
 | 0.2.0 | 1, taken for granted since this version does not say | 1 |
 | 0.3.0 to 0.5.4 | 2 | 1 |
-| 0.6.0 to 0.6.3 | 3 | 1 |
+| 0.6.0 to 0.7.0 | 3 | 1 |
 
 Anybody can read them at `http://server-address:16192/Crabaret/Version`.
 
