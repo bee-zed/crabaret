@@ -79,6 +79,10 @@ PARSERS="h264 hevc av1 vp9 aac aac_latm ac3 dca mlp mpegaudio flac opus vorbis"
 BSFS="aac_adtstoasc extract_extradata vp9_superframe vp9_superframe_split av1_frame_split"
 FILTERS="aresample aformat anull null format atrim trim scale fps setsar"
 
+# Filters that are not asked for but must be there: FFmpeg's own program uses them to turn a film that the file marks
+# as turned (a phone's upright video), and fails on such a film without them. configure adds them itself.
+NEEDED_FILTERS="transpose hflip vflip"
+
 # --- Small helpers ------------------------------------------------------------------------------------------------
 die() { echo "build.sh: $*" >&2; exit 1; }
 need() { local p; for p in "$@"; do command -v "$p" >/dev/null || die "$p is not installed"; done; }
@@ -305,7 +309,7 @@ defined() { grep -q "^#define $1 1\$" "$2"; }
 check_configured() {
   local pair kind list name upper
   for pair in "DEMUXER $DEMUXERS" "MUXER $MUXERS" "PROTOCOL $PROTOCOLS" "DECODER $DECODERS" "ENCODER $ENCODERS" \
-    "PARSER $PARSERS" "BSF $BSFS" "FILTER $FILTERS"; do
+    "PARSER $PARSERS" "BSF $BSFS" "FILTER $FILTERS $NEEDED_FILTERS"; do
     read -r kind list <<<"$pair"
     for name in $list; do
       upper=$(tr '[:lower:]' '[:upper:]' <<<"$name")
@@ -341,7 +345,10 @@ check_program() { # <program>
     encoders=$("$1" -hide_banner -encoders)
     filters=$("$1" -hide_banner -filters)
     grep -q ' libx264 ' <<<"$encoders" || die "the program does not list the encoder libx264"
-    grep -q ' scale ' <<<"$filters" || die "the program does not list the filter scale"
+    local filter
+    for filter in scale $NEEDED_FILTERS; do
+      grep -q " $filter " <<<"$filters" || die "the program does not list the filter $filter"
+    done
   else
     # A Windows program cannot run here (the tests do that on Windows). It may only ask for Windows' own libraries.
     local imports dll

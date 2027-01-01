@@ -10,7 +10,8 @@ because of it the program is under the **GPL, version 2 or later** (as Crabaret 
 It converts: sound to AAC; and a picture that is H.264 or HEVC, in MKV, MP4 or MOV, to H.264 (8 bit, 4:2:0) of a
 smaller size. Only H.264 and HEVC pictures can be converted (there is no decoder for another format); others can at
 most be copied. It is not a general FFmpeg: `build.sh` lists what is asked for, and FFmpeg adds a few filters that its
-own program needs.
+own program needs. Among these are `transpose`, `hflip` and `vflip`, with which it turns a film that is marked as turned,
+such as a phone's upright video; without them it fails on such a film, so the build and the tests insist on them.
 
 | File | What it does |
 |---|---|
@@ -22,7 +23,8 @@ own program needs.
 | `draft.sh` | Fills a draft release with them. |
 | `.github/workflows/ffmpeg.yml` | Does all of it on GitHub. |
 
-The commands and checks in `test.py` are copies of those in the server (`ffmpeg.rs`, `addon.rs`). Change them together.
+The commands and checks in `test.py` are copies of those in the server: `arguments()` is that of `ffmpeg.rs`, for a
+copied and for a converted picture, and the checks are those of `addon.rs`. Change them together.
 
 ## On GitHub
 
