@@ -64,7 +64,10 @@ ZLIB_WINDOWS_VERSION=1.3.1
 ZLIB_WINDOWS_BYTES=1512791
 ZLIB_WINDOWS_SHA256=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
 MUSL_URL="https://musl.libc.org/releases/$MUSL_TARBALL"
-ZLIB_URL="https://zlib.net/fossils" # keeps every release of zlib
+# zlib's releases are the same files at both places. GitHub's is asked first: zlib.net has answered a build on
+# GitHub with a page of its own in place of the file.
+ZLIB_URL="https://github.com/madler/zlib/releases/download"
+ZLIB_URL_2="https://zlib.net/fossils" # keeps every release of zlib
 
 # What FFmpeg is built with (x264 is described at configure_x264). Everything else is left out.
 DEMUXERS="matroska mov"
@@ -98,10 +101,20 @@ fetch() { # <url> <file>
 
 # --- The sources, checked -----------------------------------------------------------------------------------------
 # A file of SOURCE_DIR, fetched if it is not there, checked either way
-get_pinned() { # <name> <url> <bytes> <SHA-256>
+get_pinned() { # <name> <url> <bytes> <SHA-256> [<second url>]
   need sha256sum
   mkdir -p "$SOURCE_DIR"
-  [ -f "$SOURCE_DIR/$1" ] || fetch "$2" "$SOURCE_DIR/$1"
+  # A server may answer with a page of its own in place of the file: then the second address is asked
+  local url
+  for url in "$2" ${5:+"$5"}; do
+    [ ! -f "$SOURCE_DIR/$1" ] || break
+    fetch "$url" "$SOURCE_DIR/$1" || continue
+    if [ "$(size "$SOURCE_DIR/$1")" != "$3" ] || [ "$(sha "$SOURCE_DIR/$1")" != "$4" ]; then
+      echo "$url did not give the pinned $1"
+      [ "$url" = "${5:-$2}" ] || rm -f "$SOURCE_DIR/$1"
+    fi
+  done
+  [ -f "$SOURCE_DIR/$1" ] || die "$1 could not be fetched"
   [ "$(size "$SOURCE_DIR/$1")" = "$3" ] || die "$1 has $(size "$SOURCE_DIR/$1") bytes, not $3"
   [ "$(sha "$SOURCE_DIR/$1")" = "$4" ] || die "SHA-256 of $1 is $(sha "$SOURCE_DIR/$1"), pinned is $4"
   echo "$1 is the pinned one."
@@ -167,8 +180,10 @@ get_source() {
   get_pinned "$X264_TARBALL" "$X264_URL" "$X264_BYTES" "$X264_SHA256"
   get_pinned "$MUSL_TARBALL" "$MUSL_URL" "$MUSL_BYTES" "$MUSL_SHA256"
   get_alpine_musl
-  get_pinned "zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_URL/zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_LINUX_BYTES" "$ZLIB_LINUX_SHA256"
-  get_pinned "zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_URL/zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_WINDOWS_BYTES" "$ZLIB_WINDOWS_SHA256"
+  get_pinned "zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_URL/v$ZLIB_LINUX_VERSION/zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_LINUX_BYTES" "$ZLIB_LINUX_SHA256" \
+    "$ZLIB_URL_2/zlib-$ZLIB_LINUX_VERSION.tar.gz"
+  get_pinned "zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_URL/v$ZLIB_WINDOWS_VERSION/zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_WINDOWS_BYTES" "$ZLIB_WINDOWS_SHA256" \
+    "$ZLIB_URL_2/zlib-$ZLIB_WINDOWS_VERSION.tar.gz"
 }
 
 # Every file of the sources, one line each: sha256sum's form, paths from SOURCE_DIR
