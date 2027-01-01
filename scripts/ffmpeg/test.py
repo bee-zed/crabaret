@@ -100,14 +100,19 @@ def server_checks(program, any_licence):
     need("file" in reads.split(), 'no "file" protocol')
     need("pipe" in writes.split(), 'no "pipe" protocol')
 
-    # Not the server's checks but ours: what we ship must be LGPL 2.1 or later
+    # Not the server's checks but ours: what we ship converts pictures too
+    need("libx264" in listed(ask("-encoders"), "V"), "no libx264 encoder")
+    # The list of filters has no line of dashes, so listed() cannot read it
+    need(any(line.split()[1:2] == ["scale"] for line in ask("-filters").splitlines()), "no scale filter")
+
+    # Ours too: with x264 in it, it must be GPL 2 or later, and nothing newer
     licence = " ".join(ask("-L").split())
     wrong = []
-    if any(f"--enable-{flag}" in version for flag in ("gpl", "nonfree", "version3")):
-        wrong.append("-version shows a GPL or nonfree option")
-    if not ("GNU Lesser General Public License" in licence
-            and "version 2.1 of the License, or (at your option) any later version" in licence):
-        wrong.append("-L does not say LGPL 2.1 or later")
+    if any(f"--enable-{flag}" in version for flag in ("nonfree", "version3")):
+        wrong.append("-version shows a version 3 or nonfree option")
+    if not ("GNU General Public License" in licence
+            and "either version 2 of the License, or (at your option) any later version" in licence):
+        wrong.append("-L does not say GPL 2 or later")
     if any_licence:
         print(f"  licence not judged (--any-licence); it would {'fail: ' + '; '.join(wrong) if wrong else 'pass'}")
     else:
