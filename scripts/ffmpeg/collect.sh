@@ -106,9 +106,9 @@ Building it again, or with a changed FFmpeg or x264
       apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make pkg-config bzip2 \\
         curl gnupg xz-utils
   (nasm is only for x86_64.) build.sh stops when Alpine, Ubuntu or Debian have another version of musl or zlib
-  than the sources here: set its pins to theirs then. To build a changed source, take out the size, signature and SHA-256 checks of build.sh
-  and pack your tree under the same name (for x264, its size and SHA-256 checks). To use your own program, name it as
-  "ffmpegPath" in Crabaret's config.json.
+  than the sources here: set its pins to theirs then. To build a changed source, take out the size, signature and
+  SHA-256 checks of build.sh and pack your tree under the same name (for x264, its size and SHA-256 checks).
+  To use your own program, name it as "ffmpegPath" in Crabaret's config.json.
 EOF
 
 sums=$(cd "$OUT" && sha256sum -- *)
