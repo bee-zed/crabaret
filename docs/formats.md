@@ -8,7 +8,7 @@ A video file holds a picture, sound and often subtitles, each in some format. If
 
 1. **As it is.** Always tried first.
 2. **A version prepared in advance.** If you switched on Prepare films while charging, and this film has one.
-3. **Converted while you watch.** On a phone: picture and sound, for one viewer at a time. On a computer or in a container: only the sound, for three viewers, with the [converter](converter.md). From version 0.7.0 a server on a phone keeps what it converted, so the same part is not converted twice: see [Cache of converted films](settings.md#cache-of-converted-films).
+3. **Converted while you watch.** Picture and sound, or the sound only where that is enough. A phone with the Crabaret Server app converts with its video chip, for one viewer at a time. A computer or a container converts with the [converter](converter.md), on its processor. A converted picture is kept, so the same part is not converted twice: see [Cache of converted films](settings.md#cache-of-converted-films).
 
 If none of the three is possible, the player tells you which format is the problem.
 
@@ -39,9 +39,15 @@ The phone makes a 720p version of films that some players or a slow Wi-Fi cannot
 
 ## On a computer or in a container
 
-There the [converter](converter.md), with FFmpeg, does it. From version 0.6.3 it comes with the server; before that an administrator adds it. It converts only the **sound**, so browsers can play Dolby and DTS films. The picture is never converted, and films are not prepared in advance.
+There the [converter](converter.md), with FFmpeg, does it. It comes with the server; versions 0.5.4 to 0.6.2 need an administrator to add it.
 
-When a film cannot be played, the message says why. Prepare films that the converter cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
+- Where only the sound is in the way, such as Dolby or DTS in a browser, only the sound is converted. This is light work, for three viewers at once.
+- Where the player cannot play the picture, or a smaller version is asked for, the picture is converted too: from H.264 or HEVC in MKV, MP4 and MOV files, to H.264 at 720p, 480p or 360p. This is heavy work, for one viewer at a time on up to 8 processor cores. A computer that is too slow for a size gives the next smaller one.
+- Other kinds of picture, such as AV1, VP9, MPEG-2 and MPEG-4, are not converted. HDR films are likely to look pale. Subtitles are not drawn into the picture, and no video chip is used.
+
+Older versions convert only the sound. [Converting films with FFmpeg](converter.md) has the details and what was measured.
+
+Films are not prepared in advance there. When a film cannot be played, the message says why. Prepare films that the converter cannot help with yourself, for example with [HandBrake](https://handbrake.fr) or FFmpeg.
 
 ## Subtitles
 
@@ -55,6 +61,6 @@ When a film cannot be played, the message says why. Prepare films that the conve
 
 ## Sound tracks
 
-Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. On a computer or in a container with the [converter](converter.md), the sound you choose is converted, if the film is an MKV, MP4 or MOV file and the browser can play its picture. Without the converter, or with an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
+Some browsers can play only the first sound track of a file. If the server runs on a phone, the film is then converted, so that you can choose. On a computer or in a container with the [converter](converter.md), the sound you choose is converted, if the film is an MKV, MP4 or MOV file and the browser can play its picture, or the converter can convert that too. Without the converter, or with an AVI, TS, M2TS or MTS file, you hear the first one. If you choose another, the player says that this browser cannot play it, instead of playing the wrong language.
 
 Firefox on a computer leaves out AC3, EAC3 and DTS sound. When only such sounds stand in front of the one that is to be played, Firefox plays that one as if it were the first, so Crabaret sends the film as it is.
