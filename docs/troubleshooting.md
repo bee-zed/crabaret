@@ -36,14 +36,16 @@ Folders such as `Extras` or `Clips` below the top of a library are left out, and
 
 The message names the part your player cannot play, such as the picture or the sound, and says why the server could not convert it.
 
-- "the converter is not installed; an administrator can add it in Settings": on a computer or in a container, only the sound can be converted, with [the converter](converter.md). It is missing: install the server again, or [add one](converter.md#add-it).
-- "it can only convert the sound here, not the picture, its size or this kind of file": the converter cannot help with this film. Try another browser or app.
+- "the converter is not installed; an administrator can add it in Settings": a computer or a container converts with [the converter](converter.md). It is missing: install the server again, or [add one](converter.md#add-it).
+- "it can only convert the sound here, not the picture, its size or this kind of file": the FFmpeg in use cannot convert pictures, or not this film. **Settings, Converting films** says which. Try another browser or app.
+- "it can only convert the sound of such a film: pictures are converted from H.264 and HEVC, not …": the film's picture is of another kind, such as AV1 or MPEG-2. Try another browser or app.
 - "converting while watching is turned off in Settings": turn on **Convert while watching** under Converting films.
-- More reasons about the converter: see [Converting sound with FFmpeg](converter.md#if-it-does-not-work).
+- More reasons about the converter: see [Converting films with FFmpeg](converter.md#if-it-does-not-work).
 - "the phone that runs the server has no decoder for EAC3 sound": that phone cannot read this sound. Another app may play the film as it is, for example Crabaret for Android.
 - "does not find the … sound in this file" or "does not start on the phone that runs the server": the server's messages say what the phone saw. Please report it.
-- "10-bit and HDR films cannot be converted yet": try another player that knows the format.
-- Others are watching converted films. A phone converts for one viewer at a time, the converter for three. A place becomes free about a minute after somebody leaves.
+- "10-bit and HDR films cannot be converted yet", from the phone app: try another player that knows the format.
+- Others are watching converted films. The phone app converts for one viewer at a time. The converter converts a picture for one viewer at a time on up to 8 processor cores, two on up to 16, and sound only for three. A place becomes free about a minute after somebody leaves.
+- A converted film stops and waits: the server may be too slow. **Settings, Converting films** lists how fast it converts on a computer or in a container. Choose a lower quality in the player, or see [Converting the picture](converter.md#converting-the-picture).
 - A film in pieces: see [DASH and HLS](dash-hls.md).
 
 - "the server cannot read this kind of file": see [Other files](formats.md#other-files).
