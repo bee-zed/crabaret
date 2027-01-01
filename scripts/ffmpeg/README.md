@@ -8,7 +8,9 @@ needs, as one static program for Linux x86_64, Linux aarch64 and Windows x86_64.
 because of it the program is under the **GPL, version 2 or later** (as Crabaret itself is).
 
 It converts: sound to AAC; and a picture that is H.264 or HEVC, in MKV, MP4 or MOV, to H.264 (8 bit, 4:2:0) of a
-smaller size. It reads no other picture formats, and nothing else of FFmpeg is in it.
+smaller size. Only H.264 and HEVC pictures can be converted (there is no decoder for another format); others can at
+most be copied. It is not a general FFmpeg: `build.sh` lists what is asked for, and FFmpeg adds a few filters that its
+own program needs.
 
 | File | What it does |
 |---|---|
@@ -85,7 +87,6 @@ gcc's runtime and zlib, and `README.txt`.
 its programs can be downloaded. The server's interface and documentation should say where they are.
 
 `--enable-gpl` is set, because x264 requires it: the whole program is then under the GPL 2 or later. Never add
-`--enable-version3` or `--enable-nonfree` (the build and the tests refuse them): the first would move the program to
-version 3 of the licences, with duties that this release does not meet and that devices which run only their maker's
-software cannot meet; a program built with the second may not be passed on at all. Some sound and picture formats, H.264
+`--enable-version3` or `--enable-nonfree` (the build and the tests refuse them): nothing here needs version 3,
+and it would change the terms the program is under; a program built with nonfree parts may not be passed on. Some sound and picture formats, H.264
 and HEVC among them, may be covered by patents; that is a separate matter from these licences.
