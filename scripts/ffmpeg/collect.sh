@@ -12,13 +12,18 @@ TARBALL="ffmpeg-$FFMPEG.tar.xz"
 die() { echo "collect.sh: $*" >&2; exit 1; }
 [ -z "$(ls -A "$OUT")" ] || die "$OUT is not empty"
 
-cp "$IN/source/$TARBALL" "$IN/source/$TARBALL.asc" "$IN/source/ffmpeg-devel.asc" "$HERE/build.sh" "$OUT/"
-SOURCE_SHA=$(sha256sum "$OUT/$TARBALL" | cut -d' ' -f1)
+# x264's tarball, by the name that the first build noted beside FFmpeg's
+X264_TARBALL=$(awk '$2 ~ /^x264-/ {print $2}' "$IN/linux-x86_64/source.sha256")
+[[ $X264_TARBALL =~ ^x264-[0-9a-f]{40}\.tar\.bz2$ ]] || die "linux-x86_64 does not say which x264 it was built from"
+X264=${X264_TARBALL%.tar.bz2}
+
+cp "$IN/source/$TARBALL" "$IN/source/$TARBALL.asc" "$IN/source/ffmpeg-devel.asc" "$IN/source/$X264_TARBALL" "$HERE/build.sh" "$OUT/"
+SOURCES=$(cd "$OUT" && sha256sum "$TARBALL" "$X264_TARBALL")
 
 : > "$OUT/server-table.txt"
 for target in linux-x86_64 linux-aarch64 windows-x86_64; do
   name="crabaret-ffmpeg-$VERSION-$target"
-  [ "$(cat "$IN/$target/source.sha256")" = "$SOURCE_SHA" ] || die "$target was built from another source"
+  [ "$(cat "$IN/$target/source.sha256")" = "$SOURCES" ] || die "$target was built from another source"
   cp "$IN/$target/$name.gz" "$IN/$target/configure-$target.txt" "$OUT/"
   packed=$(sha256sum "$OUT/$name.gz")
   unpacked=$(gzip -dc "$OUT/$name.gz" | sha256sum)
@@ -27,8 +32,11 @@ for target in linux-x86_64 linux-aarch64 windows-x86_64; do
   { echo "# $target"; cat "$IN/$target/$name.txt"; echo; } >> "$OUT/server-table.txt"
 done
 
-# FFmpeg's licence texts come from the source itself
+# The licence texts of FFmpeg and x264 come from the sources themselves. The program is under the GPL; the LGPL's text
+# stays because most of FFmpeg's files are still under it, and FFmpeg's LICENSE.md refers to it.
+tar -xJf "$OUT/$TARBALL" -O "ffmpeg-$FFMPEG/COPYING.GPLv2" > "$OUT/COPYING.GPLv2"
 tar -xJf "$OUT/$TARBALL" -O "ffmpeg-$FFMPEG/COPYING.LGPLv2.1" > "$OUT/COPYING.LGPLv2.1"
+tar -xjf "$OUT/$X264_TARBALL" -O "$X264/COPYING" > "$OUT/x264-COPYING"
 tar -xJf "$OUT/$TARBALL" -O "ffmpeg-$FFMPEG/LICENSE.md" > "$OUT/FFmpeg-LICENSE.md"
 cp "$IN/linux-x86_64/licences/musl-COPYRIGHT.txt" "$IN/linux-x86_64/licences/zlib-LICENSE.txt" "$OUT/"
 cp "$IN/windows-x86_64/licences/mingw-w64-copyright.txt" "$IN/windows-x86_64/licences/gcc-runtime-copyright.txt" "$OUT/"
@@ -37,18 +45,24 @@ cat > "$OUT/README.txt" <<EOF
 FFmpeg $VERSION for Crabaret
 ============================
 
-A small FFmpeg that only converts a film's sound to AAC and copies its picture. The Crabaret server downloads it
-when an administrator asks for it.
+A small FFmpeg for the Crabaret server. It converts a film's sound to AAC, and copies its picture or makes an H.264
+or HEVC picture from MKV, MP4 or MOV into a smaller H.264 one with x264. It does nothing else.
 
-It is FFmpeg ($FFMPEG, https://ffmpeg.org) under the GNU Lesser General Public License, version 2.1 or later.
-Crabaret built it, without changes to the source, with build.sh from $TARBALL. All of these are here.
+It is FFmpeg ($FFMPEG, https://ffmpeg.org) with x264 (https://www.videolan.org/developers/x264.html, commit
+${X264#x264-}). Because x264 is in it, the program is under the GNU General Public License,
+version 2 or (at your option) any later version: see COPYING.GPLv2. Crabaret built it, without changes to either
+source, with build.sh from $TARBALL and $X264_TARBALL.
+The sources and all of the below are here, beside the programs.
 
 Files
   crabaret-ffmpeg-$VERSION-<system>-<processor>.gz   the program alone, packed with gzip
-  $TARBALL, .asc             the exact source, with FFmpeg's signature
+  $TARBALL, .asc             FFmpeg's exact source, with FFmpeg's signature
   ffmpeg-devel.asc                       FFmpeg's key, to check that signature
+  x264-<commit>.tar.bz2                  x264's exact source (x264 signs nothing; build.sh pins its SHA-256)
   build.sh, configure-*.txt              how it was built
-  COPYING.LGPLv2.1, FFmpeg-LICENSE.md    FFmpeg's licence and notices
+  COPYING.GPLv2                          the licence of the program
+  FFmpeg-LICENSE.md, COPYING.LGPLv2.1    FFmpeg's notices, and the licence of most of its files
+  x264-COPYING                           x264's licence
   musl-COPYRIGHT.txt                     musl, linked into the Linux programs (MIT)
   mingw-w64-copyright.txt                mingw-w64's runtime, linked into the Windows program
   gcc-runtime-copyright.txt              gcc's runtime (libgcc, with its linking exception), linked into all three
@@ -56,14 +70,17 @@ Files
   server-table.txt                       sizes and SHA-256 of the programs
   SHA256SUMS                             SHA-256 of these files
 
-Building it again, or with a changed FFmpeg
-  Put $TARBALL, its .asc and ffmpeg-devel.asc into a folder and run, with SOURCE_DIR naming that folder:
+Building it again, or with a changed FFmpeg or x264
+  Put $TARBALL, its .asc, ffmpeg-devel.asc and $X264_TARBALL
+  into a folder and run, with SOURCE_DIR naming that folder:
     bash build.sh linux-x86_64 | linux-aarch64     in an Alpine Linux container, with
-      apk add bash build-base curl gnupg gzip xz pkgconf linux-headers zlib-dev zlib-static nasm
+      apk add bash build-base bzip2 curl gnupg gzip xz pkgconf linux-headers zlib-dev zlib-static nasm
     bash build.sh windows-x86_64                   on Ubuntu, with
-      apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make curl gnupg xz-utils
+      apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make pkg-config bzip2 \\
+        curl gnupg xz-utils
   (nasm is only for x86_64.) To build a changed source, take out the size, signature and SHA-256 checks of build.sh
-  and pack your tree under the same name. To use your own program, name it as "ffmpegPath" in Crabaret's config.json.
+  and pack your tree under the same name (for x264, its size and SHA-256 checks). To use your own program, name it as
+  "ffmpegPath" in Crabaret's config.json.
 EOF
 
 sums=$(cd "$OUT" && sha256sum -- *)
