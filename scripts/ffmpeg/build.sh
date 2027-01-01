@@ -61,7 +61,9 @@ sha() { sha256sum "$1" | cut -d' ' -f1; }
 size() { wc -c < "$1" | tr -d ' '; }
 fetch() { # <url> <file>
   need curl
-  curl -fL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 -o "$2.part" "$1"
+  # A server that gives less than 1000 bytes a second for 30 seconds is given up on and asked again
+  curl -fL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 --speed-limit 1000 --speed-time 30 \
+    -o "$2.part" "$1"
   mv "$2.part" "$2"
 }
 
