@@ -14,7 +14,7 @@ own program needs.
 
 | File | What it does |
 |---|---|
-| `build.sh` | Fetches the sources of FFmpeg and x264, checks them, builds and packs the program. All that is built is listed at its top. |
+| `build.sh` | Fetches the sources (FFmpeg, x264, and musl and zlib, which are linked in), checks them, builds and packs the program. All that is built is listed at its top. |
 | `test.py` | Tries a program with the server's own checks, self-test and command, on films made for it. |
 | `test.sh` | The same in one go on Linux. |
 | `selftest.mkv` | The server's self-test film (a test pattern of our own). A copy of `server/assets/converter-selftest.mkv`. |
@@ -63,6 +63,13 @@ Linux, on a computer of the processor in question, with Docker or Podman:
   `X264_COMMIT`, fetch the archive once from `X264_URL`, and pin its size (`X264_BYTES`) and `X264_SHA256`. Before
   pinning, see that its files are those of the commit in a git clone of x264: nothing else vouches for them. Raise
   `BUILD_NUMBER`.
+- **musl and zlib:** they come ready with Alpine (Ubuntu or Debian for Windows), and `build.sh` stops as soon as that
+  package is of another version than the source it has pinned; Alpine does this now and then, for a security fix, and
+  the build then fails until the pins are changed. For musl set `MUSL_PACKAGE` (and `MUSL_VERSION`, `MUSL_BYTES`,
+  `MUSL_SHA256` if musl itself is newer), `MUSL_APORTS_COMMIT` (the line `c:` of the package in Alpine's
+  `/lib/apk/db/installed`) and `MUSL_APKBUILD_SHA256`. For zlib set the `ZLIB_LINUX_` or `ZLIB_WINDOWS_` values, and
+  look whether Alpine or the distribution now patches zlib: if so, its patches belong in the release as musl's do.
+  Raise `BUILD_NUMBER` if what was published would change.
 - **Same FFmpeg, built differently:** raise `BUILD_NUMBER`. Every build that is published needs a version of its own,
   because the server keeps each in a folder named after it.
 
@@ -80,9 +87,11 @@ release, set `SUMS_SHA` in that script to the SHA-256 of the release's `SHA256SU
 
 Whoever offers the program for download owes its source and licence texts **in the same place**. So one release holds
 the three programs together with: FFmpeg's source tarball and signature, x264's source tarball (exactly the one built
-from), `build.sh` and the configure lines of both, the GPL's text (`COPYING.GPLv2`), x264's `COPYING`, FFmpeg's
+from), the sources of the libraries linked in whole (musl with Alpine's patches and recipe, and both versions of zlib),
+`build.sh` and the configure lines of both, the GPL's text (`COPYING.GPLv2`), x264's `COPYING`, FFmpeg's
 `LICENSE.md` and `COPYING.LGPLv2.1` (most of FFmpeg's files are still under the LGPL), the notices of musl, mingw-w64,
-gcc's runtime and zlib, and `README.txt`.
+gcc's runtime and zlib, and `README.txt`, which names the exact versions that were linked in and where the sources of
+gcc's and mingw-w64's runtimes are (those are not added).
 `collect.sh` puts exactly these together. Do not remove any of them from a release, and keep a release for as long as
 its programs can be downloaded. The server's interface and documentation should say where they are.
 

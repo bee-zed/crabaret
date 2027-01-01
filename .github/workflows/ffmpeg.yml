@@ -14,10 +14,10 @@ env:
   ALPINE: docker.io/library/alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
 defaults: { run: { shell: bash } }
 jobs:
-  # The sources of FFmpeg and x264, fetched and checked once; every build gets these very files and checks them again
+  # The sources (FFmpeg, x264, musl, zlib), fetched and checked once; every build gets these very files and checks them again
   source:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions: { contents: read }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

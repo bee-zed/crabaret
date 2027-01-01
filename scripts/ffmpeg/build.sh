@@ -5,12 +5,12 @@
 # usage: build.sh linux-x86_64      in an Alpine container on an x86_64 computer
 #        build.sh linux-aarch64     in an Alpine container on an aarch64 computer
 #        build.sh windows-x86_64    on Ubuntu or Debian, with mingw-w64
-#        build.sh source            only fetch and check the sources of FFmpeg and x264
+#        build.sh source            only fetch and check the sources
 #        build.sh version           print the version of the build
 # README.md says which packages each one needs. This file needs no other file of ours, so it can be run on its own.
 #
 # Folders, all below where it is started unless set:
-#   SOURCE_DIR  ffmpeg-source           the sources of FFmpeg and x264, FFmpeg's signature and key; fetched if not there
+#   SOURCE_DIR  ffmpeg-source           the sources (FFmpeg, x264, musl, zlib), FFmpeg's signature and key; fetched if not there
 #   WORK_DIR    ffmpeg-build/<target>   unpacked and built here; an older unpacked source in it is removed
 #   OUT_DIR     ffmpeg-out/<target>     the results; older results in it are removed
 #   JOBS        all processors          how many compilers at once
@@ -41,6 +41,31 @@ X264_BYTES=848719
 X264_SHA256=6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224
 X264_URL="https://code.videolan.org/videolan/x264/-/archive/$X264_COMMIT/$X264_TARBALL"
 
+# The libraries that are linked into the programs whole. They are not built here: they come ready with Alpine (Linux)
+# and with Ubuntu or Debian (Windows). Their sources go into the release all the same, so they are pinned here, and
+# the build stops when the system's package is of another version than the source named here.
+# musl: Alpine's package, which is musl's release with Alpine's own patches. The patches and the recipe (APKBUILD) are
+# taken from Alpine's repository at the commit that the package names; the APKBUILD holds the SHA-512 of each.
+MUSL_VERSION=1.2.5
+MUSL_PACKAGE=1.2.5-r25
+MUSL_APORTS_COMMIT=0792e2389e1ab4afe2d114bcc3daabcafe0931c3
+MUSL_TARBALL="musl-$MUSL_VERSION.tar.gz"
+MUSL_BYTES=1080786
+MUSL_SHA256=a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4
+MUSL_APKBUILD_SHA256=2b56833a82112b921dd28e079cfdc98e05a9ed012980c05baa3e27d826430923
+APORTS_URL="https://gitlab.alpinelinux.org/alpine/aports/-/raw/$MUSL_APORTS_COMMIT/main/musl"
+# zlib for Linux: Alpine's package, which is zlib's release as it is
+ZLIB_LINUX_VERSION=1.4
+ZLIB_LINUX_PACKAGE=1.4-r0
+ZLIB_LINUX_BYTES=1507140
+ZLIB_LINUX_SHA256=02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584
+# zlib for Windows: the package libz-mingw-w64-dev of Ubuntu 24.04 (and of Debian 13), which has no patches
+ZLIB_WINDOWS_VERSION=1.3.1
+ZLIB_WINDOWS_BYTES=1512791
+ZLIB_WINDOWS_SHA256=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
+MUSL_URL="https://musl.libc.org/releases/$MUSL_TARBALL"
+ZLIB_URL="https://zlib.net/fossils" # keeps every release of zlib
+
 # What FFmpeg is built with (x264 is described at configure_x264). Everything else is left out.
 DEMUXERS="matroska mov"
 MUXERS="mp4"
@@ -68,13 +93,35 @@ fetch() { # <url> <file>
 }
 
 # --- The sources, checked -----------------------------------------------------------------------------------------
-get_x264() {
+# A file of SOURCE_DIR, fetched if it is not there, checked either way
+get_pinned() { # <name> <url> <bytes> <SHA-256>
   need sha256sum
   mkdir -p "$SOURCE_DIR"
-  [ -f "$SOURCE_DIR/$X264_TARBALL" ] || fetch "$X264_URL" "$SOURCE_DIR/$X264_TARBALL"
-  [ "$(size "$SOURCE_DIR/$X264_TARBALL")" = "$X264_BYTES" ] || die "$X264_TARBALL has $(size "$SOURCE_DIR/$X264_TARBALL") bytes, not $X264_BYTES"
-  [ "$(sha "$SOURCE_DIR/$X264_TARBALL")" = "$X264_SHA256" ] || die "SHA-256 of $X264_TARBALL is $(sha "$SOURCE_DIR/$X264_TARBALL"), pinned is $X264_SHA256"
-  echo "$X264_TARBALL is the pinned one."
+  [ -f "$SOURCE_DIR/$1" ] || fetch "$2" "$SOURCE_DIR/$1"
+  [ "$(size "$SOURCE_DIR/$1")" = "$3" ] || die "$1 has $(size "$SOURCE_DIR/$1") bytes, not $3"
+  [ "$(sha "$SOURCE_DIR/$1")" = "$4" ] || die "SHA-256 of $1 is $(sha "$SOURCE_DIR/$1"), pinned is $4"
+  echo "$1 is the pinned one."
+}
+
+# What Alpine makes its musl package of, beside musl's tarball: into SOURCE_DIR/musl-alpine
+alpine_musl_files() { # <APKBUILD>: "<SHA-512>  <name>" of each file it is made of
+  sed -n '/^sha512sums="/,/^"/p' "$1" | grep -E '^[0-9a-f]{128}  [A-Za-z0-9_.+-]+$'
+}
+get_alpine_musl() {
+  need sha512sum
+  local dir="$SOURCE_DIR/musl-alpine" sum name
+  mkdir -p "$dir"
+  [ -f "$dir/APKBUILD" ] || fetch "$APORTS_URL/APKBUILD" "$dir/APKBUILD"
+  [ "$(sha "$dir/APKBUILD")" = "$MUSL_APKBUILD_SHA256" ] || die "SHA-256 of musl's APKBUILD is $(sha "$dir/APKBUILD"), pinned is $MUSL_APKBUILD_SHA256"
+  while read -r sum name; do
+    if [ "$name" = "$MUSL_TARBALL" ]; then
+      [ "$(sha512sum "$SOURCE_DIR/$name" | cut -d' ' -f1)" = "$sum" ] || die "$name is not the one Alpine builds from"
+    else
+      [ -f "$dir/$name" ] || fetch "$APORTS_URL/$name" "$dir/$name"
+      [ "$(sha512sum "$dir/$name" | cut -d' ' -f1)" = "$sum" ] || die "SHA-512 of musl-alpine/$name is not the one in the APKBUILD"
+    fi
+  done < <(alpine_musl_files "$dir/APKBUILD")
+  echo "Alpine's musl $MUSL_PACKAGE: its recipe and patches are the pinned ones."
 }
 
 get_ffmpeg() {
@@ -113,7 +160,82 @@ get_ffmpeg() {
 
 get_source() {
   get_ffmpeg
-  get_x264
+  get_pinned "$X264_TARBALL" "$X264_URL" "$X264_BYTES" "$X264_SHA256"
+  get_pinned "$MUSL_TARBALL" "$MUSL_URL" "$MUSL_BYTES" "$MUSL_SHA256"
+  get_alpine_musl
+  get_pinned "zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_URL/zlib-$ZLIB_LINUX_VERSION.tar.gz" "$ZLIB_LINUX_BYTES" "$ZLIB_LINUX_SHA256"
+  get_pinned "zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_URL/zlib-$ZLIB_WINDOWS_VERSION.tar.gz" "$ZLIB_WINDOWS_BYTES" "$ZLIB_WINDOWS_SHA256"
+}
+
+# Every file of the sources, one line each: sha256sum's form, paths from SOURCE_DIR
+source_sums() {
+  local names=("$TARBALL" "$X264_TARBALL" "$MUSL_TARBALL" "zlib-$ZLIB_LINUX_VERSION.tar.gz" "zlib-$ZLIB_WINDOWS_VERSION.tar.gz" musl-alpine/APKBUILD)
+  local sum name
+  while read -r sum name; do
+    [ "$name" = "$MUSL_TARBALL" ] || names+=("musl-alpine/$name")
+  done < <(alpine_musl_files "$SOURCE_DIR/musl-alpine/APKBUILD")
+  (cd "$SOURCE_DIR" && sha256sum "${names[@]}")
+}
+
+# --- What the system brings and the program gets -----------------------------------------------------------------
+# The version of an installed Alpine package, and the commit of Alpine's repository it was made from
+apk_version() { awk -v p="$1" '$0 == "P:" p {found=1} found && /^V:/ {print substr($0, 3); exit}' /lib/apk/db/installed; }
+apk_commit() { awk -v p="$1" '$0 == "P:" p {found=1} found && /^c:/ {print substr($0, 3); exit}' /lib/apk/db/installed; }
+
+# Where Ubuntu or Debian keeps a source package of a version
+distro_source() { # <source package> <version>
+  local id
+  id=$(. /etc/os-release && echo "$ID")
+  case $id in
+    ubuntu) echo "https://launchpad.net/ubuntu/+source/$1/$2" ;;
+    debian) echo "https://snapshot.debian.org/package/$1/${2//+/%2B}/" ;;
+    *) die "the Windows program is built on Ubuntu or Debian, not on $id" ;;
+  esac
+}
+
+# Stops when a library is not of the version whose source is pinned
+check_libraries() {
+  local found
+  if [ "$OS" = linux ]; then
+    found=$(apk_version musl-dev)
+    [ "$found" = "$MUSL_PACKAGE" ] || die "Alpine gave musl $found, the pinned source is that of $MUSL_PACKAGE (README.md, A new version)"
+    found=$(apk_version zlib-static)
+    [ "$found" = "$ZLIB_LINUX_PACKAGE" ] || die "Alpine gave zlib $found, the pinned source is that of $ZLIB_LINUX_PACKAGE (README.md, A new version)"
+  else
+    found=$(dpkg-query -W -f='${Version}' libz-mingw-w64-dev) || die "libz-mingw-w64-dev is not installed"
+    [ "${found%%+*}" = "$ZLIB_WINDOWS_VERSION" ] || die "libz-mingw-w64-dev is $found, the pinned source is zlib $ZLIB_WINDOWS_VERSION (README.md, A new version)"
+  fi
+}
+
+# The exact versions of what was linked in, and where their sources are: for the release's README.txt
+linked() { # <file>
+  if [ "$OS" = linux ]; then
+    local aports=https://gitlab.alpinelinux.org/alpine/aports/-/tree
+    {
+      echo "linux-$ARCH, built on Alpine $(cat /etc/alpine-release):"
+      echo "  musl $(apk_version musl-dev) (source here: $MUSL_TARBALL with Alpine's patches)"
+      echo "  zlib $(apk_version zlib-static) (source here: zlib-$ZLIB_LINUX_VERSION.tar.gz)"
+      echo "  gcc's runtime, of gcc $(apk_version gcc); source: https://gcc.gnu.org and Alpine's patches at"
+      echo "    $aports/$(apk_commit gcc)/main/gcc"
+    } > "$1"
+  else
+    local mingw_src mingw_ver zlib_src zlib_ver gcc_src gcc_ver used
+    read -r mingw_src mingw_ver <<<"$(dpkg-query -W -f='${source:Package} ${source:Version}' mingw-w64-x86-64-dev)"
+    read -r zlib_src zlib_ver <<<"$(dpkg-query -W -f='${source:Package} ${source:Version}' libz-mingw-w64-dev)"
+    read -r gcc_src gcc_ver <<<"$(dpkg-query -W -f='${source:Package} ${source:Version}' gcc-mingw-w64-x86-64-win32-runtime)"
+    # gcc's runtime is made from the system's gcc: "gcc-14 (= 14.2.0-19)"
+    used=$(dpkg-query -W -f='${Built-Using}' gcc-mingw-w64-x86-64-win32-runtime | sed -n 's/^\(gcc-[0-9]*\) (= \([^)]*\)).*/\1 \2/p')
+    [ -n "$used" ] || die "cannot tell which gcc the runtime was made from"
+    {
+      echo "windows-$ARCH, built on $(. /etc/os-release && echo "$PRETTY_NAME"):"
+      echo "  zlib $zlib_ver (source here: zlib-$ZLIB_WINDOWS_VERSION.tar.gz; the package's own source:"
+      echo "    $(distro_source "$zlib_src" "$zlib_ver"))"
+      echo "  mingw-w64's runtime, $mingw_src $mingw_ver; source: $(distro_source "$mingw_src" "$mingw_ver")"
+      echo "  gcc's runtime, $gcc_src $gcc_ver made from ${used}; sources:"
+      echo "    $(distro_source "$gcc_src" "$gcc_ver")"
+      echo "    $(distro_source ${used})"
+    } > "$1"
+  fi
 }
 
 # --- The build ----------------------------------------------------------------------------------------------------
@@ -244,13 +366,8 @@ licences() { # <folder>
   sed -n '1,/\*\//p' "$header" > "$1/zlib-LICENSE.txt"
   grep -q 'Permission is granted' "$1/zlib-LICENSE.txt" || die "no licence text at the top of $header"
   if [ "$OS" = linux ]; then
-    # Alpine's package has no licence file, so it is taken from musl's own source of the same version
-    local musl
-    musl=$(apk info -v 2>/dev/null | sed -n 's/^musl-\([0-9][0-9.]*\)-r[0-9]*$/\1/p')
-    [ -n "$musl" ] || die "cannot tell which version of musl this is"
-    fetch "https://musl.libc.org/releases/musl-$musl.tar.gz" "$WORK_DIR/musl.tar.gz"
-    tar -C "$WORK_DIR" -xzf "$WORK_DIR/musl.tar.gz" "musl-$musl/COPYRIGHT"
-    cp "$WORK_DIR/musl-$musl/COPYRIGHT" "$1/musl-COPYRIGHT.txt"
+    # Alpine's package has no licence file, so it is taken from musl's source
+    tar -xzf "$SOURCE_DIR/$MUSL_TARBALL" -O "musl-$MUSL_VERSION/COPYRIGHT" > "$1/musl-COPYRIGHT.txt"
     grep -q 'MIT license' "$1/musl-COPYRIGHT.txt" || die "musl's COPYRIGHT is not what was expected"
   else
     # Ubuntu's and Debian's packages bring these; the second has the runtime exception of gcc's libgcc
@@ -283,11 +400,12 @@ build() {
       ;;
   esac
   [ "$ARCH" != x86_64 ] || need nasm
+  check_libraries
 
   get_source
   # Only what an earlier build made; the folders may be anybody's
   rm -rf "$WORK_DIR/ffmpeg-$FFMPEG_VERSION" "$WORK_DIR/x264-$X264_COMMIT" "$WORK_DIR/prefix" "$OUT_DIR/licences"
-  rm -f "$OUT_DIR"/crabaret-ffmpeg-* "$OUT_DIR"/configure-*.txt "$OUT_DIR/source.sha256"
+  rm -f "$OUT_DIR"/crabaret-ffmpeg-* "$OUT_DIR"/configure-*.txt "$OUT_DIR/source.sha256" "$OUT_DIR/linked.txt"
   tar -C "$WORK_DIR" -xJf "$SOURCE_DIR/$TARBALL"
   tar -C "$WORK_DIR" -xjf "$SOURCE_DIR/$X264_TARBALL"
 
@@ -334,7 +452,8 @@ unpacked=$unpacked
 sha256=$unpacked_sha
 Build { os: "$OS", arch: "$ARCH", version: "$VERSION", url: "https://github.com/bee-zed/crabaret/releases/download/$RELEASE_TAG/$name.gz", packed: $packed, packed_sha256: "$packed_sha", unpacked: $unpacked, sha256: "$unpacked_sha" },
 EOF
-  (cd "$SOURCE_DIR" && sha256sum "$TARBALL" "$X264_TARBALL") > "$OUT_DIR/source.sha256"
+  source_sums > "$OUT_DIR/source.sha256"
+  linked "$OUT_DIR/linked.txt"
   echo
   cat "$OUT_DIR/$name.txt"
 }

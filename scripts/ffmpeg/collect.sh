@@ -12,13 +12,31 @@ TARBALL="ffmpeg-$FFMPEG.tar.xz"
 die() { echo "collect.sh: $*" >&2; exit 1; }
 [ -z "$(ls -A "$OUT")" ] || die "$OUT is not empty"
 
-# x264's tarball, by the name that the first build noted beside FFmpeg's
-X264_TARBALL=$(awk '$2 ~ /^x264-/ {print $2}' "$IN/linux-x86_64/source.sha256")
+# The sources, as the Linux build listed them. Every target must list the same, and the files must be those.
+SOURCES=$(cat "$IN/linux-x86_64/source.sha256")
+(cd "$IN/source" && sha256sum -c --quiet <<<"$SOURCES") || die "the sources are not those that linux-x86_64 was built with"
+named() { awk -v re="$1" '$2 ~ re {print $2}' <<<"$SOURCES"; } # <pattern>: the names in that list
+X264_TARBALL=$(named '^x264-')
 [[ $X264_TARBALL =~ ^x264-[0-9a-f]{40}\.tar\.bz2$ ]] || die "linux-x86_64 does not say which x264 it was built from"
 X264=${X264_TARBALL%.tar.bz2}
+LIBRARIES=$(named '^(musl|zlib)-[0-9.]+\.tar\.gz$' | tr '\n' ' ')
+[[ $LIBRARIES == *musl-*zlib-*zlib-* ]] || die "the sources of musl and of both zlib are not all listed: $LIBRARIES"
 
-cp "$IN/source/$TARBALL" "$IN/source/$TARBALL.asc" "$IN/source/ffmpeg-devel.asc" "$IN/source/$X264_TARBALL" "$HERE/build.sh" "$OUT/"
-SOURCES=$(cd "$OUT" && sha256sum "$TARBALL" "$X264_TARBALL")
+cp "$IN/source/$TARBALL.asc" "$IN/source/ffmpeg-devel.asc" "$HERE/build.sh" "$OUT/"
+for file in "$TARBALL" "$X264_TARBALL" $LIBRARIES; do cp "$IN/source/$file" "$OUT/"; done
+# Alpine's recipe and patches for musl, in one file with the same bytes every time
+PACKAGE=$(sed -n 's/^pkgver=//p;s/^pkgrel=/r/p' "$IN/source/musl-alpine/APKBUILD" | paste -sd-)
+[[ $PACKAGE =~ ^[0-9.]+-r[0-9]+$ ]] || die "cannot read the version of Alpine's musl"
+MUSL_ALPINE="musl-$PACKAGE-alpine.tar.gz"
+named '^musl-alpine/' | LC_ALL=C sort |
+  tar -C "$IN/source" --owner=0 --group=0 --numeric-owner --mtime=@0 --mode=u=rw,go=r -cf - -T - | gzip -9 -n > "$OUT/$MUSL_ALPINE"
+
+# The exact versions that were linked in, as each build noted them
+LINKED=
+for target in linux-x86_64 linux-aarch64 windows-x86_64; do
+  [ -s "$IN/$target/linked.txt" ] || die "$target does not say what was linked into it"
+  LINKED+="$(sed 's/^/  /' "$IN/$target/linked.txt")"$'\n'
+done
 
 : > "$OUT/server-table.txt"
 for target in linux-x86_64 linux-aarch64 windows-x86_64; do
@@ -59,6 +77,10 @@ Files
   $TARBALL, .asc             FFmpeg's exact source, with FFmpeg's signature
   ffmpeg-devel.asc                       FFmpeg's key, to check that signature
   x264-<commit>.tar.bz2                  x264's exact source (x264 signs nothing; build.sh pins its SHA-256)
+  musl-*.tar.gz                          musl's source, linked into the Linux programs
+  $MUSL_ALPINE         Alpine's patches and recipe for it (the folder musl-alpine)
+  zlib-*.tar.gz                          zlib's source, both versions: one is in the Linux programs, one in
+                                         the Windows program
   build.sh, configure-*.txt              how it was built
   COPYING.GPLv2                          the licence of the program
   FFmpeg-LICENSE.md, COPYING.LGPLv2.1    FFmpeg's notices, and the licence of most of its files
@@ -70,15 +92,21 @@ Files
   server-table.txt                       sizes and SHA-256 of the programs
   SHA256SUMS                             SHA-256 of these files
 
+What is linked into each program besides FFmpeg and x264
+$LINKED
+The sources of gcc's runtime and of mingw-w64's runtime are not here: they are at the places named above.
+
 Building it again, or with a changed FFmpeg or x264
-  Put $TARBALL, its .asc, ffmpeg-devel.asc and $X264_TARBALL
-  into a folder and run, with SOURCE_DIR naming that folder:
+  Put $TARBALL, its .asc, ffmpeg-devel.asc,
+  $X264_TARBALL and the musl-*.tar.gz and zlib-*.tar.gz
+  into a folder, unpack $MUSL_ALPINE in it, and run, with SOURCE_DIR naming the folder:
     bash build.sh linux-x86_64 | linux-aarch64     in an Alpine Linux container, with
       apk add bash build-base bzip2 curl gnupg gzip xz pkgconf linux-headers zlib-dev zlib-static nasm
     bash build.sh windows-x86_64                   on Ubuntu, with
       apt-get install build-essential gcc-mingw-w64-x86-64-win32 libz-mingw-w64-dev nasm make pkg-config bzip2 \\
         curl gnupg xz-utils
-  (nasm is only for x86_64.) To build a changed source, take out the size, signature and SHA-256 checks of build.sh
+  (nasm is only for x86_64.) build.sh stops when Alpine, Ubuntu or Debian have another version of musl or zlib
+  than the sources here: set its pins to theirs then. To build a changed source, take out the size, signature and SHA-256 checks of build.sh
   and pack your tree under the same name (for x264, its size and SHA-256 checks). To use your own program, name it as
   "ffmpegPath" in Crabaret's config.json.
 EOF
