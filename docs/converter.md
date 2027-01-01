@@ -52,7 +52,7 @@ These were measured on 31 December 2026 with a trial build of FFmpeg, not with t
 | HEVC 10 bit, 1920x800 | 480p | 1.23 | 6.0 |
 | H.264, 1920x800 | 720p | 0.87, slower than the film | 3.6 |
 
-Over ten and a half minutes the phone stayed at about 1.5 to 1.6 times for the first film at 480p, with nearly all of its processor busy. A whole film, and the heat that builds up over it, were not tried. **The released version has not been measured on a phone yet.** Your device's own numbers are in Settings.
+Over ten and a half minutes the phone stayed at about 1.5 to 1.6 times for the first film at 480p, with nearly all of its processor busy. A whole film, and the heat that builds up over it, were not tried. **The released version has not been measured on a phone yet.** Your server's own numbers are in Settings.
 
 ## Where it works
 
