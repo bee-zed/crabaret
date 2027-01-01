@@ -10,7 +10,7 @@
 
 The three steps are apart so that the Windows program can run on Windows and be judged on Linux.
 The command and the checks are those of the server: server/src/ffmpeg.rs and addon.rs. Keep them alike.
-(The command that converts a picture, picture_arguments(), must be made equal to the server's once that is settled.)
+arguments() is a copy of the server's function of that name, for both kinds of conversion: both change together.
 """
 
 import argparse
@@ -44,16 +44,35 @@ def need(truth, what):
 
 # --- The server's command and checks -----------------------------------------------------------------------------
 
-def arguments(film, container, start, sound, video):
-    """The arguments of arguments() in ffmpeg.rs"""
+def arguments(film, container, start, sound, video, picture=None):
+    """The arguments of arguments() and add_picture() in ffmpeg.rs. sound: None for a film without sound.
+    picture: None to copy it, or (width, height, bit rate, key picture times) to convert it."""
     all_ = ["-hide_banner", "-nostdin", "-loglevel", "error", "-protocol_whitelist", "file,pipe", "-f", container]
     if start > 0:
-        all_ += ["-ss", f"{start:.6f}", "-noaccurate_seek"]
-    all_ += ["-i", "file:" + os.path.abspath(film), "-map", "0:V:0", "-map", f"0:a:{sound}", "-sn", "-dn"]
-    all_ += ["-map_metadata", "-1", "-map_chapters", "-1", "-c:v", "copy"]
-    if video == "hevc":
-        all_ += ["-tag:v", "hvc1"]
-    all_ += ["-c:a", "aac", "-ac", "2", "-b:a", "192k", "-copyts", "-start_at_zero"]
+        all_ += ["-ss", f"{start:.6f}"]
+        if picture is None:
+            all_ += ["-noaccurate_seek"]
+    all_ += ["-i", "file:" + os.path.abspath(film), "-map", "0:V:0"]
+    if sound is not None:
+        all_ += ["-map", f"0:a:{sound}"]
+    all_ += ["-sn", "-dn", "-map_metadata", "-1", "-map_chapters", "-1"]
+    if picture is None:
+        all_ += ["-c:v", "copy"]
+        if video == "hevc":
+            all_ += ["-tag:v", "hvc1"]
+    else:
+        width, height, bit_rate, keys = picture
+        # A turned film reaches the scaler already turned: then width and height change places
+        kept = f"eq(gt(iw,ih),gt({width},{height}))"
+        all_ += ["-vf", f"scale=w='if({kept},{width},{height})':h='if({kept},{height},{width})',format=yuv420p"]
+        all_ += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23"]
+        all_ += ["-maxrate", str(bit_rate), "-bufsize", str(2 * bit_rate), "-enc_time_base:v", "1/90000"]
+        all_ += ["-g", "100000", "-sc_threshold", "0", "-forced-idr", "1"]
+        if keys:
+            all_ += ["-force_key_frames", ",".join(f"{max(key - KEY_SLACK, 0):.6f}" for key in keys)]
+    if sound is not None:
+        all_ += ["-c:a", "aac", "-ac", "2", "-b:a", "192k"]
+    all_ += ["-copyts", "-start_at_zero"]
     all_ += ["-avoid_negative_ts", "disabled", "-output_ts_offset", "10", "-max_muxing_queue_size", "2048"]
     all_ += ["-f", "mp4", "-movflags",
              "+frag_keyframe+empty_moov+default_base_moof+frag_discont+negative_cts_offsets", "pipe:1"]
@@ -61,24 +80,30 @@ def arguments(film, container, start, sound, video):
 
 
 # What the picture is made into here: the server's 480p
-WIDE, HIGH, RATE_KB = 854, 480, 1500
-EVERY = 3  # seconds from one forced key picture to the next
-MIDDLE = 8.5  # where the run from the middle starts: not at a key picture of the film, which come every GOP seconds
+WIDE, HIGH, BIT_RATE = 854, 480, 1_200_000
+PIECE = 3.0  # seconds of one piece of a 25 pictures a second film, as piece_length() in live.rs
+LATER = 9.0  # where the later run's first piece starts: not at a key picture of the film, which come every GOP seconds
+RUN_UP = 0.5  # as in ffmpeg.rs
+KEY_SLACK = 0.0015  # as in ffmpeg.rs
+SOUND_RATE = 48000
 
 
-def picture_arguments(film, start, sound):
-    """The server's command for a smaller picture (see the docstring above)"""
-    all_ = ["-hide_banner", "-nostdin", "-loglevel", "error"]
-    if start > 0:
-        all_ += ["-ss", f"{start:.6f}"]
-    all_ += ["-i", "file:" + os.path.abspath(film), "-map", "0:v:0", "-map", f"0:a:{sound}"]
-    all_ += ["-vf", f"scale={WIDE}:{HIGH},setsar=1,format=yuv420p"]
-    all_ += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23"]
-    all_ += ["-maxrate", f"{RATE_KB}k", "-bufsize", f"{2 * RATE_KB}k"]
-    all_ += ["-force_key_frames", f"expr:gte(t,n_forced*{EVERY})", "-sc_threshold", "0"]
-    all_ += ["-c:a", "aac", "-ac", "2"]
-    all_ += ["-f", "mp4", "-movflags", "frag_keyframe+empty_moov+default_base_moof", "pipe:1"]
-    return all_
+def start_of_picture(cut, rate):
+    """As start_of_picture() in ffmpeg.rs: a little before the piece, on a whole AAC frame"""
+    start = cut - RUN_UP
+    if start <= 0:
+        return 0.0
+    if rate == 0:
+        return start
+    frame = 1024 / rate
+    return math.floor(start / frame) * frame
+
+
+def picture_runs(film):
+    """For each run that is tried: its name, where it starts, and the piece starts it is asked key pictures at"""
+    cuts = [n * PIECE for n in range(math.ceil(LENGTH / PIECE))]
+    rate = 0 if film["sound"] is None else SOUND_RATE
+    return [("start", 0, cuts[1:]), ("later", start_of_picture(LATER, rate), [c for c in cuts if c >= LATER])]
 
 
 def run(program, args, limit=60):
@@ -126,8 +151,11 @@ def server_checks(program, any_licence):
 
     # Not the server's checks but ours: what we ship converts pictures too
     need("libx264" in listed(ask("-encoders"), "V"), "no libx264 encoder")
-    # The list of filters has no line of dashes, so listed() cannot read it
-    need(any(line.split()[1:2] == ["scale"] for line in ask("-filters").splitlines()), "no scale filter")
+    # The list of filters has no line of dashes, so listed() cannot read it. FFmpeg's own program turns a turned
+    # film with transpose, hflip and vflip.
+    filters = [line.split()[1:2] for line in ask("-filters").splitlines()]
+    for name in ("scale", "transpose", "hflip", "vflip"):
+        need([name] in filters, f"no {name} filter")
 
     # Ours too: with x264 in it, it must be GPL 2 or later, and nothing newer
     licence = " ".join(ask("-L").split())
@@ -271,15 +299,18 @@ FILMS = {
 }
 ZLIB = "compressed-headers.mkv"
 
-# Films whose picture is converted: larger than what is made of them. name: (codec, how to make it, what it needs)
+# Films whose picture is converted: larger than what is made of them. name: (codec, sound, how to make it, what it needs)
 LARGE = ["-f", "lavfi", "-i", f"testsrc2=size=1280x720:rate=25:duration={LENGTH}"]
 AAC = ["-ac", "2", "-c:a", "aac"]
 TEN_BIT = [*HEVC[:5], "yuv420p10le", *HEVC[6:]]
 PICTURES = {
-    "large-h264.mp4": ("h264", [*LARGE, *tone(440), *H264, *AAC], []),
-    "large-hevc.mkv": ("hevc", [*LARGE, *tone(440), *HEVC, *AAC], ["libx265"]),
-    "large-hevc-10bit.mkv": ("hevc", [*LARGE, *tone(440), *TEN_BIT, *AAC], ["libx265"]),
+    "large-h264.mp4": ("h264", 0, [*LARGE, *tone(440), *H264, *AAC], []),
+    "large-hevc.mkv": ("hevc", 0, [*LARGE, *tone(440), *HEVC, *AAC], ["libx265"]),
+    "large-hevc-10bit.mkv": ("hevc", 0, [*LARGE, *tone(440), *TEN_BIT, *AAC], ["libx265"]),
+    "no-sound.mkv": ("h264", None, [*LARGE, *H264], []),
 }
+# A phone's upright video: the first film's picture as it is, with a mark that says to turn it by 90 degrees
+TURNED = "turned.mp4"
 
 
 def probe(ffprobe, film, *what):
@@ -329,7 +360,21 @@ def make(args):
         skipped.append(f"{ZLIB}: no mkvmerge")
 
     pictures = []
-    for name, (video, how, needs) in PICTURES.items():
+
+    def add_picture(name, video, sound, turned):
+        stream = probe(args.probe, out / name, "-select_streams", "v:0", "-show_entries",
+                       "stream=codec_name,pix_fmt:stream_side_data=rotation:packet=pts_time")
+        want = "yuv420p10le" if "10bit" in name else "yuv420p"
+        said = stream["streams"][0]
+        need((said["codec_name"], said["pix_fmt"]) == (video, want), f"{name} is {said}")
+        marks = [d.get("rotation") for d in said.get("side_data_list", []) if "rotation" in d]
+        need(bool(marks) == turned and (not turned or abs(int(marks[0])) == 90), f"{name} has the marks {marks}")
+        times = sorted(float(p["pts_time"]) for p in stream["packets"])
+        pictures.append({"file": name, "container": "mov" if name.endswith(".mp4") else "matroska", "video": video,
+                         "sound": sound, "turned": turned, "times": [t - times[0] for t in times]})
+        print(f"made {name}")
+
+    for name, (video, sound, how, needs) in PICTURES.items():
         if any(n not in have for n in needs):
             skipped.append(f"{name}: no encoder {needs}")
             continue
@@ -338,14 +383,14 @@ def make(args):
         if made.returncode:
             skipped.append(f"{name}: the full FFmpeg cannot make it")  # an x265 without 10 bit, say
             continue
-        stream = probe(args.probe, out / name, "-select_streams", "v:0", "-show_entries",
-                       "stream=codec_name,pix_fmt:packet=pts_time")
-        want = "yuv420p10le" if "10bit" in name else "yuv420p"
-        said = stream["streams"][0]
-        need((said["codec_name"], said["pix_fmt"]) == (video, want), f"{name} is {said}")
-        times = sorted(float(p["pts_time"]) for p in stream["packets"])
-        pictures.append({"file": name, "times": [t - times[0] for t in times]})
-        print(f"made {name}")
+        add_picture(name, video, sound, False)
+    turned = subprocess.run([args.full, "-hide_banner", "-nostdin", "-loglevel", "error", "-y",
+                             "-display_rotation", "90", "-i", str(out / "large-h264.mp4"), "-c", "copy",
+                             str(out / TURNED)])
+    if turned.returncode:
+        skipped.append(f"{TURNED}: the full FFmpeg cannot make it")  # older than FFmpeg 6
+    else:
+        add_picture(TURNED, "h264", 0, True)
 
     for why in skipped:
         print(f"SKIPPED {why}")
@@ -378,10 +423,11 @@ def convert(args):
             except (Failed, subprocess.TimeoutExpired) as why:
                 failed.append(f"{film['file']} ({form}): {why}")
     for at, film in enumerate(films_of(args.films, "pictures")):
-        for form, start in (("start", 0), ("middle", MIDDLE)):
+        for form, start, keys in picture_runs(film):
             print(f"converting the picture of {film['file']} ({form})")
             try:
-                output = run(program, picture_arguments(Path(args.films) / film["file"], start, 0))
+                output = run(program, arguments(Path(args.films) / film["file"], film["container"], start,
+                                                film["sound"], film["video"], (WIDE, HIGH, BIT_RATE, keys)))
                 (out / f"picture-{at}-{form}.mp4").write_bytes(output)
             except (Failed, subprocess.TimeoutExpired) as why:
                 failed.append(f"picture of {film['file']} ({form}): {why}")
@@ -441,46 +487,56 @@ def judge(args, film, form, path):
     need(abs(tone_ - film["tone"]) < film["tone"] * 0.05, f"a tone of {tone_:.0f} Hz, expected {film['tone']}")
 
 
-def judge_picture(args, film, start, path):
+def judge_picture(args, film, start, keys, path):
     tracks, fragments = tracks_of(path.read_bytes())
-    need(fragments >= 1, "no fragment")
-    need(sorted(t["kind"] for t in tracks.values()) == ["soun", "vide"], "not one picture and one sound")
+    sounds = [] if film["sound"] is None else ["soun"]
+    need(sorted(t["kind"] for t in tracks.values()) == sounds + ["vide"], "not the expected tracks")
     video = next(t for t in tracks.values() if t["kind"] == "vide")
-    sound = next(t for t in tracks.values() if t["kind"] == "soun")
-    need((video["codec"], sound["codec"]) == ("avc1", "mp4a"), f"the codecs are {video['codec']}, {sound['codec']}")
+    need(video["codec"] == "avc1", f"the picture is named {video['codec']}")
     told = probe(args.probe, path, "-show_entries",
                  "stream=codec_name,codec_type,width,height,pix_fmt,sample_aspect_ratio,channels:"
-                 "packet=codec_type,pts_time,flags")
+                 "stream_side_data=rotation:packet=codec_type,flags")
     said = {s["codec_type"]: s for s in told["streams"]}
     picture_ = said["video"]
-    need((picture_["codec_name"], picture_["width"], picture_["height"], picture_["pix_fmt"],
-          picture_.get("sample_aspect_ratio")) == ("h264", WIDE, HIGH, "yuv420p", "1:1"), f"the picture is {picture_}")
-    need((said["audio"]["codec_name"], said["audio"]["channels"]) == ("aac", 2), f"the sound is {said['audio']}")
+    # A turned film comes out upright: width and height the other way round, and no mark left
+    wide, high = (HIGH, WIDE) if film["turned"] else (WIDE, HIGH)
+    need((picture_["codec_name"], picture_["width"], picture_["height"], picture_["pix_fmt"])
+         == ("h264", wide, high, "yuv420p"), f"the picture is {picture_}")
+    need(not any("rotation" in d for d in picture_.get("side_data_list", [])), "a mark to turn it is left")
+    # The shape is kept: where the even numbers do not fit it exactly, the output's picture points say so
+    across, down = (int(n) for n in picture_.get("sample_aspect_ratio", "1:1").split(":"))
+    shape = 720 / 1280 if film["turned"] else 1280 / 720
+    need(abs(wide * across / down / high - shape) < shape * 0.005, f"the shape is wrong: {picture_}")
 
-    # Every picture of the film from the asked time on, as far apart as in the film
+    # Every picture of the film from the asked time on, at the film's own time (moved by SHIFT, as all are)
     expected = [t for t in film["times"] if t >= start - 0.001]
-    shown = sorted(s[1] for s in video["samples"])
+    shown = [s[1] - SHIFT for s in video["samples"]]
     need(len(shown) == len(expected), f"{len(shown)} pictures, expected {len(expected)}")
-    off = max(abs((a - shown[0]) - (b - expected[0])) for a, b in zip(shown, expected))
+    off = max(abs(a - b) for a, b in zip(sorted(shown), expected))
     need(off < 0.002, f"picture times differ from the film's by up to {off * 1000:.1f} ms")
-    length = shown[-1] - shown[0]
-    begins = min(s[1] for s in sound["samples"])
-    ends = max(s[1] + s[3] for s in sound["samples"])
-    need(abs(begins - shown[0]) < 0.15 and abs(ends - shown[-1]) < 0.15,
-         f"the sound goes from {begins:.2f} to {ends:.2f} s, the picture from {shown[0]:.2f} to {shown[-1]:.2f} s")
 
-    # A key picture at the start and every EVERY seconds from there, and nowhere else
-    packets = [p for p in told["packets"] if p["codec_type"] == "video"]
-    first = min(float(p["pts_time"]) for p in packets)
-    keys = sorted(float(p["pts_time"]) - first for p in packets if "K" in p["flags"])
-    wanted = [n * EVERY for n in range(int(length / EVERY) + 1)]
-    need(len(keys) == len(wanted) and all(abs(a - b) < 0.041 for a, b in zip(keys, wanted)),
-         f"key pictures at {[round(k, 2) for k in keys]}, expected {wanted}")
+    if film["sound"] is not None:
+        sound = next(t for t in tracks.values() if t["kind"] == "soun")
+        need((sound["codec"], said["audio"]["codec_name"], said["audio"]["channels"]) == ("mp4a", "aac", 2),
+             f"the sound is {said['audio']}")
+        begins = min(s[1] for s in sound["samples"]) - SHIFT
+        ends = max(s[1] + s[3] for s in sound["samples"]) - SHIFT
+        need(abs(begins - start) < 0.05 and abs(ends - LENGTH) < 0.15,
+             f"the sound goes from {begins:.3f} to {ends:.3f} s, asked from {start:.3f}")
 
-    # It is the film's picture from the asked time on: compared with the film made small by the full FFmpeg.
-    # testsrc2 counts the seconds in the picture, so a start elsewhere does not pass.
-    graph = (f"[0:v]trim=start={max(0, start - 0.001)},setpts=PTS-STARTPTS,scale={WIDE}:{HIGH},format=yuv420p[film];"
-             "[1:v]setpts=PTS-STARTPTS[made];[made][film]psnr=shortest=1")
+    # A key picture first, then at each piece's start and nowhere else; each begins a fragment of its own
+    flags = [p["flags"] for p in told["packets"] if p["codec_type"] == "video"]
+    need(len(flags) == len(shown), "ffprobe sees another number of pictures")
+    found_keys = [t for t, f in zip(shown, flags) if "K" in f]
+    wanted = [expected[0]] + [min(t for t in expected if t >= key - KEY_SLACK) for key in keys]
+    need(len(found_keys) == len(wanted) and all(abs(a - b) < 0.002 for a, b in zip(found_keys, wanted)),
+         f"key pictures at {[round(k, 3) for k in found_keys]}, expected {[round(k, 3) for k in wanted]}")
+    need(fragments == len(wanted), f"{fragments} fragments for {len(wanted)} key pictures")
+
+    # It is the film's picture from the asked time on, upright: compared with the film as the full FFmpeg turns and
+    # sizes it. testsrc2 counts the seconds in the picture, so a start elsewhere does not pass.
+    graph = (f"[0:v]trim=start={max(0, expected[0] - 0.001)},setpts=PTS-STARTPTS,scale={wide}:{high},"
+             "format=yuv420p,setsar=1[film];[1:v]setpts=PTS-STARTPTS,setsar=1[made];[made][film]psnr=shortest=1")
     compared = subprocess.run([args.full, "-hide_banner", "-nostdin", "-i",
                                "file:" + os.path.abspath(Path(args.films) / film["file"]),
                                "-i", "file:" + os.path.abspath(path), "-lavfi", graph, "-an", "-f", "null", "-"],
@@ -488,7 +544,7 @@ def judge_picture(args, film, start, path):
     found = re.search(r"PSNR .*average:([0-9.]+|inf)", compared)
     need(found, "the pictures could not be compared")
     need(float(found[1]) > 30, f"the picture is not the film's (PSNR {found[1]} dB)")
-    print(f"      {len(shown)} pictures, {len(keys)} key pictures, PSNR {found[1]} dB")
+    print(f"      {wide}x{high}, {len(shown)} pictures, {len(found_keys)} key pictures, PSNR {found[1]} dB")
 
 
 def check(args):
@@ -506,10 +562,10 @@ def check(args):
         pictures = films_of(args.films, "pictures")
         need(pictures, "no film to judge the picture with")
         for at, film in enumerate(pictures):
-            for form, start in (("start", 0), ("middle", MIDDLE)):
+            for form, start, keys in picture_runs(film):
                 what = f"{folder}: picture of {film['file']} ({form})"
                 try:
-                    judge_picture(args, film, start, Path(folder) / f"picture-{at}-{form}.mp4")
+                    judge_picture(args, film, start, keys, Path(folder) / f"picture-{at}-{form}.mp4")
                     print(f"good  {what}")
                 except (Failed, OSError, KeyError, subprocess.CalledProcessError) as why:
                     print(f"WRONG {what}: {why}")
