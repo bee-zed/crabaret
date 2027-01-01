@@ -12,7 +12,9 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 - Pictures made from a video, for videos that have no picture file
 - Joining a film or video that lies in several files, and putting versions of one together
 - Plugins, and watching together
-- Converting the picture, also on a computer: in more than 720p, 10-bit or HDR films, and several films at once
+- Converting many more kinds of film, such as AV1, VP9 and MPEG-2, and in more than 720p
+- Converting with video chips and graphics cards, and several films at once on a small computer
+- Adjusting the colours of HDR films, and drawing subtitles into the picture
 - Keeping more than two sound channels when it converts
 - Picture subtitles from Blu-ray and DVD, and styled subtitles
 - Limits for each user, such as age ratings
@@ -30,8 +32,10 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 | DASH and HLS films in the library | Listed like other films | These file types are not listed as videos |
 | Heat and battery of a phone | Pauses when too hot or nearly empty | Not part of a server made for computers |
 | Settings | One list for your own and the server's | Your own settings and the server's dashboard are separate |
-| Files on a computer or in a container | Sent as they are. With the [converter](converter.md) (from 0.5.4), the sound is converted, never the picture | Picture and sound are converted when needed, also with graphics cards |
-| FFmpeg, the program that converts on a computer | From 0.6.3 a small one comes with the Docker image and the Windows and Linux packages, for sound only. Before that, you add it | Comes with the server |
+| Files on a computer or in a container | Sent as they are, or converted with the [converter](converter.md) when needed: sound, and H.264 and HEVC pictures to 720p at most, on the processor only | Picture and sound are converted when needed, also with graphics cards |
+| Converted films | Converted pictures are kept, so the same part is not converted twice | No lasting store of converted pieces |
+| A server too slow for a size | Measures its speed and gives the next smaller size | Does not step down by measured speed |
+| FFmpeg, the program that converts on a computer | A small one comes with the Docker image and the Windows and Linux packages | Comes with the server |
 
 Checked against Jellyfin's source code (13.0.0, not released yet) in December 2026.
 
