@@ -9,7 +9,7 @@
 | You want | Use |
 | --- | --- |
 | Only your films and series | [The Crabaret Server app](install-phone.md). It is simpler |
-| Films converted when a player cannot play them | [The Crabaret Server app](install-phone.md) converts picture and sound. In HomeDroid, Crabaret can convert the sound only, with [the converter](converter.md) |
+| Films converted when a player cannot play them | [The Crabaret Server app](install-phone.md) converts with the phone's video chip. In HomeDroid, [the converter](converter.md) does it on the processor, which is heavy work for a phone |
 | Other services on the same phone as well | HomeDroid, as described here |
 
 ## What you need
@@ -75,8 +75,9 @@ We tested the list of folders with a script: it showed `emulated`, then `0`, the
 - It ran beside Jellyfin on the same phone.
 - Updating kept everything. We changed the version twice (0.4.2 to 0.4.3, then to 0.4.4) with a script, through HomeDroid's API. Users, films, watch marks and the place in a film were still there. The server was away for about 20 seconds. With 0.6.1 we did it again in a test module with libraries of all five kinds, from 0.6.0: we changed the tag of the image and installed the module again. The user, the libraries, every title, a watched mark and a favourite stayed. HomeDroid needed about four minutes to fetch the new image on a slow line, and the old server went on answering until the new one took over.
 - A library with two folders worked, added in the browser.
-- **Only sound is converted.** The [converter](converter.md) does it: images from 0.6.3 on bring it, and with 0.6.2 or older an administrator adds it in Settings. Then films with Dolby or DTS sound play in browsers. A film whose picture a player cannot play will still not play: converting the picture needs the [Crabaret Server app](install-phone.md).
-- **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low. That is part of the Crabaret Server app.
+- **The processor converts.** The [converter](converter.md) comes with the image; with 0.6.2 or older an administrator adds it in Settings. Films with Dolby or DTS sound play in browsers, as only the sound is converted then. A picture that a player cannot play is converted too, to 720p or smaller, for one viewer at a time on a phone with up to 8 processor cores. Older images convert only the sound.
+- **How fast that is.** In a trial on a Galaxy A20e inside HomeDroid, with a trial build of FFmpeg, a 1920x800 H.264 film was made into 480p about 1.5 times as fast as it plays, and into 720p slower than it plays. The released version has not been measured on a phone yet. [All the numbers](converter.md#how-fast-it-is).
+- **No phone options.** Crabaret does not pause by itself when the phone is hot or the battery is low, also not while it converts. That is part of the Crabaret Server app.
 - **Apps may not find the server by themselves.** Apps look for servers on port 7359. If another server on the phone already uses it, such as Jellyfin, type the address into the app: `http://phone-address:16192`.
 
 ## Not tested yet

@@ -4,7 +4,7 @@
 
 For Windows 10 or 11 (64-bit Intel or AMD) and for Linux (64-bit Intel, AMD or ARM, such as a Raspberry Pi with a 64-bit system).
 
-A server on a computer sends files as they are. It does not convert the picture of a film. The [converter](converter.md) converts the **sound** only, so that browsers can play Dolby and DTS films. From version 0.6.3 the packages bring it (FFmpeg 8.1.4, LGPL, about 2 MB more to download), and nothing needs to be installed. From 0.5.4 to 0.6.2 an administrator adds it in Settings. See also [Formats and conversion](formats.md).
+Files are sent as they are where the player knows them. Otherwise the [converter](converter.md) converts them while you watch: the sound only where that is enough, so that browsers can play Dolby and DTS films, or the picture too, to 720p or smaller. Converting a picture is heavy work for the processor. The packages bring the converter (FFmpeg 8.1.4 with x264, under the GPL, version 2 or later, about 3 MB of the download), and nothing needs to be installed. From 0.5.4 to 0.6.2 an administrator adds it in Settings, and there it converts only the sound. See also [Formats and conversion](formats.md).
 
 [Download the files](https://github.com/bee-zed/crabaret/releases/latest)
 

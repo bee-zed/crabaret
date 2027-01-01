@@ -7,9 +7,9 @@ Crabaret has a **server**, which holds your films, series and other videos, and 
 | You have | Use | Converts films |
 | --- | --- | --- |
 | An Android phone you no longer use | [The phone app](install-phone.md) | Yes, with the phone's video chip |
-| A Windows or Linux computer that is often on | [The program for computers](install-computer.md) | Only the sound, with the [converter](converter.md) |
-| An Android phone that should run other services too | [HomeDroid](install-homedroid.md) | Only the sound, with the [converter](converter.md) |
-| A computer or home server with Docker or Podman | [The container](install-docker.md) | Only the sound, with the [converter](converter.md) |
+| A Windows or Linux computer that is often on | [The program for computers](install-computer.md) | Yes, with the [converter](converter.md), on the processor |
+| An Android phone that should run other services too | [HomeDroid](install-homedroid.md) | Yes, with the [converter](converter.md), on the processor |
+| A computer or home server with Docker or Podman | [The container](install-docker.md) | Yes, with the [converter](converter.md), on the processor |
 
 Converting matters when a player cannot play a film as it is. [Formats and conversion](formats.md) says which films that concerns.
 
@@ -43,7 +43,7 @@ Converting matters when a player cannot play a film as it is. [Formats and conve
 - [Users and passwords](users.md): Add people, choose what they see, and change passwords.
 - [Settings](settings.md): One list with your own settings first and the server's after them.
 - [Formats and conversion](formats.md): When a film plays as it is, when it is converted, and what cannot be converted.
-- [Converting sound with FFmpeg](converter.md): For computers and containers, so that browsers can play Dolby and DTS films.
+- [Converting films with FFmpeg](converter.md): For computers and containers, so that films play that a player cannot take as they are.
 - [DASH and HLS films](dash-hls.md): Films that are already cut into pieces, in one or more sizes.
 - [Connect an app](apps.md): The browser, Crabaret for Android, and apps made for Jellyfin.
 - [Versions that fit together](versions.md): What it means when an app and a server do not fit, and what to do about it.

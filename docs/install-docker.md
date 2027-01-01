@@ -12,13 +12,13 @@ The image is at `ghcr.io/bee-zed/crabaret:0.7.0`. It is for 64-bit computers, In
 | Play DASH and HLS films | Yes |
 | Subtitles from files and from inside MKV and MP4 | Yes |
 | Posters and descriptions, with your own key | Yes |
-| Convert the sound of films | Yes, from version 0.6.3: the image brings FFmpeg, see [the converter](converter.md). From 0.5.4 to 0.6.2 an administrator adds it |
-| **Convert the picture of films** | **No.** Giving the container a graphics card changes nothing |
+| Convert the sound of films | Yes: the image brings FFmpeg, see [the converter](converter.md). From 0.5.4 to 0.6.2 an administrator adds it |
+| Convert the picture of films | Yes, on the processor, to 720p or smaller, from H.264 and HEVC. It is heavy work. Giving the container a graphics card changes nothing. Older images do not do it |
 | Be found by apps on their own | Only with the host's network, see below |
 
 If a player cannot play a film, it says which kind of video or sound is the problem.
 
-From version 0.6.3 the image brings the converter (FFmpeg 8.1.4, LGPL, about 2 MB more to download): nothing needs to be installed, and a newer FFmpeg comes with a new image.
+The image brings the converter (FFmpeg 8.1.4 with x264, under the GPL, version 2 or later, about 3 MB of the download): nothing needs to be installed, and a newer FFmpeg comes with a new image. [What it converts](converter.md).
 
 ## Create the first user
 
