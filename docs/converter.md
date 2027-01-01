@@ -6,7 +6,7 @@ Not every player can play every film. A browser may know a film's picture but no
 
 **The Docker image and the packages for Windows and Linux bring it.** It is FFmpeg 8.1.4 with the x264 encoder, a small build under the GPL, version 2 or later, that makes each download about 3 MB larger. Nothing needs to be installed. A newer FFmpeg comes with a new version of Crabaret. The Android apps do not use FFmpeg.
 
-On a computer or in a container, older versions of Crabaret convert only the sound. **Settings, Converting films** says what your server does.
+On a computer or in a container, versions of Crabaret before 0.7.1 convert only the sound. **Settings, Converting films** says what your server does.
 
 ## What it does
 
@@ -37,7 +37,7 @@ It does **not**:
 
 **It is heavy work.** One viewer at a time gets a converted picture on a computer with up to 8 processor cores, two with up to 16, and so on. The server counts threads: a processor with 4 cores and 8 threads counts as 8. Viewers for whom only the sound is converted are counted apart: three at once. People whose films play as they are do not count. Anyone beyond that is told that the server is already converting for as many viewers as it can. A place becomes free about a minute after somebody leaves.
 
-**A computer that is too slow for a size** gives the next smaller one. The server measures how fast it converts as films are watched. A size that it makes less than 1.1 times as fast as the film plays is not given for 7 days, and the viewer gets a smaller one. 360p is always given, as there is nothing smaller, so a very slow computer may stop now and then.
+**A computer that is too slow for a size** gives the next smaller one. The server measures how fast it converts as films are watched. A size that it makes less than 1.1 times as fast as the film plays is not given for a while, and the viewer gets a smaller one. One slow measure may only mean that the computer was busy, so the size is tried again after an hour; if it is slow again, after a day; and from then on once in 7 days. Settings shows each size's speed and when it is tried again, and "Forget these speeds" makes the server measure anew. 360p is always given, as there is nothing smaller, so a very slow computer may stop now and then.
 
 **Converted pictures are kept** in the [cache of converted films](settings.md#cache-of-converted-films), so the same part is not converted again. Converted sound alone is not kept.
 
@@ -71,7 +71,7 @@ This is only for a server that did not come with the converter: version 0.6.2 or
 2. Under **Converter (FFmpeg)**, press **Install**.
 3. Wait until it says **Installed and working**.
 
-The server downloads it from Crabaret's [release page on GitHub](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1). Versions 0.5.4 to 0.6.2 download about 2 MB and use 4 to 4.5 MB on disk. Newer ones download about 3 MB and use 6 to 6.5 MB. The server checks that the file is exactly the one it expects, converts a tiny film of its own as a test, and only then uses it. It is kept in the folder `addons/ffmpeg`, inside the server's data folder.
+The server downloads it from Crabaret's release pages on GitHub. From 0.7.1 it is [FFmpeg with x264](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-2): about 2.5 MB to download, 5 to 6.5 MB on disk. Versions 0.5.4 to 0.7.0 download the [older one without x264](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1), which converts only sound: about 2 MB, 4 to 4.5 MB on disk. The server checks that the file is exactly the one it expects, converts a tiny film of its own as a test, and only then uses it. It is kept in the folder `addons/ffmpeg`, inside the server's data folder.
 
 The switch **Convert while watching**, below the section, turns converting off and on. It is on to begin with.
 
@@ -210,7 +210,7 @@ If a film starts and then stops, look at the [server's messages](troubleshooting
 
 ## Licence and source
 
-The FFmpeg that is included, and the one that can be downloaded, is FFmpeg 8.1.4 with the x264 encoder. **Because of x264 the program is under the GNU General Public License, version 2 or later.** (Older versions of Crabaret brought or downloaded a smaller one without x264, under the LGPL.) The server runs it as a program of its own. Crabaret builds it with only what this job needs. Its source code, that of x264, the build script and the licence texts are in the same [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1) as the programs, and the settings section links there. [How it is built](../scripts/ffmpeg/README.md).
+The FFmpeg that is included, and the one that can be downloaded, is FFmpeg 8.1.4 with the x264 encoder. **Because of x264 the program is under the GNU General Public License, version 2 or later.** (Versions before 0.7.1 brought or downloaded a smaller one without x264, under the LGPL.) The server runs it as a program of its own. Crabaret builds it with only what this job needs. Its source code, that of x264, the build script and the licence texts are in the same [release](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-2) as the programs, and the settings section links there. [How it is built](../scripts/ffmpeg/README.md).
 
 ## What was tested
 
