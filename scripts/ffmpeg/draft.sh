@@ -15,7 +15,7 @@ work=$(mktemp -d)
 if ! gh release view "$D" >/dev/null 2>"$work/error"; then
   grep -q 'release not found' "$work/error" || die "Cannot look for $D: $(cat "$work/error")"
   gh release create "$D" --draft --prerelease --latest=false --target "$GITHUB_SHA" --title "FFmpeg add-on ${D#ffmpeg-}" \
-    --notes "The sound converter that the Crabaret server downloads: FFmpeg under the LGPL 2.1 or later, with its source. See README.txt."
+    --notes "The converter that the Crabaret server downloads: FFmpeg with x264, for sound and for smaller pictures. Under the GPL 2 or later because of x264; the sources of both are here. See README.txt."
 fi
 still_draft
 gh release upload "$D" --clobber "$F"/*
