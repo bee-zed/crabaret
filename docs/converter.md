@@ -71,7 +71,7 @@ This is only for a server that did not come with the converter: version 0.6.2 or
 2. Under **Converter (FFmpeg)**, press **Install**.
 3. Wait until it says **Installed and working**.
 
-The server downloads about 3 MB from Crabaret's [release page on GitHub](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1). On disk it takes about 6 to 6.5 MB. The server checks that the file is exactly the one it expects, converts a tiny film of its own as a test, and only then uses it. It is kept in the folder `addons/ffmpeg`, inside the server's data folder.
+The server downloads it from Crabaret's [release page on GitHub](https://github.com/bee-zed/crabaret/releases/tag/ffmpeg-8.1.4-1). Versions 0.5.4 to 0.6.2 download about 2 MB and use 4 to 4.5 MB on disk. Newer ones download about 3 MB and use 6 to 6.5 MB. The server checks that the file is exactly the one it expects, converts a tiny film of its own as a test, and only then uses it. It is kept in the folder `addons/ffmpeg`, inside the server's data folder.
 
 The switch **Convert while watching**, below the section, turns converting off and on. It is on to begin with.
 
