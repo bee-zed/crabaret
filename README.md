@@ -15,7 +15,7 @@ All files are on the [releases page](https://github.com/bee-zed/crabaret/release
 
 ### 1. Install the server
 
-**On an Android phone** (Android 8 or newer). The only kind that can also convert the picture of films a player cannot play.
+**On an Android phone** (Android 8 or newer). It converts films with the phone's video chip.
 1. Open `crabaret-server-<version>-arm64.apk` on the phone. Older 32-bit phones need `arm32`. Android asks whether this source may install apps.
 2. Press **Start**, let the app read your files, create your user, and choose the folder with your films.
 
@@ -82,11 +82,11 @@ The films are open films by the Blender Foundation. [Credits](docs/credits.md)
 - MP4, MKV and other files as they are, and films in pieces (DASH and HLS)
 - Subtitles in files of their own and inside MKV and MP4
 - Converting while you watch, up to 720p for one viewer, with the video chip of the phone that runs the server
-- On a computer or in a container, [converting Dolby and DTS sound](docs/converter.md) with FFmpeg (from 0.5.4). From 0.6.3 the Docker image and the Windows and Linux packages bring it
+- On a computer or in a container, [converting with FFmpeg](docs/converter.md): Dolby and DTS sound, and H.264 and HEVC pictures to 720p or smaller. The processor does the work, so converting pictures is heavy
 - Users, folders for each person, and sign-up with approval
 - A phone that pauses when it gets too hot or its battery is nearly empty
 
-**Not there yet:** music, live TV, collections, playlists, casting, HTTPS, converting the picture on computers, apps for TVs and iPhones. If you need those, [Jellyfin](https://jellyfin.org) is the better choice. [The full comparison](docs/compare.md) has every number we measured.
+**Not there yet:** music, live TV, collections, playlists, casting, HTTPS, converting with the video chip of a computer, apps for TVs and iPhones. If you need those, [Jellyfin](https://jellyfin.org) is the better choice. [The full comparison](docs/compare.md) has every number we measured.
 
 ## The parts
 
