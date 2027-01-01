@@ -33,8 +33,8 @@ Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesign
 | Heat and battery of a phone | Pauses when too hot or nearly empty | Not part of a server made for computers |
 | Settings | One list for your own and the server's | Your own settings and the server's dashboard are separate |
 | Files on a computer or in a container | Sent as they are, or converted with the [converter](converter.md) when needed: sound, and H.264 and HEVC pictures to 720p at most, on the processor only | Picture and sound are converted when needed, also with graphics cards |
-| Converted films | Converted pictures are kept, so the same part is not converted twice | No lasting store of converted pieces |
-| A server too slow for a size | Measures its speed and gives the next smaller size | Does not step down by measured speed |
+| Converted films | Converted pictures are kept, so the same part is not converted twice | Converted pieces are deleted when the viewing ends |
+| A server too slow for a size | Measures its speed and gives the next smaller size | Reports the speed; the size stays as the player asked |
 | FFmpeg, the program that converts on a computer | A small one comes with the Docker image and the Windows and Linux packages | Comes with the server |
 
 Checked against Jellyfin's source code (13.0.0, not released yet) in December 2026.
