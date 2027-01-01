@@ -53,7 +53,10 @@ MUSL_TARBALL="musl-$MUSL_VERSION.tar.gz"
 MUSL_BYTES=1080786
 MUSL_SHA256=a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4
 MUSL_APKBUILD_SHA256=2b56833a82112b921dd28e079cfdc98e05a9ed012980c05baa3e27d826430923
-APORTS_URL="https://gitlab.alpinelinux.org/alpine/aports/-/raw/$MUSL_APORTS_COMMIT/main/musl"
+# Alpine's recipes, at its own GitLab and in its copy on GitHub: the same commits. GitHub's is asked first, because
+# Alpine's GitLab has refused a build on GitHub (error 418). What comes is checked against the pins either way.
+APORTS_URL="https://raw.githubusercontent.com/alpinelinux/aports/$MUSL_APORTS_COMMIT/main/musl"
+APORTS_URL_2="https://gitlab.alpinelinux.org/alpine/aports/-/raw/$MUSL_APORTS_COMMIT/main/musl"
 # zlib for Linux: Alpine's package, which is zlib's release as it is
 ZLIB_LINUX_VERSION=1.4
 ZLIB_LINUX_PACKAGE=1.4-r0
@@ -128,13 +131,13 @@ get_alpine_musl() {
   need sha512sum
   local dir="$SOURCE_DIR/musl-alpine" sum name
   mkdir -p "$dir"
-  [ -f "$dir/APKBUILD" ] || fetch "$APORTS_URL/APKBUILD" "$dir/APKBUILD"
+  [ -f "$dir/APKBUILD" ] || fetch "$APORTS_URL/APKBUILD" "$dir/APKBUILD" || fetch "$APORTS_URL_2/APKBUILD" "$dir/APKBUILD"
   [ "$(sha "$dir/APKBUILD")" = "$MUSL_APKBUILD_SHA256" ] || die "SHA-256 of musl's APKBUILD is $(sha "$dir/APKBUILD"), pinned is $MUSL_APKBUILD_SHA256"
   while read -r sum name; do
     if [ "$name" = "$MUSL_TARBALL" ]; then
       [ "$(sha512sum "$SOURCE_DIR/$name" | cut -d' ' -f1)" = "$sum" ] || die "$name is not the one Alpine builds from"
     else
-      [ -f "$dir/$name" ] || fetch "$APORTS_URL/$name" "$dir/$name"
+      [ -f "$dir/$name" ] || fetch "$APORTS_URL/$name" "$dir/$name" || fetch "$APORTS_URL_2/$name" "$dir/$name"
       [ "$(sha512sum "$dir/$name" | cut -d' ' -f1)" = "$sum" ] || die "SHA-512 of musl-alpine/$name is not the one in the APKBUILD"
     fi
   done < <(alpine_musl_files "$dir/APKBUILD")
