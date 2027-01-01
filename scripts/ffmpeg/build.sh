@@ -13,6 +13,7 @@
 #   SOURCE_DIR  ffmpeg-source           FFmpeg's source, its signature and its key; fetched if not there
 #   WORK_DIR    ffmpeg-build/<target>   unpacked and built here; an older unpacked source in it is removed
 #   OUT_DIR     ffmpeg-out/<target>     the results; older results in it are removed
+#   JOBS        all processors          how many compilers at once
 #   RELEASE_TAG ffmpeg-<version>        the release that the addresses in the server's table point to
 set -euo pipefail
 
@@ -230,7 +231,7 @@ build() {
     configure_flags
     ./configure "${FLAGS[@]}" || { tail -n 50 ffbuild/config.log; exit 1; }
     check_configured
-    make -j"$(nproc)"
+    make -j"$JOBS"
     [ -f "$EXE" ] || die "make did not make $EXE"
     "$STRIP" "$EXE"
     { echo "# $name: the arguments of ./configure"; printf '%s\n' "${FLAGS[@]}"; } > "$OUT_DIR/configure-$OS-$ARCH.txt"
@@ -264,6 +265,7 @@ TARGET=${1:-${TARGET:-}}
 SOURCE_DIR=${SOURCE_DIR:-ffmpeg-source}
 [[ $SOURCE_DIR == /* ]] || SOURCE_DIR="$PWD/$SOURCE_DIR"
 RELEASE_TAG=${RELEASE_TAG:-ffmpeg-$VERSION}
+JOBS=${JOBS:-$(nproc)}
 case $TARGET in
   version) echo "$VERSION" ;;
   source) get_source ;;
