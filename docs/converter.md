@@ -6,7 +6,7 @@ Not every player can play every film. A browser may know a film's picture but no
 
 **The Docker image and the packages for Windows and Linux bring it.** It is FFmpeg 8.1.4 with the x264 encoder, a small build under the GPL, version 2 or later, that makes each download about 3 MB larger. Nothing needs to be installed. A newer FFmpeg comes with a new version of Crabaret. The Android apps do not use FFmpeg.
 
-Older versions of Crabaret convert only the sound. **Settings, Converting films** says what your server does.
+On a computer or in a container, older versions of Crabaret convert only the sound. **Settings, Converting films** says what your server does.
 
 ## What it does
 
