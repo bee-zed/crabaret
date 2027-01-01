@@ -270,6 +270,9 @@ configure_x264_flags() {
     --enable-static --disable-cli --disable-opencl --bit-depth=8 --chroma-format=420
     --disable-avs --disable-swscale --disable-lavf --disable-ffms --disable-gpac --disable-lsmash
   )
+  # On aarch64 its assembler code must be built to run at any address, as Alpine links every program that way:
+  # without this the linker refuses it ("read-only segment has dynamic relocations")
+  [ "$ARCH" != aarch64 ] || X264_FLAGS+=(--enable-pic)
   # For Windows it uses Windows' own threads, as FFmpeg does
   [ "$OS" = linux ] || X264_FLAGS+=(--host=x86_64-w64-mingw32 --cross-prefix=x86_64-w64-mingw32-)
 }
