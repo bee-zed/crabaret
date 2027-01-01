@@ -4,11 +4,13 @@
   test.py make    --out FILMS                       makes test films with a full FFmpeg (only a tool here)
   test.py convert --ffmpeg PROGRAM --films FILMS --out RESULTS
                                                     the server's checks, its self-test, and every film
-                                                    converted from the start and after a seek
+                                                    converted from the start and after a seek: the sound of
+                                                    one set of films, the picture of another
   test.py check   --films FILMS RESULTS...          looks at the results with the full FFmpeg and ffprobe
 
 The three steps are apart so that the Windows program can run on Windows and be judged on Linux.
 The command and the checks are those of the server: server/src/ffmpeg.rs and addon.rs. Keep them alike.
+(The command that converts a picture, picture_arguments(), must be made equal to the server's once that is settled.)
 """
 
 import argparse
@@ -16,6 +18,7 @@ import array
 import json
 import math
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -54,6 +57,27 @@ def arguments(film, container, start, sound, video):
     all_ += ["-avoid_negative_ts", "disabled", "-output_ts_offset", "10", "-max_muxing_queue_size", "2048"]
     all_ += ["-f", "mp4", "-movflags",
              "+frag_keyframe+empty_moov+default_base_moof+frag_discont+negative_cts_offsets", "pipe:1"]
+    return all_
+
+
+# What the picture is made into here: the server's 480p
+WIDE, HIGH, RATE_KB = 854, 480, 1500
+EVERY = 3  # seconds from one forced key picture to the next
+MIDDLE = 8.5  # where the run from the middle starts: not at a key picture of the film, which come every GOP seconds
+
+
+def picture_arguments(film, start, sound):
+    """The server's command for a smaller picture (see the docstring above)"""
+    all_ = ["-hide_banner", "-nostdin", "-loglevel", "error"]
+    if start > 0:
+        all_ += ["-ss", f"{start:.6f}"]
+    all_ += ["-i", "file:" + os.path.abspath(film), "-map", "0:v:0", "-map", f"0:a:{sound}"]
+    all_ += ["-vf", f"scale={WIDE}:{HIGH},setsar=1,format=yuv420p"]
+    all_ += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23"]
+    all_ += ["-maxrate", f"{RATE_KB}k", "-bufsize", f"{2 * RATE_KB}k"]
+    all_ += ["-force_key_frames", f"expr:gte(t,n_forced*{EVERY})", "-sc_threshold", "0"]
+    all_ += ["-c:a", "aac", "-ac", "2"]
+    all_ += ["-f", "mp4", "-movflags", "frag_keyframe+empty_moov+default_base_moof", "pipe:1"]
     return all_
 
 
@@ -247,6 +271,16 @@ FILMS = {
 }
 ZLIB = "compressed-headers.mkv"
 
+# Films whose picture is converted: larger than what is made of them. name: (codec, how to make it, what it needs)
+LARGE = ["-f", "lavfi", "-i", f"testsrc2=size=1280x720:rate=25:duration={LENGTH}"]
+AAC = ["-ac", "2", "-c:a", "aac"]
+TEN_BIT = [*HEVC[:5], "yuv420p10le", *HEVC[6:]]
+PICTURES = {
+    "large-h264.mp4": ("h264", [*LARGE, *tone(440), *H264, *AAC], []),
+    "large-hevc.mkv": ("hevc", [*LARGE, *tone(440), *HEVC, *AAC], ["libx265"]),
+    "large-hevc-10bit.mkv": ("hevc", [*LARGE, *tone(440), *TEN_BIT, *AAC], ["libx265"]),
+}
+
 
 def probe(ffprobe, film, *what):
     done = subprocess.run([ffprobe, "-v", "error", *what, "-of", "json", "file:" + os.path.abspath(film)],
@@ -294,16 +328,36 @@ def make(args):
     else:
         skipped.append(f"{ZLIB}: no mkvmerge")
 
+    pictures = []
+    for name, (video, how, needs) in PICTURES.items():
+        if any(n not in have for n in needs):
+            skipped.append(f"{name}: no encoder {needs}")
+            continue
+        made = subprocess.run([args.full, "-hide_banner", "-nostdin", "-loglevel", "error", "-y", *how,
+                               str(out / name)])
+        if made.returncode:
+            skipped.append(f"{name}: the full FFmpeg cannot make it")  # an x265 without 10 bit, say
+            continue
+        stream = probe(args.probe, out / name, "-select_streams", "v:0", "-show_entries",
+                       "stream=codec_name,pix_fmt:packet=pts_time")
+        want = "yuv420p10le" if "10bit" in name else "yuv420p"
+        said = stream["streams"][0]
+        need((said["codec_name"], said["pix_fmt"]) == (video, want), f"{name} is {said}")
+        times = sorted(float(p["pts_time"]) for p in stream["packets"])
+        pictures.append({"file": name, "times": [t - times[0] for t in times]})
+        print(f"made {name}")
+
     for why in skipped:
         print(f"SKIPPED {why}")
     need(not (args.require_all and skipped), "a test film is missing")
     (out / "films.json").write_text(json.dumps(films, indent=1), encoding="utf-8")
+    (out / "pictures.json").write_text(json.dumps(pictures, indent=1), encoding="utf-8")
 
 
 # --- Converting and judging --------------------------------------------------------------------------------------
 
-def films_of(folder):
-    return json.loads((Path(folder) / "films.json").read_text(encoding="utf-8"))
+def films_of(folder, which="films"):
+    return json.loads((Path(folder) / f"{which}.json").read_text(encoding="utf-8"))
 
 
 def convert(args):
@@ -323,6 +377,14 @@ def convert(args):
                 (out / f"{at}-{form}.mp4").write_bytes(output)
             except (Failed, subprocess.TimeoutExpired) as why:
                 failed.append(f"{film['file']} ({form}): {why}")
+    for at, film in enumerate(films_of(args.films, "pictures")):
+        for form, start in (("start", 0), ("middle", MIDDLE)):
+            print(f"converting the picture of {film['file']} ({form})")
+            try:
+                output = run(program, picture_arguments(Path(args.films) / film["file"], start, 0))
+                (out / f"picture-{at}-{form}.mp4").write_bytes(output)
+            except (Failed, subprocess.TimeoutExpired) as why:
+                failed.append(f"picture of {film['file']} ({form}): {why}")
     need(not failed, "\n".join(failed))
 
 
@@ -379,6 +441,56 @@ def judge(args, film, form, path):
     need(abs(tone_ - film["tone"]) < film["tone"] * 0.05, f"a tone of {tone_:.0f} Hz, expected {film['tone']}")
 
 
+def judge_picture(args, film, start, path):
+    tracks, fragments = tracks_of(path.read_bytes())
+    need(fragments >= 1, "no fragment")
+    need(sorted(t["kind"] for t in tracks.values()) == ["soun", "vide"], "not one picture and one sound")
+    video = next(t for t in tracks.values() if t["kind"] == "vide")
+    sound = next(t for t in tracks.values() if t["kind"] == "soun")
+    need((video["codec"], sound["codec"]) == ("avc1", "mp4a"), f"the codecs are {video['codec']}, {sound['codec']}")
+    told = probe(args.probe, path, "-show_entries",
+                 "stream=codec_name,codec_type,width,height,pix_fmt,sample_aspect_ratio,channels:"
+                 "packet=codec_type,pts_time,flags")
+    said = {s["codec_type"]: s for s in told["streams"]}
+    picture_ = said["video"]
+    need((picture_["codec_name"], picture_["width"], picture_["height"], picture_["pix_fmt"],
+          picture_.get("sample_aspect_ratio")) == ("h264", WIDE, HIGH, "yuv420p", "1:1"), f"the picture is {picture_}")
+    need((said["audio"]["codec_name"], said["audio"]["channels"]) == ("aac", 2), f"the sound is {said['audio']}")
+
+    # Every picture of the film from the asked time on, as far apart as in the film
+    expected = [t for t in film["times"] if t >= start - 0.001]
+    shown = sorted(s[1] for s in video["samples"])
+    need(len(shown) == len(expected), f"{len(shown)} pictures, expected {len(expected)}")
+    off = max(abs((a - shown[0]) - (b - expected[0])) for a, b in zip(shown, expected))
+    need(off < 0.002, f"picture times differ from the film's by up to {off * 1000:.1f} ms")
+    length = shown[-1] - shown[0]
+    begins = min(s[1] for s in sound["samples"])
+    ends = max(s[1] + s[3] for s in sound["samples"])
+    need(abs(begins - shown[0]) < 0.15 and abs(ends - shown[-1]) < 0.15,
+         f"the sound goes from {begins:.2f} to {ends:.2f} s, the picture from {shown[0]:.2f} to {shown[-1]:.2f} s")
+
+    # A key picture at the start and every EVERY seconds from there, and nowhere else
+    packets = [p for p in told["packets"] if p["codec_type"] == "video"]
+    first = min(float(p["pts_time"]) for p in packets)
+    keys = sorted(float(p["pts_time"]) - first for p in packets if "K" in p["flags"])
+    wanted = [n * EVERY for n in range(int(length / EVERY) + 1)]
+    need(len(keys) == len(wanted) and all(abs(a - b) < 0.041 for a, b in zip(keys, wanted)),
+         f"key pictures at {[round(k, 2) for k in keys]}, expected {wanted}")
+
+    # It is the film's picture from the asked time on: compared with the film made small by the full FFmpeg.
+    # testsrc2 counts the seconds in the picture, so a start elsewhere does not pass.
+    graph = (f"[0:v]trim=start={max(0, start - 0.001)},setpts=PTS-STARTPTS,scale={WIDE}:{HIGH},format=yuv420p[film];"
+             "[1:v]setpts=PTS-STARTPTS[made];[made][film]psnr=shortest=1")
+    compared = subprocess.run([args.full, "-hide_banner", "-nostdin", "-i",
+                               "file:" + os.path.abspath(Path(args.films) / film["file"]),
+                               "-i", "file:" + os.path.abspath(path), "-lavfi", graph, "-an", "-f", "null", "-"],
+                              capture_output=True, check=True).stderr.decode("utf-8", "replace")
+    found = re.search(r"PSNR .*average:([0-9.]+|inf)", compared)
+    need(found, "the pictures could not be compared")
+    need(float(found[1]) > 30, f"the picture is not the film's (PSNR {found[1]} dB)")
+    print(f"      {len(shown)} pictures, {len(keys)} key pictures, PSNR {found[1]} dB")
+
+
 def check(args):
     failed, films = [], films_of(args.films)
     for folder in args.results:
@@ -387,6 +499,17 @@ def check(args):
                 what = f"{folder}: {film['file']} ({form})"
                 try:
                     judge(args, film, form, Path(folder) / f"{at}-{form}.mp4")
+                    print(f"good  {what}")
+                except (Failed, OSError, KeyError, subprocess.CalledProcessError) as why:
+                    print(f"WRONG {what}: {why}")
+                    failed.append(what)
+        pictures = films_of(args.films, "pictures")
+        need(pictures, "no film to judge the picture with")
+        for at, film in enumerate(pictures):
+            for form, start in (("start", 0), ("middle", MIDDLE)):
+                what = f"{folder}: picture of {film['file']} ({form})"
+                try:
+                    judge_picture(args, film, start, Path(folder) / f"picture-{at}-{form}.mp4")
                     print(f"good  {what}")
                 except (Failed, OSError, KeyError, subprocess.CalledProcessError) as why:
                     print(f"WRONG {what}: {why}")
