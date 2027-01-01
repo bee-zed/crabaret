@@ -1,11 +1,11 @@
 <p align="center"><img src="images/logo.svg" width="96" alt=""></p>
 <h1 align="center">Crabaret</h1>
-<p align="center">Turn a phone you no longer use into a media server for your films and series.</p>
+<p align="center">A modern media server for your films and series, based on Jellyfin.<br>For Windows, Linux, Docker and Android, where it is an app like any other.</p>
 <p align="center"><a href="https://github.com/bee-zed/crabaret/releases/latest"><b>Download</b></a> · <a href="#quick-start">Quick start</a> · <a href="docs/index.md">Documentation</a> · <a href="docs/compare.md">Crabaret and Jellyfin</a></p>
 
 ![The home screen of the web app, with a large picture of a film and a row of favourites](images/home-desktop.webp)
 
-Crabaret runs on an old Android phone, a Windows or Linux computer, or in a container. You watch in a browser, in the Crabaret app for Android, or in many apps made for [Jellyfin](https://jellyfin.org). There is no account with a company, and no tracking.
+Crabaret runs on a Windows or Linux computer, in a container, or as an app on an Android phone, also one you no longer use. The server is small (a download of 15 to 16 MB) and has a new interface. You watch in a browser, in the Crabaret app for Android, or in many apps made for [Jellyfin](https://jellyfin.org). There is no account with a company, and no tracking.
 
 > **This is an early version.** It works, but few people have used it. Keep a copy of anything you would miss, and use it at home only: there is no HTTPS yet.
 
