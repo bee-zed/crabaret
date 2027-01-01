@@ -19,7 +19,7 @@ named() { awk -v re="$1" '$2 ~ re {print $2}' <<<"$SOURCES"; } # <pattern>: the 
 X264_TARBALL=$(named '^x264-')
 [[ $X264_TARBALL =~ ^x264-[0-9a-f]{40}\.tar\.bz2$ ]] || die "linux-x86_64 does not say which x264 it was built from"
 X264=${X264_TARBALL%.tar.bz2}
-LIBRARIES=$(named '^(musl|zlib)-[0-9.]+\.tar\.gz$' | tr '\n' ' ')
+LIBRARIES=$(named '^(musl|zlib)-[0-9.]+[.]tar[.]gz$' | tr '\n' ' ')
 [[ $LIBRARIES == *musl-*zlib-*zlib-* ]] || die "the sources of musl and of both zlib are not all listed: $LIBRARIES"
 
 cp "$IN/source/$TARBALL.asc" "$IN/source/ffmpeg-devel.asc" "$HERE/build.sh" "$OUT/"
@@ -78,7 +78,7 @@ Files
   ffmpeg-devel.asc                       FFmpeg's key, to check that signature
   x264-<commit>.tar.bz2                  x264's exact source (x264 signs nothing; build.sh pins its SHA-256)
   musl-*.tar.gz                          musl's source, linked into the Linux programs
-  $MUSL_ALPINE         Alpine's patches and recipe for it (the folder musl-alpine)
+  $MUSL_ALPINE           Alpine's patches and recipe for it (the folder musl-alpine)
   zlib-*.tar.gz                          zlib's source, both versions: one is in the Linux programs, one in
                                          the Windows program
   build.sh, configure-*.txt              how it was built
