@@ -4,7 +4,7 @@
 
 Crabaret exists because of Jellyfin. The web app is Jellyfin's, heavily redesigned. The server is new, written in Rust, and follows Jellyfin's API so that existing apps work. Crabaret is a separate project. The Jellyfin team did not make it and does not endorse it.
 
-**Choose Jellyfin** if you have a normal computer or home server, want music, live TV or plugins, need apps for your TV, or want software that has been tested for years. **Look at Crabaret** if you have an old Android phone, want films, series and your own videos only, and do not mind an early version.
+**Choose Jellyfin** if you want music, live TV or plugins, need apps for your TV, or want software that has been tested for years. **Look at Crabaret** if you want a small server with a new interface for films, series and your own videos, on a computer, in Docker or as an app on an Android phone, and do not mind an early version.
 
 ## What Jellyfin does better
 
